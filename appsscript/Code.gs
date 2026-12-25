@@ -37,6 +37,10 @@
  *    not share a kitchen — each keep their own plan.
  *  Run migratePhotos() ONCE from the editor after installing this.
  *
+ * v7 adds the household: owner, family and helper, join codes, and one shopping
+ *  list for everybody. It stays off until makeOwnerCode() is run and its code
+ *  is used in the app. See "the household" below.
+ *
  * Nothing to configure. No keys, no billing, no region restrictions.
  */
 
@@ -67,9 +71,15 @@ var DEFAULT_COURSES = [
 ];
 
 var APP_URL = 'https://raw.githubusercontent.com/solinangai/tins-family-cookbook/main/docs/index.html';
+var APP_HOME = 'https://solinangai.github.io/tins-family-cookbook/';
 var APP_CACHE = 'tins-cookbook-app-cache.html';
 
 function doGet() {
+  /* Once the household is set up, this address stops being a second way in: a
+     page served from here could call the functions below without a join code. */
+  if (house_().on) {
+    return ContentService.createTextOutput("Tin's Family Cookbook has moved. Please open " + APP_HOME);
+  }
   return HtmlService.createHtmlOutputFromFile('index')
     .setTitle("Tin's Family Cookbook")
     .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover');
@@ -83,29 +93,316 @@ function doGet() {
  * account: they stay in the Drive file above.
  */
 function doPost(e) {
-  var out = { ok: false, error: 'bad request' };
+  var out;
   try {
-    var body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
-    var action = body.action;
-    var payload = body.payload;
-    if (action === 'get') out = { ok: true, data: getData(payload) };
-    else if (action === 'photos') out = { ok: true, data: getPhotos(payload) };
-    else if (action === 'rephoto') out = { ok: true, data: replacePhoto(payload) };
-    else if (action === 'menu') out = { ok: true, data: saveMenu(payload) };
-    else if (action === 'courses') out = { ok: true, data: saveCourses(payload) };
-    else if (action === 'note') out = { ok: true, data: saveNote(payload) };
-    else if (action === 'unnote') out = { ok: true, data: deleteNote(payload) };
-    else if (action === 'save') out = { ok: true, data: saveRecipe(payload) };
-    else if (action === 'delete') out = { ok: true, data: deleteRecipe(payload) };
-    else if (action === 'reset') out = { ok: true, data: resetRecipe(payload) };
-    else if (action === 'translate') out = { ok: true, data: translateTexts(payload) };
-    else if (action === 'extract') out = { ok: true, data: extractRecipe(payload) };
-    else out = { ok: false, error: 'unknown action: ' + action };
+    out = callApi(JSON.parse((e && e.postData && e.postData.contents) || '{}'));
   } catch (err) {
     out = { ok: false, error: String(err && err.message || err) };
   }
   return ContentService.createTextOutput(JSON.stringify(out))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+/* What a helper may do. Family and owners may do everything else as well,
+   except look after the member list, which is the owner's (see below). */
+var HELPER_MAY = { get: 1, photos: 1, translate: 1, note: 1, unnote: 1, shop: 1, cooked: 1, rename: 1, invite: 1 };
+
+/** One request from the app: { action, payload, token }. */
+function callApi(body) {
+  try {
+    var action = String((body && body.action) || ''), payload = body && body.payload;
+    if (action === 'join') return { ok: true, data: join_(payload) };
+    var h = house_(), me = null;
+    if (h.on) {
+      me = memberByToken_(h, body.token);
+      if (!me) return { ok: false, need: 'join', error: 'This phone needs a join code.' };
+      if (me.role === 'helper' && !HELPER_MAY[action]) return { ok: false, need: 'family', error: 'Only the family can do that.' };
+      if (payload && typeof payload === 'object' && (action === 'menu' || action === 'note')) payload.by = me.name;
+    }
+    var data;
+    if (action === 'get') { data = getData(payload); data.house = houseFor_(h, me); }
+    else if (action === 'photos') data = getPhotos(payload);
+    else if (action === 'rephoto') data = replacePhoto(payload);
+    else if (action === 'menu') data = saveMenu(payload);
+    else if (action === 'courses') data = saveCourses(payload);
+    else if (action === 'note') data = saveNote(payload, me);
+    else if (action === 'unnote') data = deleteNote(payload, me);
+    else if (action === 'save') data = saveRecipe(payload);
+    else if (action === 'delete') data = deleteRecipe(payload);
+    else if (action === 'reset') data = resetRecipe(payload);
+    else if (action === 'translate') data = translateTexts(payload);
+    else if (action === 'extract') data = extractRecipe(payload);
+    else if (action === 'shop') data = shop_(payload, me);
+    else if (action === 'cooked') data = cooked_(payload, me);
+    else if (me && action === 'invite') data = invite_(payload, me);
+    else if (me && action === 'uninvite') data = uninvite_(payload, me);
+    else if (me && action === 'rename') data = rename_(payload, me);
+    else if (me && action === 'role') data = setRole_(payload, me);
+    else if (me && action === 'unmember') data = unmember_(payload, me);
+    else return { ok: false, error: 'unknown action: ' + action };
+    return { ok: true, data: data };
+  } catch (err) {
+    return { ok: false, error: String(err && err.message || err) };
+  }
+}
+
+/* ---------- the household ----------
+
+   Who may use the cookbook, and as what: owner, family or helper. Until the
+   first owner code is used everything works as it always did, open to any phone
+   with the app. From then on each phone needs a join code, and what a helper's
+   phone may change is decided here rather than on the phone.
+
+   The list is kept in this project's Script Properties, not in the cookbook's
+   data file, so it is never sent to a phone whole and restoring a backup of the
+   recipes cannot bring back somebody who was removed. A phone holds a long
+   random key; only its fingerprint is stored here.                          */
+var HOUSE_KEY = 'household';
+var CODE_DAYS = 7;
+var PHONES_EACH = 4;
+var CODE_LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+/* An unreadable list throws, so a damaged one can never open the cookbook up. */
+function house_() {
+  var raw = PropertiesService.getScriptProperties().getProperty(HOUSE_KEY);
+  return raw ? JSON.parse(raw) : { on: false, members: [], invites: [] };
+}
+
+/** Changes the household one request at a time. fn edits it and returns the answer. */
+function editHouse_(fn) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var h = house_(), now = Date.now();
+    h.invites = h.invites.filter(function (i) { return i.until > now; });
+    var out = fn(h);
+    PropertiesService.getScriptProperties().setProperty(HOUSE_KEY, JSON.stringify(h));
+    return out;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/**
+ * RUN FROM THE EDITOR to set up the household, or to get back in if the owner's
+ * phone is lost. The code appears in the Execution log and nowhere else.
+ */
+function makeOwnerCode() {
+  var code = editHouse_(function (h) {
+    var c = newCode_(), owners = 0;
+    h.invites = h.invites.reverse().filter(function (i) { return i.role !== 'owner' || ++owners < 3; }).reverse();
+    h.invites.push({ code: c, role: 'owner', until: Date.now() + CODE_DAYS * 86400000 });
+    return c;
+  });
+  Logger.log('Owner code: ' + code + '   (works for ' + CODE_DAYS + ' days). In the cookbook: Settings > Household.');
+}
+
+/** RUN FROM THE EDITOR to go back to an open cookbook. Members are remembered. */
+function turnHouseholdOff() {
+  editHouse_(function (h) { h.on = false; });
+  Logger.log('Join codes are off. Any phone with the app can use the cookbook again.');
+}
+
+function newCode_() {
+  var hex = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, ''), out = '';
+  /* Skips the two fixed characters of a UUID; 256 divides evenly by 32. */
+  for (var i = 0; out.length < 8; i += 2) {
+    if (i === 12 || i === 16) continue;
+    out += CODE_LETTERS.charAt(parseInt(hex.substr(i, 2), 16) % 32);
+  }
+  return out;
+}
+function keyPrint_(t) {
+  var b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(t), Utilities.Charset.UTF_8);
+  return Utilities.base64Encode(b);
+}
+function memberByToken_(h, token) {
+  if (!token) return null;
+  var p = keyPrint_(token);
+  for (var i = 0; i < h.members.length; i++) if (h.members[i].keys.indexOf(p) >= 0) return h.members[i];
+  return null;
+}
+function memberById_(h, id) {
+  for (var i = 0; i < h.members.length; i++) if (h.members[i].id === id) return h.members[i];
+  return null;
+}
+function memberByName_(h, name) {
+  for (var i = 0; i < h.members.length; i++) if (h.members[i].name.toLowerCase() === name.toLowerCase()) return h.members[i];
+  return null;
+}
+function cleanName_(n) { return String(n || '').replace(/\s+/g, ' ').trim().slice(0, 30); }
+
+/** What one member is told about the household. Codes are for those who invite. */
+function houseFor_(h, me) {
+  if (!h.on || !me) return { on: false };
+  var out = {
+    on: true,
+    me: { id: me.id, name: me.name, role: me.role },
+    members: h.members.map(function (m) { return { id: m.id, name: m.name, role: m.role }; })
+  };
+  if (me.role !== 'helper') {
+    out.invites = h.invites.filter(function (i) { return i.until > Date.now() && (i.role !== 'owner' || me.role === 'owner'); })
+      .map(function (i) { return { code: i.code, role: i.role, member: i.member || '', until: i.until }; });
+  }
+  return out;
+}
+
+/**
+ * A join code becomes a key for this phone. The code keeps working for the same
+ * person until it runs out, because on an iPhone the browser and the app on the
+ * home screen count as two separate phones.
+ */
+function join_(p) {
+  var code = String((p && p.code) || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  var name = cleanName_(p && p.name);
+  return editHouse_(function (h) {
+    var inv = null;
+    h.invites.forEach(function (i) { if (code && i.code === code) inv = i; });
+    if (!inv) throw new Error('code');
+    var m = inv.member ? memberById_(h, inv.member) : null;
+    if (inv.member && !m) throw new Error('code');
+    if (!m) {
+      if (!name) throw new Error('name');
+      m = memberByName_(h, name);
+      if (m && inv.role !== 'owner') throw new Error('taken');
+      if (m) m.role = 'owner';                         // the owner, back on a new phone
+      else {
+        if (h.members.length >= 20) throw new Error('full');
+        m = { id: 'm' + newCode_(), name: name, role: inv.role, keys: [] };
+        h.members.push(m);
+      }
+      inv.member = m.id;
+    }
+    var token = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '');
+    m.keys = m.keys.concat([keyPrint_(token)]).slice(-PHONES_EACH);
+    if (inv.role === 'owner') h.on = true;
+    return { token: token, house: houseFor_(h, m) };
+  });
+}
+
+/** A new code: for someone new, or for another phone of a member. */
+function invite_(p, me) {
+  return editHouse_(function (h) {
+    var m = p && p.member ? memberById_(h, p.member) : null, role;
+    if (p && p.member) {
+      if (!m) throw new Error('They are no longer in the household.');
+      if (m.id !== me.id && me.role !== 'owner' && !(me.role === 'family' && m.role === 'helper')) throw new Error('Only the owner can do that.');
+      role = m.role;
+    } else {
+      if (me.role === 'helper') throw new Error('Only the family can do that.');
+      role = p && p.role === 'family' ? 'family' : 'helper';
+    }
+    if (h.invites.length >= 20) throw new Error('There are too many unused codes.');
+    var inv = { code: newCode_(), role: role, until: Date.now() + CODE_DAYS * 86400000 };
+    if (m) inv.member = m.id;
+    h.invites.push(inv);
+    return { code: inv.code, house: houseFor_(h, memberById_(h, me.id)) };
+  });
+}
+function uninvite_(p, me) {
+  return editHouse_(function (h) {
+    h.invites = h.invites.filter(function (i) { return i.code !== String(p && p.code) || (i.role === 'owner' && me.role !== 'owner'); });
+    return { house: houseFor_(h, memberById_(h, me.id)) };
+  });
+}
+function rename_(p, me) {
+  var name = cleanName_(p && p.name);
+  return editHouse_(function (h) {
+    var m = memberById_(h, me.id), other = memberByName_(h, name);
+    if (!name) throw new Error('name');
+    if (other && other.id !== m.id) throw new Error('taken');
+    m.name = name;
+    return { house: houseFor_(h, m) };
+  });
+}
+function owners_(h) { return h.members.filter(function (m) { return m.role === 'owner'; }).length; }
+function setRole_(p, me) {
+  if (me.role !== 'owner') throw new Error('Only the owner can do that.');
+  return editHouse_(function (h) {
+    var m = memberById_(h, p && p.member), role = String(p && p.role);
+    if (!m || ['owner', 'family', 'helper'].indexOf(role) < 0) throw new Error('No such member.');
+    if (m.role === 'owner' && role !== 'owner' && owners_(h) < 2) throw new Error('The household needs an owner.');
+    m.role = role;
+    h.invites = h.invites.filter(function (i) { return i.member !== m.id; });
+    return { house: houseFor_(h, memberById_(h, me.id)) };
+  });
+}
+/** Takes someone out. Their phones stop working with the cookbook at once. */
+function unmember_(p, me) {
+  if (me.role !== 'owner') throw new Error('Only the owner can do that.');
+  return editHouse_(function (h) {
+    var m = memberById_(h, p && p.member);
+    if (!m) throw new Error('No such member.');
+    if (m.id === me.id) throw new Error('The household needs an owner.');
+    h.members = h.members.filter(function (x) { return x !== m; });
+    h.invites = h.invites.filter(function (i) { return i.member !== m.id; });
+    return { house: houseFor_(h, memberById_(h, me.id)) };
+  });
+}
+
+/* ---------- the shopping list, one for the household ----------
+
+   Phones send what was done ("add these", "tick that") rather than a whole
+   list, so two people changing it at once cannot undo each other. Every step
+   can safely arrive twice, which lets a phone with no signal at the market keep
+   its steps and send them again later.                                      */
+var SHOP_MAX = 300;
+
+function shop_(p, me) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var d = readData_();
+    ensureRev_(d);
+    var list = d.shop || [];
+    ((p && p.ops) || []).slice(0, 200).forEach(function (o) {
+      if (o.op === 'add') {
+        (o.items || []).slice(0, SHOP_MAX).forEach(function (x) {
+          var id = String((x && x.id) || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+          var en = String((x && x.en) || '').slice(0, 200), cn = String((x && x.cn) || '').slice(0, 200);
+          if (!id || !(en || cn) || list.length >= SHOP_MAX) return;
+          if (list.some(function (y) { return y.id === id || (!y.done && y.en === en && y.cn === cn); })) return;
+          list.push({ id: id, en: en, cn: cn, done: !!x.done, by: me ? me.name : cleanName_(x.by) });
+        });
+      }
+      else if (o.op === 'done') list.forEach(function (y) { if (y.id === o.id) y.done = !!o.done; });
+      else if (o.op === 'remove') list = list.filter(function (y) { return (o.ids || []).indexOf(y.id) < 0; });
+    });
+    d.shop = list;
+    var rev = bumpRev_(d);
+    writeData_(d);
+    return { shop: d.shop, rev: rev };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Marks a dish cooked today, by whom, without touching the recipe itself. */
+function cooked_(p, me) {
+  var id = String((p && p.id) || '');
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    maybeBackup_();
+    var d = readData_(), o = null;
+    ensureRev_(d);
+    if (isCustomId_(id)) d.custom.forEach(function (c) { if (c.id === id) o = c; });
+    else if (/^r\d+$/.test(id)) {
+      o = d.overrides[id] || { id: id };
+      if (o === 'deleted' || o.del) o = null;
+      else d.overrides[id] = o;
+    }
+    if (!o) throw new Error('That dish is no longer in the cookbook.');
+    o.lastCooked = todayHK_();
+    o.cookedBy = me ? me.name : cleanName_(p.by);
+    o.cookedCount = (o.cookedCount || 0) + 1;
+    o.kind = 'home';
+    o.rev = bumpRev_(d);
+    writeData_(d);
+    return o;
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 /** Returns the full app HTML, fetched from GitHub, cached in Drive. */
@@ -583,7 +880,7 @@ function getData(since) {
       rev: 0, full: true,
       overrides: d.overrides, custom: d.custom, tombs: [],
       courses: d.courses || DEFAULT_COURSES, menu: d.menu || null, menus: futureMenus_(d),
-      notes: d.notes || []
+      notes: d.notes || [], shop: d.shop || []
     };
   }
 
@@ -591,7 +888,8 @@ function getData(since) {
   /* Courses, menus and notes are small and always sent whole — a phone that has
      been away for a week gets the current board either way. */
   var head = { rev: d.rev, courses: d.courses || DEFAULT_COURSES,
-               menu: d.menu || null, menus: futureMenus_(d), notes: d.notes || [] };
+               menu: d.menu || null, menus: futureMenus_(d), notes: d.notes || [],
+               shop: d.shop || [] };
 
   if (known === d.rev) { head.unchanged = true; return head; }
 
@@ -732,7 +1030,12 @@ function noteId_() {
   return 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 }
 
-function saveNote(n) {
+function mayEditNote_(note, me) {
+  if (!me || me.role !== 'helper') return true;
+  return note.byId ? note.byId === me.id : note.by === me.name;
+}
+
+function saveNote(n, me) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -759,6 +1062,10 @@ function saveNote(n) {
     var found = null;
     for (var i = 0; i < d.notes.length; i++) if (d.notes[i].id === id) { found = d.notes[i]; break; }
 
+    /* A helper writes notes and changes their own; the starred one is the family's. */
+    if (found && !mayEditNote_(found, me)) throw new Error('Only the family can change that note.');
+    if (me && me.role === 'helper') pinned = !!(found && found.pinned);
+
     if (found) {
       found.text = text;
       found.pinned = pinned;
@@ -778,6 +1085,7 @@ function saveNote(n) {
         book: book,
         rev: rev
       };
+      if (me) found.byId = me.id;
       d.notes.unshift(found);
     }
 
@@ -804,7 +1112,7 @@ function saveNote(n) {
   }
 }
 
-function deleteNote(id) {
+function deleteNote(id, me) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -812,7 +1120,7 @@ function deleteNote(id) {
     ensureRev_(d);
     if (!d.notes) d.notes = [];
     var rev = bumpRev_(d);
-    d.notes = d.notes.filter(function (n) { return n.id !== String(id || ''); });
+    d.notes = d.notes.filter(function (n) { return n.id !== String(id || '') || !mayEditNote_(n, me); });
     writeData_(d);
     return { notes: d.notes, rev: rev };
   } finally {
