@@ -98,6 +98,7 @@ function doPost(e) {
     else if (action === 'save') out = { ok: true, data: saveRecipe(payload) };
     else if (action === 'delete') out = { ok: true, data: deleteRecipe(payload) };
     else if (action === 'reset') out = { ok: true, data: resetRecipe(payload) };
+    else if (action === 'translate') out = { ok: true, data: translateTexts(payload) };
     else if (action === 'extract') out = { ok: true, data: extractRecipe(payload) };
     else out = { ok: false, error: 'unknown action: ' + action };
   } catch (err) {
@@ -474,6 +475,27 @@ function ten_(t) {
 }
 
 /**
+ * English or Chinese text -> Filipino, for whoever reads the cookbook in it.
+ * Takes { texts: [...] } and returns { original: translation }. Nothing is
+ * saved: the phone keeps what it was given. A repeat is answered from the
+ * script cache, so several phones asking for one dish costs one translation.
+ */
+function translateTexts(p) {
+  var out = {}, texts = (p && p.texts) || [], cache = CacheService.getScriptCache();
+  for (var i = 0; i < texts.length && i < 20; i++) {
+    var s = String(texts[i] || '').slice(0, 1200);
+    if (!s || out[s]) continue;
+    var key = 'tl:' + photoHash_(s), got = cache.get(key);
+    if (!got) {
+      try { got = LanguageApp.translate(s, '', 'tl'); } catch (e) { got = ''; }
+      if (got) cache.put(key, got, 21600);
+    }
+    if (got) out[s] = got;
+  }
+  return out;
+}
+
+/**
  * Is translation working, and in which directions?
  *
  * Run this from the Apps Script editor — pick checkTranslation, press Run,
@@ -484,7 +506,8 @@ function checkTranslation() {
   var pairs = [
     ['English to Chinese', 'Steamed egg with minced pork', function (t) { return tzh_(t); }],
     ['Chinese to English', '滑蛋蝦仁', function (t) { return ten_(t); }],
-    ['Chinese to English (longer)', '蝦仁 150克，雞蛋 4隻', function (t) { return ten_(t); }]
+    ['Chinese to English (longer)', '蝦仁 150克，雞蛋 4隻', function (t) { return ten_(t); }],
+    ['English to Filipino', 'Steam the fish for 8 minutes', function (t) { return translateTexts({ texts: [t] })[t]; }]
   ];
   for (var i = 0; i < pairs.length; i++) {
     var got = '';
