@@ -205,7 +205,7 @@ function whoAmI(){ try{ return localStorage.getItem(WHO_KEY)||''; }catch(e){ ret
 function setWho(n){ try{ localStorage.setItem(WHO_KEY, n); }catch(e){} }
 function today_(){ return dayKey(0); }
 const AVATAR = 'data:image/png;base64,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';
-const PREFS = ['favs','shopping','size','showCn','wake','role','lang','showEn','tok','mustJoin','house','shopQ','shopShared'];
+const PREFS = ['favs','shopping','size','showCn','wake','role','lang','showEn','tok','codes','mustJoin','house','shopQ','shopShared'];
 const GAS = typeof google!=='undefined' && google.script && google.script.run;
 /* When the page is served from GitHub Pages there is no google.script.run, so
    we talk to the same Apps Script backend over https instead. Content-type
@@ -263,7 +263,7 @@ const S = {
   view:'home', cat:'all', query:'', recipeId:null, step:0,
   sheet:false, market:null, toast:'',
   favs:[], shopping:[], size:'m', showCn:true, wake:true, book:DEFAULT_BOOK,
-  tok:'', mustJoin:false, house:null, shopQ:[], shopShared:false, member:null, showCode:'',
+  tok:'', codes:[], mustJoin:false, house:null, shopQ:[], shopShared:false, member:null, showCode:'',
   role:'', lang:'en', showEn:true, kind:'all', who:null,
   customs:[], overrides:{}, rev:0,
   menus:{}, menuDate:'', menuBook:'', menuPick:'', pickCat:'', pickKind:'',
@@ -283,6 +283,41 @@ let wakeLock=null, toastT=null;
    by the English text itself, so a dish that is edited can never be shown with
    an out-of-date translation. */
 const UI_FIL = {
+"+ Add a dish":"+ Magdagdag ng lutuin",
+"Ingredient and amount":"Sangkap at dami",
+"What to do":"Ano ang gagawin",
+"Add a photo of this step":"Magdagdag ng litrato ng hakbang",
+"Edit dish":"I-edit ang lutuin",
+"New dish":"Bagong lutuin",
+"Saving…":"Sine-save…",
+"Save":"I-save",
+"Tap to use your own photo instead":"Pindutin para gamitin ang sarili mong litrato",
+"Add a photo of the dish":"Magdagdag ng litrato ng lutuin",
+"Start from a link":"Magsimula sa isang link",
+"The dish":"Ang lutuin",
+"Paste a recipe page or YouTube link — we'll fill in the ingredients and steps for you, in both languages.":"I-paste ang link ng recipe o YouTube — kami ang maglalagay ng mga sangkap at hakbang.",
+"Working…":"Sandali lang…",
+"Fill in from this link":"Kunin mula sa link na ito",
+"Name of the dish":"Pangalan ng lutuin",
+"Name in Chinese (leave blank to translate)":"Pangalan sa Chinese (iwanang blangko)",
+"Write in Filipino or English. The family sees it in English and Chinese.":"Magsulat sa Filipino o English. Makikita ito ng pamilya sa English at Chinese.",
+"Cooked at home before?":"Naluto na ba sa bahay?",
+"YouTube link":"YouTube link",
+"+ Add ingredient":"+ Magdagdag ng sangkap",
+"+ Add step":"+ Magdagdag ng hakbang",
+"The little thing that makes it ours…":"Ang espesyal na sikreto ng lutuin…",
+"Save changes":"I-save ang binago",
+"Add to the cookbook":"Idagdag sa cookbook",
+"Delete this dish":"Burahin ang lutuin",
+"Give the dish a name first":"Lagyan muna ng pangalan ang lutuin",
+"Saved for everyone":"Na-save para sa lahat",
+"Added to the cookbook":"Naidagdag sa cookbook",
+"Remove this dish from the family cookbook?":"Alisin ang lutuing ito sa cookbook?",
+"You can change the dishes you added yourself.":"Mababago mo lang ang mga lutuing idinagdag mo.",
+"You can remove the dishes you added yourself.":"Maaalis mo lang ang mga lutuing idinagdag mo.",
+"Someone here already uses that name. If that is you, ask for a code for another phone. If not, add an initial.":"May gumagamit na ng pangalang iyan. Kung ikaw iyon, humingi ng code para sa ibang telepono. Kung hindi, magdagdag ng inisyal.",
+"This code already belongs to someone else. Ask the family for your own code.":"May gumagamit na ng code na ito. Humingi sa pamilya ng sarili mong code.",
+"Your code was filled in from the link":"Nailagay na ang code mula sa link",
 "Owner":"May-ari",
 "Household":"Sambahayan",
 "Set up the household":"I-set up ang sambahayan",
@@ -1278,6 +1313,11 @@ function setKind(id, kind){
    away. The family keeps the whole cookbook. This tidies the screen; it is not
    a lock, because the cookbook has no passwords. */
 const isHelper = () => S.role==='helper';
+/* A helper adds dishes, and changes the ones she added. The back end holds to
+   the same rule; an older one that does not know it sends no "can". */
+const mayAdd = () => !isHelper() || !houseOn() || !!(S.house.can && S.house.can.add);
+const mayEdit = r => !isHelper() || (!!r && mayAdd() && /^[cu]/.test(String(r.id)) &&
+  (r.addedById && houseOn() ? r.addedById===S.house.me.id : !!r.addedBy && r.addedBy===whoAmI()));
 const PEOPLE_KEY = 'tinsCookbook.people.v1';
 const PERSON = ['role','lang','showCn','showEn','size','favs','tok'];
 function people(){ try{ return JSON.parse(localStorage.getItem(PEOPLE_KEY)||'{}') || {}; }catch(e){ return {}; } }
@@ -1320,7 +1360,7 @@ function whoHtml(){
       ${others.length?`<div class="whobtns">${others.map((n,i)=>`<span data-act="switchTo:${i}">${esc(n)}</span>`).join('')}</div>`:''}
       <div style="display:flex;gap:.4em;margin-top:1em">${LANGS.map(l=>pick('whoLang', l.key, l.name, '', w.lang===l.key)).join('')}</div>
       <input id="whoInput" data-in="whoname" value="${esc(w.name)}" placeholder="${L('Your name')}${c(' 你嘅名')}" class="finput" style="margin-top:.8em;text-align:center;font-size:1.05em">
-      ${w.join?`<input id="codeInput" data-in="whocode" value="${esc(w.code||'')}" placeholder="${L('Join code')}${c(' 加入碼')}" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="12" class="finput ins" style="margin-top:.6em;text-align:center;font-size:1.15em;font-weight:700;letter-spacing:.1em">
+      ${w.join?`${w.linked?`<div class="ins" style="font-size:.84em;font-weight:600;color:#6B7A45;margin-top:.8em">✓ ${L('Your code was filled in from the link')}${c(' 已填好加入碼')}</div>`:''}<input id="codeInput" data-in="whocode" value="${esc(w.code||'')}" placeholder="${L('Join code')}${c(' 加入碼')}" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="12" class="finput ins" style="margin-top:.6em;text-align:center;font-size:1.15em;font-weight:700;letter-spacing:.1em">
       <div style="font-size:.84em;color:#7A6A52;line-height:1.45;margin-top:.7em">${w.setup?L('Your owner code is in Google Apps Script. After this, every other phone needs its own join code, which you send from Settings.'):L('Ask the family for your code. It decides what you can do here.')+c('<br>請向屋企人攞加入碼。')}</div>`
       :houseOn()?'':`<div style="display:flex;gap:.4em;margin-top:.8em">
         ${pick('whoRole','family',L('Family')+c(' 家人'), L('Plan, add and edit dishes'), w.role==='family')}
@@ -1405,14 +1445,13 @@ function needJoin(){
   if(S.mustJoin && S.askWho && !S.tok) return;             /* already asking */
   const removed = !!S.tok;
   S.mustJoin = true; S.house = null;
-  if(removed){
-    S.tok=''; forgetPerson(whoAmI());
-    S.customs=[]; S.overrides={}; S.menus={}; S.notes=[]; S.shopping=[]; S.shopQ=[]; S.rev=0;
-    cacheShared();
-  }
+  if(removed){ S.tok=''; forgetPerson(whoAmI()); S.shopping=[]; S.shopQ=[]; }
+  /* The family's own dishes, menus and notes are not kept behind the question. */
+  S.customs=[]; S.overrides={}; S.menus={}; S.notes=[]; S.rev=0;
+  cacheShared();
   const typed = S.askWho && S.who ? S.who : null;
   openWho(false);
-  if(typed) Object.assign(S.who, {name:typed.name, lang:typed.lang, code:typed.code});
+  if(typed) Object.assign(S.who, {name:typed.name, lang:typed.lang, code:typed.code, linked:typed.linked});
   S.who.join = true; S.who.locked = true;
   persist();
   if(S.view==='edit' || S.view==='cook') landing();
@@ -1421,12 +1460,14 @@ function needJoin(){
 const JOIN_WRONG = {
   code:'That code is not right, or it has run out. Ask for a new one.',
   name:'Please type your name.',
-  taken:'Someone here already uses that name. Add an initial.',
+  taken:'Someone here already uses that name. If that is you, ask for a code for another phone. If not, add an initial.',
+  used:'This code already belongs to someone else. Ask the family for your own code.',
   full:'The household is full.',
 };
 function joinHouse(){
   const w=S.who; if(!w || S.saving) return;
   const code=String(w.code||'').toUpperCase().replace(/[^A-Z0-9]/g,''), name=String(w.name||'').trim();
+  if(!name){ flash(t(JOIN_WRONG.name)); return; }
   if(code.length!==8){ flash(t('A join code has 8 letters and numbers')); return; }
   const fresh=!!w.fresh;
   S.saving=true;
@@ -1435,6 +1476,7 @@ function joinHouse(){
     S.saving=false; hideToast();
     if(fresh){ rememberPerson(); S.favs=[]; S.showEn=true; S.shopping=[]; S.shopQ=[]; setWho(''); }
     const l=LANGS.find(x=>x.key===w.lang)||LANGS[0];
+    S.codes=S.codes.concat([code]).slice(-20);
     S.tok=r.token; S.lang=l.lang; if(l.lang==='en' || fresh) S.showCn=l.cn;
     S.role=''; S.askWho=false; S.who=null;
     applyHouse(r.house); persist(); render(); flash(t('Hello')+' '+whoAmI()+'!');
@@ -1462,8 +1504,8 @@ function inviteFor(code){ return ((S.house&&S.house.invites)||[]).find(i=>i.code
 function inviteText(code){
   return "Tin's Family Cookbook\n" + APP_LINK + '#join=' + code + '\n\n' +
     'Your join code / Ang iyong code / 加入碼: ' + codeShown(code) + '\n' +
-    'Open the link, type your name and tap Done. If the cookbook is already on your home screen, open it there and type the code.\n' +
-    'Buksan ang link, ilagay ang pangalan at pindutin ang Tapos. Kung nasa home screen na ang cookbook, doon ito buksan at ilagay ang code.';
+    'This code is for you only. Open the link, type your name and tap Done. If the cookbook is already on your home screen, open it there and type the code.\n' +
+    'Para sa iyo lang ang code na ito. Buksan ang link, ilagay ang pangalan at pindutin ang Tapos. Kung nasa home screen na ang cookbook, doon ito buksan at ilagay ang code.';
 }
 function houseHtml(){
   if(!S.house) return '';
@@ -1503,8 +1545,9 @@ function codePopHtml(){
       <div style="font-size:1.25em;line-height:1.25">${t('Join code')}${zh(' 加入碼')}</div>
       <div style="font-size:.92em;color:#7A6A52;margin-top:.3em">${m?esc(m.name):i?roleName(i.role):''}</div>
       <div class="ins" style="font-size:1.9em;font-weight:700;letter-spacing:.1em;color:#8A5A33;margin:.55em 0 .35em;user-select:all;-webkit-user-select:all">${codeShown(code)}</div>
-      <div style="font-size:.86em;color:#7A6A52;line-height:1.45">${t('For one person only. Works until')} ${esc(till)}.</div>
+      <div style="font-size:.86em;color:#7A6A52;line-height:1.45">${t('For one person only. Works until')} ${esc(till)}.${i&&!i.member?'<br>'+t('The link fills the code in, so send it only to that person.'):''}</div>
       <div data-act="sendCode" class="ybtn ins" style="margin-top:1em;border-radius:.85em;padding:.85em;font-weight:700">${t('Send the code')}${zh(' 傳送')}</div>
+      ${i&&!i.member&&i.role!=='owner'?`<div data-act="invite:${i.role}" class="ins" style="margin-top:.55em;border:1.5px solid #EADFC2;border-radius:.8em;padding:.8em;font-size:.94em;font-weight:700;color:#8A5A33;cursor:pointer">${t(i.role==='helper'?'+ Another code for the next helper':'+ Another code for the next person')}</div>`:''}
       ${i&&(i.role!=='owner'||isOwner())?`<div data-act="cancelCode" class="ins" style="color:#A0947E;cursor:pointer;padding:.9em .6em 0;font-size:.88em;font-weight:600">${t('Cancel this code')}</div>`:''}`);
 }
 function memberPopHtml(){
@@ -1647,6 +1690,7 @@ function loadCache(){
     if(!c) return false;
     S.overrides = c.overrides || {};
     S.customs = c.custom || [];
+    learnFil(S.customs);
     S.rev = c.rev || 0;
     if(c.courses) setCourses(c.courses);
     S.menus = c.menus || (c.menu && c.menu.date ? {[c.menu.date]: c.menu} : {});
@@ -1676,6 +1720,7 @@ function applyServer(d){
     });
     (d.tombs||[]).forEach(t=>{ S.customs = S.customs.filter(x=>x.id!==t.id); });
   }
+  learnFil(d.custom);
   S.rev = d.rev || 0;
   return true;
 }
@@ -1991,6 +2036,7 @@ function homeHtml(){
     <div class="pane grid-pane" style="flex:1;overflow-y:auto;padding:${S.cat==='fav'?'1em':'0'} 1.25em 1.25em;-webkit-overflow-scrolling:touch">
       ${S.cat==='fav'||isHelper()?'':noticeCardHtml()}
       ${S.cat==='fav'||isHelper()?'':todayCardHtml()}
+      ${isHelper()&&mayAdd()&&S.cat!=='fav'?`<div data-act="goAdd" class="ybtn ins" style="margin-bottom:.9em;border-radius:.85em;padding:.85em;text-align:center;font-weight:700">${t('+ Add a dish')}${zh(' 加菜式')}</div>`:''}
       ${kindBarHtml()}
       <div id="gridzone">${gridZoneHtml()}</div>
     </div>
@@ -2394,7 +2440,7 @@ function recipeHtml(r){
       <div data-act="recipeBack" class="ins" style="position:absolute;top:.75em;left:.75em;display:flex;align-items:center;gap:.35em;height:2.8em;padding:0 1em 0 .8em;border-radius:1.4em;background:rgba(20,16,12,.72);border:1px solid rgba(255,255,255,.35);color:#FFFBEE;font-size:.92em;font-weight:600;cursor:pointer">‹ ${t('Back')}</div>
       <div style="position:absolute;top:.75em;right:.75em;display:flex;gap:.5em">
         <span data-act="toggleFav" style="width:2.8em;height:2.8em;border-radius:50%;background:rgba(20,16,12,.72);border:1px solid rgba(255,255,255,.35);color:${favC};display:flex;align-items:center;justify-content:center;font-size:1em;cursor:pointer">♥</span>
-        ${isHelper()?'':`<span data-act="editThis" class="ins" style="height:2.8em;padding:0 1em;border-radius:1.4em;background:rgba(20,16,12,.72);border:1px solid rgba(255,255,255,.35);color:#FFFBEE;display:flex;align-items:center;justify-content:center;font-size:.92em;font-weight:600;cursor:pointer">Edit</span>`}
+        ${!mayEdit(r)?'':`<span data-act="editThis" class="ins" style="height:2.8em;padding:0 1em;border-radius:1.4em;background:rgba(20,16,12,.72);border:1px solid rgba(255,255,255,.35);color:#FFFBEE;display:flex;align-items:center;justify-content:center;font-size:.92em;font-weight:600;cursor:pointer">Edit</span>`}
       </div>
     </div>
     <div style="padding:1em 1.25em 2em">
@@ -2513,13 +2559,13 @@ function editHtml(){
   const d=S.draft;
   const cats=COURSES.map(c=>{
     const on=d.cat===c.key;
-    return `<span data-act="pickDraftCat:${c.key}" style="padding:.5em .95em;border-radius:1.3em;background:${on?'#F7C948':'#FFFBEE'};color:#4A4A46;border:1px solid ${on?'#F7C948':'#EADFC2'};font-size:.95em;cursor:pointer">${esc(c.en)}</span>`;
+    return `<span data-act="pickDraftCat:${c.key}" style="padding:.5em .95em;border-radius:1.3em;background:${on?'#F7C948':'#FFFBEE'};color:#4A4A46;border:1px solid ${on?'#F7C948':'#EADFC2'};font-size:.95em;cursor:pointer">${esc(courseName(c))}</span>`;
   }).join('');
   const ingRows=d.ing.map((row,i)=>`
     <div style="display:flex;gap:.45em;align-items:flex-start">
       <input data-in="ing:${i}:0" value="${esc(row[0])}" style="width:2.6em;flex:none;text-align:center;background:#FFFBEE;border:1px solid #EADFC2;border-radius:.7em;padding:.75em 0;font-size:1em;outline:none">
       <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:.35em">
-        <input data-in="ing:${i}:1" value="${esc(row[1])}" placeholder="Ingredient &amp; amount" class="finput" style="padding:.7em .85em">
+        <input data-in="ing:${i}:1" value="${esc(row[1])}" placeholder="${t('Ingredient and amount')}" class="finput" style="padding:.7em .85em">
         <input data-in="ing:${i}:2" value="${esc(row[2])}" placeholder="${zh('中文')}" class="finput tc" style="padding:.6em .85em;font-size:.9em;color:#7A6A52;font-family:'Noto Serif TC',serif">
       </div>
       <span data-act="remIng:${i}" style="flex:none;color:#B0A28C;font-size:1.2em;padding:.5em .25em;cursor:pointer">×</span>
@@ -2528,12 +2574,12 @@ function editHtml(){
     <div style="display:flex;gap:.55em;align-items:flex-start">
       <span class="ins" style="flex:none;font-size:.8em;font-weight:700;color:#8A5A33;padding-top:.9em">${String(i+1).padStart(2,'0')}</span>
       <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:.35em">
-        <textarea data-in="step:${i}:0" rows="2" placeholder="What to do" class="f2">${esc(row[0])}</textarea>
+        <textarea data-in="step:${i}:0" rows="2" placeholder="${t('What to do')}" class="f2">${esc(row[0])}</textarea>
         <textarea data-in="step:${i}:1" rows="2" placeholder="${zh('中文步驟')}" class="f2 tc" style="padding:.6em .85em;font-size:.9em;color:#7A6A52;font-family:'Noto Serif TC',serif;line-height:1.5">${esc(row[1])}</textarea>
         <label class="ins" style="display:flex;align-items:center;gap:.5em;font-size:.78em;color:#8A5A33;cursor:pointer">
           <input type="file" accept="image/*" data-in="stepphoto:${i}" style="display:none">
-          <span style="border:1px dashed #DCCFAF;border-radius:.5em;padding:.35em .7em">${row[2]?'✓ Photo added' + zh(' 已有相片'):'📷 Add a photo of this step' + zh(' 加步驟相片')}</span>
-          ${row[2]?`<span data-act="remStepPhoto:${i}" style="color:#B0A28C">remove</span>`:''}
+          <span style="border:1px dashed #DCCFAF;border-radius:.5em;padding:.35em .7em">${row[2]?'✓ '+t('Photo added') + zh(' 已有相片'):'📷 '+t('Add a photo of this step') + zh(' 加步驟相片')}</span>
+          ${row[2]?`<span data-act="remStepPhoto:${i}" style="color:#B0A28C">${t('Remove')}</span>`:''}
         </label>
         ${row[2]?imgTag(row[2],'stepimg','max-height:8em;object-fit:cover'):''}
       </div>
@@ -2542,46 +2588,46 @@ function editHtml(){
   return `
   <div style="flex:1;display:flex;flex-direction:column;min-height:0">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:.75em;padding:1em 1.25em .8em;border-bottom:1px solid #EADFC2;flex:none">
-      <span data-act="cancelEdit" class="ins" style="font-size:.92em;font-weight:600;color:#87806F;cursor:pointer;padding:.3em .2em">Cancel</span>
-      <span style="font-size:1.05em">${S.editingId?'Edit dish':'New dish'}</span>
-      <span data-act="saveDraft" class="ins" style="font-size:.92em;font-weight:700;color:#8A5A33;cursor:pointer;padding:.3em .2em">${S.saving?'Saving…':'Save'}</span>
+      <span data-act="cancelEdit" class="ins" style="font-size:.92em;font-weight:600;color:#87806F;cursor:pointer;padding:.3em .2em">${t('Cancel')}</span>
+      <span style="font-size:1.05em">${t(S.editingId?'Edit dish':'New dish')}</span>
+      <span data-act="saveDraft" class="ins" style="font-size:.92em;font-weight:700;color:#8A5A33;cursor:pointer;padding:.3em .2em">${t(S.saving?'Saving…':'Save')}</span>
     </div>
     <div class="pane" style="flex:1;overflow-y:auto;padding:1.1em 1.25em 2.5em">
       <label${phMark(d.img)} style="display:block;position:relative;border-radius:1em;overflow:hidden;border:1.5px dashed #DCCFAF;background-color:#FFFBEE;${bgStyle(d.img)};background-size:cover;background-position:center;height:9em;cursor:pointer">
         <input data-in="photo" type="file" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer">
-        <div class="ins" style="position:absolute;inset:auto 0 0 0;padding:.6em;text-align:center;background:rgba(74,74,70,.72);color:#FFFBEE;font-size:.82em;font-weight:600">${d.img?'Tap to use your own photo instead':'Add a photo of the dish'}</div>
+        <div class="ins" style="position:absolute;inset:auto 0 0 0;padding:.6em;text-align:center;background:rgba(74,74,70,.72);color:#FFFBEE;font-size:.82em;font-weight:600">${t(d.img?'Tap to use your own photo instead':'Add a photo of the dish')}</div>
       </label>
-      <div class="eyebrow" style="margin:1.4em 0 .6em">Start from a link</div>
+      <div class="eyebrow" style="margin:1.4em 0 .6em">${t('Start from a link')}</div>
       <div style="background:#FFFBEE;border:1px solid #EADFC2;border-radius:.85em;padding:.85em">
-        <div style="font-size:.92em;color:#6E6357;line-height:1.45">Paste a recipe page or YouTube link — we'll fill in the ingredients and steps for you, in both languages.</div>
+        <div style="font-size:.92em;color:#6E6357;line-height:1.45">${t("Paste a recipe page or YouTube link — we'll fill in the ingredients and steps for you, in both languages.")}</div>
         <input data-in="dsource" value="${esc(d.source)}" placeholder="https://…" class="ins" style="width:100%;background:#FAF2DD;border:1px solid #EADFC2;border-radius:.6em;padding:.7em .8em;font-size:.95em;outline:none;margin-top:.6em">
-        <div data-act="runImport" class="ins" style="margin-top:.55em;background:${S.importing?'#F5E9CC':'#F7C948'};color:${S.importing?'#8A5A33':'#4A4A46'};border:1px solid #8A5A33;border-radius:.6em;padding:.75em;text-align:center;font-size:.92em;font-weight:700;cursor:pointer">${S.importing?'Working…':'Fill in from this link'}</div>
+        <div data-act="runImport" class="ins" style="margin-top:.55em;background:${S.importing?'#F5E9CC':'#F7C948'};color:${S.importing?'#8A5A33':'#4A4A46'};border:1px solid #8A5A33;border-radius:.6em;padding:.75em;text-align:center;font-size:.92em;font-weight:700;cursor:pointer">${t(S.importing?'Working…':'Fill in from this link')}</div>
         ${S.importNote?`<div class="ins" id="importNote" style="margin-top:.55em;font-size:.85em;color:${S.importErr?'#8A5A33':'#6B7A45'};line-height:1.4">${esc(S.importNote)}</div>`:''}
       </div>
-      <div class="eyebrow" style="margin:1.4em 0 .6em">The dish</div>
-      <input data-in="den" value="${esc(d.en)}" placeholder="Name in English${zh('（留空會由中文翻譯）')}" class="finput" style="font-size:1.05em;font-family:'Newsreader','Noto Serif TC',serif">
-      <input data-in="dcn" value="${esc(d.cn)}" placeholder="${zh('中文名（留空會自動翻譯）') || 'Name in Chinese (leave blank to translate)'}" class="finput tc" style="font-size:.95em;margin-top:.5em;color:#7A6A52;font-family:'Noto Serif TC',serif">
-      <div style="display:flex;flex-wrap:wrap;gap:.45em;margin-top:.7em">${cats}<span data-act="newCourse" style="padding:.5em .95em;border-radius:1.3em;background:#FFFBEE;color:#8A5A33;border:1px dashed #DCCFAF;font-size:.95em;cursor:pointer">+ New</span></div>
-      <div class="eyebrow" style="margin:1.1em 0 .5em">Cooked at home before?${zh(' 屋企煮過未')}</div>
-      <div style="display:flex;gap:.45em">${KINDS.map(k=>`<span data-act="pickDraftKind:${k.key}" class="ins" style="flex:1;text-align:center;padding:.6em 0;border-radius:.7em;background:${d.kind===k.key?'#F7C948':'#FFFBEE'};border:1px solid ${d.kind===k.key?'#F7C948':'#EADFC2'};font-size:.92em;font-weight:${d.kind===k.key?700:600};cursor:pointer">${k.en}${zh(' '+k.cn)}</span>`).join('')}</div>
+      <div class="eyebrow" style="margin:1.4em 0 .6em">${t('The dish')}</div>
+      ${S.lang==='fil'?`<div style="font-size:.88em;color:#7A6A52;line-height:1.45;margin-bottom:.6em">${t('Write in Filipino or English. The family sees it in English and Chinese.')}</div>`:''}
+      <input data-in="den" value="${esc(d.en)}" placeholder="${S.lang==='fil'?t('Name of the dish'):'Name in English'}${zh('（留空會由中文翻譯）')}" class="finput" style="font-size:1.05em;font-family:'Newsreader','Noto Serif TC',serif">
+      <input data-in="dcn" value="${esc(d.cn)}" placeholder="${zh('中文名（留空會自動翻譯）') || t('Name in Chinese (leave blank to translate)')}" class="finput tc" style="font-size:.95em;margin-top:.5em;color:#7A6A52;font-family:'Noto Serif TC',serif">
+      <div style="display:flex;flex-wrap:wrap;gap:.45em;margin-top:.7em">${cats}${isHelper()?'':`<span data-act="newCourse" style="padding:.5em .95em;border-radius:1.3em;background:#FFFBEE;color:#8A5A33;border:1px dashed #DCCFAF;font-size:.95em;cursor:pointer">+ New</span>`}</div>
+      <div class="eyebrow" style="margin:1.1em 0 .5em">${t('Cooked at home before?')}${zh(' 屋企煮過未')}</div>
+      <div style="display:flex;gap:.45em">${KINDS.map(k=>`<span data-act="pickDraftKind:${k.key}" class="ins" style="flex:1;text-align:center;padding:.6em 0;border-radius:.7em;background:${d.kind===k.key?'#F7C948':'#FFFBEE'};border:1px solid ${d.kind===k.key?'#F7C948':'#EADFC2'};font-size:.92em;font-weight:${d.kind===k.key?700:600};cursor:pointer">${t(k.en)}${zh(' '+k.cn)}</span>`).join('')}</div>
       <div style="display:flex;gap:.5em;margin-top:.7em">
         <input data-in="dtime" value="${esc(d.time)}" placeholder="30 min" class="finput" style="flex:1;min-width:0;width:auto">
-        <input data-in="dserves" value="${esc(d.serves)}" placeholder="Serves 4" class="finput" style="flex:1;min-width:0;width:auto">
+        <input data-in="dserves" value="${esc(d.serves)}" placeholder="${t('Serves')} 4" class="finput" style="flex:1;min-width:0;width:auto">
       </div>
       <div style="display:flex;gap:.5em;margin-top:.5em">
-        <input data-in="daddedby" value="${esc(d.addedBy)}" placeholder="Added by" class="finput" style="flex:1;min-width:0;width:auto">
-        <input data-in="dyt" value="${esc(d.ytid)}" placeholder="YouTube link" class="finput" style="flex:1;min-width:0;width:auto">
+        <input data-in="dyt" value="${esc(d.ytid)}" placeholder="${t('YouTube link')}" class="finput" style="flex:1;min-width:0;width:auto">
       </div>
-      <div class="rule" style="margin:1.5em 0 .6em"><span class="eyebrow">Ingredients</span><span class="line"></span></div>
+      <div class="rule" style="margin:1.5em 0 .6em"><span class="eyebrow">${t('Ingredients')}</span><span class="line"></span></div>
       <div style="display:flex;flex-direction:column;gap:.5em">${ingRows}</div>
-      <div data-act="addIng" class="addrow">+ Add ingredient</div>
-      <div class="rule" style="margin:1.5em 0 .6em"><span class="eyebrow">Method</span><span class="line"></span></div>
+      <div data-act="addIng" class="addrow">${t('+ Add ingredient')}</div>
+      <div class="rule" style="margin:1.5em 0 .6em"><span class="eyebrow">${t('Method')}</span><span class="line"></span></div>
       <div style="display:flex;flex-direction:column;gap:.6em">${stepRows}</div>
-      <div data-act="addStep" class="addrow">+ Add step</div>
-      <div class="eyebrow" style="margin:1.5em 0 .6em">Family note</div>
-      <textarea data-in="dtip" rows="3" placeholder="The little thing that makes it ours…" class="f2" style="font-style:italic;font-family:'Newsreader','Noto Serif TC',serif;line-height:1.5;padding:.8em .9em">${esc(d.tip)}</textarea>
-      <div data-act="saveDraft" class="ybtn ins" style="margin-top:1.4em;border-radius:.85em;padding:1em;text-align:center;font-size:1.05em;font-weight:700">${S.saving?'Saving…':(S.editingId?'Save changes':'Add to the cookbook')}</div>
-      ${S.editingId?`<div data-act="deleteDish" class="ins" style="margin-top:.7em;text-align:center;font-size:.88em;font-weight:600;color:#A0947E;cursor:pointer;padding:.7em">Delete this dish</div>`:''}
+      <div data-act="addStep" class="addrow">${t('+ Add step')}</div>
+      <div class="eyebrow" style="margin:1.5em 0 .6em">${t('Family note')}</div>
+      <textarea data-in="dtip" rows="3" placeholder="${t('The little thing that makes it ours…')}" class="f2" style="font-style:italic;font-family:'Newsreader','Noto Serif TC',serif;line-height:1.5;padding:.8em .9em">${esc(d.tip)}</textarea>
+      <div data-act="saveDraft" class="ybtn ins" style="margin-top:1.4em;border-radius:.85em;padding:1em;text-align:center;font-size:1.05em;font-weight:700">${t(S.saving?'Saving…':(S.editingId?'Save changes':'Add to the cookbook'))}</div>
+      ${S.editingId?`<div data-act="deleteDish" class="ins" style="margin-top:.7em;text-align:center;font-size:.88em;font-weight:600;color:#A0947E;cursor:pointer;padding:.7em">${t('Delete this dish')}</div>`:''}
     </div>
   </div>`;
 }
@@ -3027,6 +3073,7 @@ function browseHtml(){
     <div class="pane grid-pane" style="flex:1;overflow-y:auto;padding:0 1.35em 1.35em">
       ${S.cat==='fav'||isHelper()?'':noticeCardHtml()}
       ${S.cat==='fav'||isHelper()?'':todayCardHtml()}
+      ${isHelper()&&mayAdd()&&S.cat!=='fav'?`<div data-act="goAdd" class="ybtn ins" style="margin-bottom:.9em;border-radius:.85em;padding:.85em;text-align:center;font-weight:700">${t('+ Add a dish')}${zh(' 加菜式')}</div>`:''}
       ${kindBarHtml()}
       <div id="gridzone">${gridZoneHtml()}</div>
     </div>
@@ -3054,7 +3101,7 @@ function recipePaneHtml(r){
       <div style="position:absolute;top:0;left:0;right:0;height:4.7em;background:linear-gradient(rgba(0,0,0,.4),transparent);pointer-events:none"></div>
       <div style="position:absolute;top:.85em;right:1em;display:flex;gap:.5em">
         <span data-act="toggleFav" style="height:2.4em;padding:0 .95em;border-radius:1.2em;background:rgba(20,16,12,.72);border:1px solid rgba(255,255,255,.35);color:${favC};display:flex;align-items:center;font-size:.95em;cursor:pointer">♥</span>
-        ${isHelper()?'':`<span data-act="editThis" class="ins" style="height:2.4em;padding:0 1.1em;border-radius:1.2em;background:rgba(20,16,12,.72);border:1px solid rgba(255,255,255,.35);color:#FFFBEE;display:flex;align-items:center;font-size:.85em;font-weight:600;cursor:pointer">Edit</span>`}
+        ${!mayEdit(r)?'':`<span data-act="editThis" class="ins" style="height:2.4em;padding:0 1.1em;border-radius:1.2em;background:rgba(20,16,12,.72);border:1px solid rgba(255,255,255,.35);color:#FFFBEE;display:flex;align-items:center;font-size:.85em;font-weight:600;cursor:pointer">Edit</span>`}
       </div>
     </div>
     <div class="pane" style="flex:1;overflow-y:auto;padding:1.35em 1.85em 2em">
@@ -3331,15 +3378,44 @@ function upsert(saved){
     S.overrides[saved.id]=saved;
   }
 }
+/* A refusal in the back end's own words, when it is one we know; otherwise the
+   usual advice. Blaming the connection for a refusal sends people the wrong way. */
+const whyNot = (e, other) => { const m=String((e && e.message)||''); return t(/^(Only|You can)/.test(m) ? m : other); };
+/* An amount changed in one language must not stay behind in the other: the kitchen
+   would cook from the old one. The other half is cleared, and translated afresh. */
+function refreshPairs(clean, prev){
+  if(!prev) return;
+  const fix = (row, a, b, olds) => {
+    if(!row[a] || !row[b]) return;
+    const o = olds.find(x=>x && (x[a]===row[a] || x[b]===row[b])); if(!o) return;
+    if(o[b]===row[b] && o[a]!==row[a] && numbersIn(o[a])!==numbersIn(row[a])) row[b]='';
+    else if(o[a]===row[a] && o[b]!==row[b] && numbersIn(o[b])!==numbersIn(row[b])) row[a]='';
+  };
+  const same = (olds, row, a, b) => olds.some(x=>x && x[a]===row[a] && x[b]===row[b]);
+  clean.ing.forEach(r=>{ if(!same(prev.ing||[], r, 1, 2)) fix(r, 1, 2, prev.ing||[]); });
+  clean.steps.forEach(r=>{ if(!same(prev.steps||[], r, 0, 1)) fix(r, 0, 1, prev.steps||[]); });
+}
+/* What was typed just now, as opposed to filled in from a link or already there:
+   only that can be Filipino, and the back end turns it into English. */
+const enParts = r => r ? [r.en, r.tip].concat((r.ing||[]).map(i=>i[1]), (r.steps||[]).map(x=>x[0])).map(x=>String(x||'').trim()).filter(Boolean) : [];
+function typedNow(clean, prev, given){
+  const known = enParts(prev).concat(given||[]);
+  return enParts(clean).filter(x=>known.indexOf(x)<0 && !/[\u4e00-\u9fff]/.test(x));
+}
+/* The words a dish was first written in, for whoever reads in Filipino. */
+function learnFil(list){
+  (list||[]).forEach(r=>{ if(r && r.fil && typeof r.fil==='object') Object.keys(r.fil).forEach(k=>{ FILC[k]=String(r.fil[k]); }); });
+}
 async function saveDraft(){
   if(S.saving) return;
   const d=S.draft; if(!d) return;
-  if(!d.en.trim() && !d.cn.trim()){ flash('Give the dish a name first'); return; }
+  if(!d.en.trim() && !d.cn.trim()){ flash(t('Give the dish a name first')); return; }
   const clean=cleanDraft();
   const id=S.editingId;
   if(id) clean.id=id;
   // keep existing lastCooked when editing
   if(id){ const prev=merged().find(x=>x.id===id); if(prev && prev.lastCooked) ['lastCooked','cookedBy','cookedCount'].forEach(k=>{ clean[k]=prev[k]; }); }
+  if(id){ const p=S.customs.find(x=>x.id===id); if(p && p.fil) clean.fil=p.fil; }
   const me = whoAmI();
   if(id){
     const prev0 = merged().find(x=>x.id===id);
@@ -3349,6 +3425,8 @@ async function saveDraft(){
     if(me) clean.addedBy = me;
     clean.addedAt = today_();
   }
+  refreshPairs(clean, id && merged().find(x=>x.id===id));
+  if(S.lang==='fil') clean.typedFil = typedNow(clean, id && merged().find(x=>x.id===id), d.given);
   S.saving=true; render();
   if(SHARED){
     api('save', clean).then(saved=>{
@@ -3356,9 +3434,10 @@ async function saveDraft(){
       if(saved.rev) sawRev(saved.rev);
       cacheShared();
       S.view='recipe'; S.recipeId=saved.id; S.step=0; S.draft=null; S.editingId=null;
-      render(); flash(id?'Saved for everyone' + zh(' 已為全家儲存'):'Added to the cookbook' + zh(' 已加入食譜'));
-    }).catch(()=>{
-      S.saving=false; render(); flash("Couldn't save — check the connection" + zh(" 儲存失敗") + "");
+      learnFil([saved]);
+      render(); flash(t(id?'Saved for everyone':'Added to the cookbook') + zh(id?' 已為全家儲存':' 已加入食譜'));
+    }).catch(e=>{
+      S.saving=false; render(); flash(whyNot(e, "Couldn't save — check the connection") + zh(" 儲存失敗"));
     });
   }else{
     flash('Translating…');
@@ -3374,14 +3453,14 @@ async function saveDraft(){
 }
 function deleteDish(){
   const id=S.editingId; if(!id) return;
-  if(!confirm('Remove this dish from the family cookbook?' + zh(' 確定移除呢道菜？'))) return;
+  if(!confirm(t('Remove this dish from the family cookbook?') + zh(' 確定移除呢道菜？'))) return;
   const done=()=>{ S.view='home'; S.recipeId=null; S.draft=null; S.editingId=null; render(); flash(t('Removed')); };
   if(SHARED){
     showToast('☁ Removing…' + zh(' 刪除中') + '…', true);
     api('delete', id).then(()=>{
       if(/^[cu]/.test(id)) S.customs=S.customs.filter(c=>c.id!==id); else S.overrides[id]={del:true};
       cacheShared(); done();
-    }).catch(()=>flash(t("Couldn't remove — try again") + zh(" 刪除失敗") + ""));
+    }).catch(e=>flash(whyNot(e, "Couldn't remove — try again") + zh(" 刪除失敗")));
   }else{
     if(S.customs.some(c=>c.id===id)) S.customs=S.customs.filter(c=>c.id!==id);
     else S.overrides[id]='deleted';
@@ -3448,6 +3527,7 @@ function applyImport(out, url){
     ing:ing.length?ing.concat([['🧺','','']]):d.ing,
     steps:steps.length?steps.concat([['','','']]):d.steps,
   });
+  d.given = enParts(cleanDraft());
   if(out.partial){
     setImportNote('Videos rarely publish their recipe, so only the name and photo were filled in — type the ingredients and steps below.' + zh(' 影片通常沒有食譜資料，請自行輸入材料同步驟。'), true);
   } else {
@@ -3718,7 +3798,7 @@ const ACT={
     if(SHARED) api('unnote', id).then(applyNotes).catch(()=>flash(t("Couldn't remove — try again") + zh(' 移除失敗')));
     else flash(t('Removed'));
   },
-  goAdd:()=>{ if(!isHelper()) openAdd(); },
+  goAdd:()=>{ if(mayAdd()) openAdd(); },
   openSheet:()=>{ S.sheet=true; render(); },
   closeSheet:(a,b,e)=>{ e.stopPropagation(); S.sheet=false; render(); },
   pickCat:(k,b,e)=>{ e.stopPropagation(); S.cat=k; S.sheet=false; render(); },
@@ -3733,7 +3813,7 @@ const ACT={
   },
   fav:(id,b,e)=>{ e.stopPropagation(); S.favs=S.favs.includes(id)?S.favs.filter(x=>x!==id):S.favs.concat([id]); persist(); S.view==='home'?renderGridOnly():render(); },
   toggleFav:()=>{ const r=cur(); if(!r) return; ACT.fav(r.id,null,{stopPropagation:()=>{}}); render(); },
-  editThis:()=>{ const r=cur(); if(r && !isHelper()) openEdit(r); },
+  editThis:()=>{ const r=cur(); if(r && mayEdit(r)) openEdit(r); },
   startCook:()=>{ S.view='cook'; S.step=0; render(); acquireWake(); },
   endCook:()=>{ S.view='recipe'; render(); releaseWake(); },
   prevStep:()=>{ S.step=Math.max(0,S.step-1); render(); },
@@ -3951,7 +4031,11 @@ if(SHARED && (!whoAmI() || !S.role || S.mustJoin)) openWho(false);
 const invited = (location.hash.match(/^#join=([A-Za-z0-9]{8})$/)||[])[1];
 if(invited){
   try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
-  if(!S.tok){ S.mustJoin=true; openWho(false); S.who.code=invited.toUpperCase(); }
+  const code=invited.toUpperCase();
+  if(!S.tok){ S.mustJoin=true; openWho(false); S.who.code=code; S.who.linked=true; }
+  /* A new link on a phone somebody already uses: offer it once. The same link
+     tapped again, which is how many people open the app, just opens the app. */
+  else if(S.codes.indexOf(code)<0){ S.codes=S.codes.concat([code]).slice(-20); persist(); openWho(true); S.who.join=true; S.who.code=code; S.who.linked=true; }
 }
 if(isHelper()) S.view='today';
 IDB.get('kv', FIL_KEY).then(c=>{ if(c){ FILC = Object.assign({}, c, FILC); if(S.lang==='fil' && safeToRedraw()) render(); } });

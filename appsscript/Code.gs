@@ -103,9 +103,12 @@ function doPost(e) {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-/* What a helper may do. Family and owners may do everything else as well,
-   except look after the member list, which is the owner's (see below). */
-var HELPER_MAY = { get: 1, photos: 1, translate: 1, note: 1, unnote: 1, shop: 1, cooked: 1, rename: 1, invite: 1 };
+/* What a helper may do. She adds dishes, and changes or removes the ones she
+   added; saveRecipe and deleteRecipe check whose a dish is. Family and owners may
+   do everything else as well, except look after the member list, which is the
+   owner's (see below). */
+var HELPER_MAY = { get: 1, photos: 1, translate: 1, note: 1, unnote: 1, shop: 1, cooked: 1, rename: 1, invite: 1,
+                   save: 1, delete: 1, extract: 1 };
 
 /** One request from the app: { action, payload, token }. */
 function callApi(body) {
@@ -127,8 +130,8 @@ function callApi(body) {
     else if (action === 'courses') data = saveCourses(payload);
     else if (action === 'note') data = saveNote(payload, me);
     else if (action === 'unnote') data = deleteNote(payload, me);
-    else if (action === 'save') data = saveRecipe(payload);
-    else if (action === 'delete') data = deleteRecipe(payload);
+    else if (action === 'save') data = saveRecipe(payload, me);
+    else if (action === 'delete') data = deleteRecipe(payload, me);
     else if (action === 'reset') data = resetRecipe(payload);
     else if (action === 'translate') data = translateTexts(payload);
     else if (action === 'extract') data = extractRecipe(payload);
@@ -237,6 +240,7 @@ function houseFor_(h, me) {
   if (!h.on || !me) return { on: false };
   var out = {
     on: true,
+    can: { add: true },          // tells the app this back end lets helpers add dishes
     me: { id: me.id, name: me.name, role: me.role },
     members: h.members.map(function (m) { return { id: m.id, name: m.name, role: m.role }; })
   };
@@ -261,6 +265,10 @@ function join_(p) {
     if (!inv) throw new Error('code');
     var m = inv.member ? memberById_(h, inv.member) : null;
     if (inv.member && !m) throw new Error('code');
+    /* One code, one person: a second helper given the first one's link must not
+       quietly become her. A code made for a member's next phone says so. */
+    if (m && !inv.phone && !name) throw new Error('name');
+    if (m && !inv.phone && name.toLowerCase() !== m.name.toLowerCase()) throw new Error('used');
     if (!m) {
       if (!name) throw new Error('name');
       m = memberByName_(h, name);
@@ -294,7 +302,7 @@ function invite_(p, me) {
     }
     if (h.invites.length >= 20) throw new Error('There are too many unused codes.');
     var inv = { code: newCode_(), role: role, until: Date.now() + CODE_DAYS * 86400000 };
-    if (m) inv.member = m.id;
+    if (m) { inv.member = m.id; inv.phone = true; }
     h.invites.push(inv);
     return { code: inv.code, house: houseFor_(h, memberById_(h, me.id)) };
   });
@@ -1132,14 +1140,59 @@ function isCustomId_(id) {
   return /^[cu]/.test(String(id || ''));
 }
 
-function saveRecipe(obj) {
+/** Is this dish one the helper added herself? Everyone else may change any. */
+function mayEditDish_(dish, me) {
+  if (!me || me.role !== 'helper') return true;
+  if (!dish || typeof dish !== 'object') return false;
+  return dish.addedById ? dish.addedById === me.id : (!!dish.addedBy && dish.addedBy === me.name);
+}
+function customDish_(d, id) {
+  for (var i = 0; i < (d.custom || []).length; i++) if (d.custom[i].id === id) return d.custom[i];
+  return null;
+}
+
+/**
+ * Words typed in Filipino become English, which is what everything else in the
+ * cookbook is translated from. The app lists exactly what was typed, so text that
+ * was already English is left alone, and the original wording is kept in "fil"
+ * for whoever reads in Filipino. A translation that changes a number is refused.
+ */
+function fromFilipino_(r) {
+  var typed = r.typedFil, kept = r.fil && typeof r.fil === 'object' ? r.fil : {};
+  delete r.typedFil;
+  if (!typed || !typed.length) return r;
+  function digits(t) { return (String(t).match(/[0-9½¼¾⅓⅔⅛]+/g) || []).join(' '); }
+  function en(t) {
+    if (!t || typed.indexOf(t) < 0) return t;
+    var out = '';
+    try { out = LanguageApp.translate(t, 'tl', 'en'); } catch (e) {}
+    if (!out || out === t || digits(out) !== digits(t)) return t;
+    kept[out] = t;
+    return out;
+  }
+  r.en = en(r.en);
+  r.tip = en(r.tip);
+  (r.ing || []).forEach(function (i) { i[1] = en(i[1]); });
+  (r.steps || []).forEach(function (s) { s[0] = en(s[0]); });
+  r.fil = kept;
+  return r;
+}
+
+function saveRecipe(obj, me) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     maybeBackup_();
+    var d = readData_(), was = obj.id ? customDish_(d, obj.id) : null;
+    if (me && me.role === 'helper' && obj.id && !(was && mayEditDish_(was, me))) {
+      throw new Error('You can change the dishes you added yourself.');
+    }
+    if (was) { if (was.addedById) obj.addedById = was.addedById; else delete obj.addedById; }
+    else if (me && !obj.id) { obj.addedBy = me.name; obj.addedById = me.id; }
+    if (me && was) obj.editedBy = me.name;
+    obj = fromFilipino_(obj);
     obj = autoTranslate_(obj);
     obj = externalisePhotos_(obj);
-    var d = readData_();
     ensureRev_(d);
     obj.rev = bumpRev_(d);
     if (obj.id && isCustomId_(obj.id)) {
@@ -1163,12 +1216,13 @@ function saveRecipe(obj) {
 }
 
 /** Removes a custom dish, or hides a built-in one. */
-function deleteRecipe(id) {
+function deleteRecipe(id, me) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     maybeBackup_();
     var d = readData_();
+    if (!mayEditDish_(isCustomId_(id) ? customDish_(d, id) : null, me)) throw new Error('You can remove the dishes you added yourself.');
     ensureRev_(d);
     var rev = bumpRev_(d);
     if (isCustomId_(id)) {
