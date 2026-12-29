@@ -356,14 +356,40 @@ function unmember_(p, me) {
    its steps and send them again later.                                      */
 var SHOP_MAX = 300;
 
+/* What was bought and what was taken off, one line for each thing, newest
+   first. Kept 90 days, so something removed by mistake can be put back. */
+var LOG_DAYS = 90, LOG_MAX = 300;
+function shopLog_(log, list, o, who) {
+  var now = Date.now(), at = Number(o.at);
+  if (!(at > now - 7 * 86400000 && at <= now)) at = now;      // a phone with no signal sends its steps later
+  function without(id) { return log.filter(function (e) { return e.id !== id; }); }
+  function put(y, what) {
+    log = [{ id: y.id, en: y.en || '', cn: y.cn || '', by: y.by || '', what: what, at: at, who: who }].concat(without(y.id));
+  }
+  if (o.op === 'add') (o.items || []).forEach(function (x) {
+    if (x && x.from) log = log.filter(function (e) { return e.id !== x.from || e.what !== 'removed'; });
+  });
+  else if (o.op === 'done') list.forEach(function (y) {
+    if (y.id !== o.id || !!y.done === !!o.done) return;
+    if (o.done) put(y, 'bought'); else log = without(y.id);
+  });
+  else if (o.op === 'remove') list.forEach(function (y) {
+    if ((o.ids || []).indexOf(y.id) < 0) return;
+    if (!y.done) put(y, 'removed');
+    else if (!log.some(function (e) { return e.id === y.id; })) put(y, 'bought');
+  });
+  return log.filter(function (e) { return e.at > now - LOG_DAYS * 86400000; }).slice(0, LOG_MAX);
+}
+
 function shop_(p, me) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     var d = readData_();
     ensureRev_(d);
-    var list = d.shop || [];
+    var list = d.shop || [], log = d.shopLog || [];
     ((p && p.ops) || []).slice(0, 200).forEach(function (o) {
+      log = shopLog_(log, list, o, me ? me.name : cleanName_(o.by));
       if (o.op === 'add') {
         (o.items || []).slice(0, SHOP_MAX).forEach(function (x) {
           var id = String((x && x.id) || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
@@ -377,6 +403,7 @@ function shop_(p, me) {
       else if (o.op === 'remove') list = list.filter(function (y) { return (o.ids || []).indexOf(y.id) < 0; });
     });
     d.shop = list;
+    d.shopLog = log;
     var rev = bumpRev_(d);
     writeData_(d);
     return { shop: d.shop, rev: rev };
@@ -888,7 +915,7 @@ function getData(since) {
       rev: 0, full: true,
       overrides: d.overrides, custom: d.custom, tombs: [],
       courses: d.courses || DEFAULT_COURSES, menu: d.menu || null, menus: futureMenus_(d),
-      notes: d.notes || [], shop: d.shop || []
+      notes: d.notes || [], shop: d.shop || [], shopLog: d.shopLog || []
     };
   }
 
@@ -900,6 +927,7 @@ function getData(since) {
                shop: d.shop || [] };
 
   if (known === d.rev) { head.unchanged = true; return head; }
+  head.shopLog = d.shopLog || [];     // only when something changed: it can be long
 
   if (!known || known > d.rev) {    // first time on this phone, or a restore
     head.full = true;
