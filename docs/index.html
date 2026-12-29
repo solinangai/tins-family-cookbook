@@ -18,25 +18,25 @@
 <style>
 html,body{margin:0;padding:0;height:100%;background:#EFE6CF;-webkit-tap-highlight-color:transparent}
 *{box-sizing:border-box}
-a{color:#8A5A33;text-decoration:none}a:hover{opacity:.75}
+a{color:#83532C;text-decoration:none}a:hover{opacity:.75}
 input,button,textarea{font:inherit;color:inherit}
 ::-webkit-scrollbar{width:0;height:0}
 @keyframes rise{from{transform:translateY(100%)}to{transform:translateY(0)}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 #frame{height:100dvh;display:flex;justify-content:center;background:#EFE6CF}
-#app{width:100%;max-width:440px;height:100%;position:relative;overflow:hidden;background:#FAF2DD;font-family:'Newsreader','Noto Serif TC',serif;color:#4A4A46;display:flex;flex-direction:column;overscroll-behavior:contain}
+#app{width:100%;max-width:440px;height:100%;position:relative;overflow:hidden;background:#FAF2DD;font-family:'Newsreader','Noto Serif TC',serif;color:#3F3F3A;display:flex;flex-direction:column;overscroll-behavior:contain}
 #app *{overscroll-behavior-y:contain}
   #ptrbox{position:absolute;top:0;left:0;right:0;height:0;z-index:90;pointer-events:none}
-  .ptrpill{position:absolute;top:0;left:50%;background:#4A4A46;color:#FAF2DD;padding:.45em 1em;border-radius:1.4em;
+  .ptrpill{position:absolute;top:0;left:50%;background:#3F3F3A;color:#FAF2DD;padding:.45em 1em;border-radius:1.4em;
            font-size:12px;white-space:nowrap;font-family:'Instrument Sans',sans-serif;font-weight:600}
 .ins{font-family:'Instrument Sans',sans-serif}
 .tc{font-family:'Noto Serif TC',serif}
-.eyebrow{font-size:.72em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8A5A33;font-family:'Instrument Sans',sans-serif}
+.eyebrow{font-size:.88em;font-weight:700;color:#83532C;font-family:'Instrument Sans',sans-serif}
 .rule{display:flex;align-items:baseline;gap:.5em;font-family:'Instrument Sans',sans-serif}
-.rule .line{flex:1;height:1px;background:#EADFC2}
-.ybtn{background:#F7C948;color:#4A4A46;cursor:pointer}
+.rule .line{flex:1;height:1px;background:#E6DABB}
+.ybtn{background:#F7C948;color:#3F3F3A;cursor:pointer}
 .ybtn:hover{background:#EFBB2C}
-.card{background:#FFFBEE;border:1px solid #EADFC2;border-radius:1em;overflow:hidden;cursor:pointer}
+.card{background:#FFFCF3;border:1px solid #E6DABB;border-radius:1em;overflow:hidden;cursor:pointer}
 .card:hover{border-color:#F7C948}
 /* The bottom bar is chrome, not reading matter: it keeps its own fixed sizes so
    that turning the text up for tired eyes cannot squash it or bend the + into
@@ -47,14 +47,16 @@ input,button,textarea{font:inherit;color:inherit}
    no more. */
   #tabbar{position:relative;z-index:60;font-size:15px;display:flex;align-items:center;justify-content:space-around;
           padding:8px 8px max(8px, env(safe-area-inset-bottom, 0px));
-          background:#FFFBEE;border-top:1px solid #EADFC2;flex:none}
-  .tabbtn{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;width:60px;flex:none}
-  .tabbtn svg{width:23px;height:23px;display:block;flex:none}
-  .tabbtn b{font-size:10.5px;font-weight:600;letter-spacing:.01em;line-height:1;white-space:nowrap}
-  #fabwrap{position:relative;z-index:80;width:50px;height:50px;min-width:50px;min-height:50px;flex:none;
+          background:#FFFCF3;border-top:1px solid #E6DABB;flex:none}
+  .tabbtn{position:relative;border:0;background:transparent;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;flex:1 1 0;min-width:0;max-width:110px;min-height:48px}
+  .tabbtn svg{width:24px;height:24px;display:block;flex:none}
+  .tabbtn b{font-size:13px;font-weight:600;letter-spacing:.01em;line-height:1;white-space:nowrap}
+  #fabwrap{position:relative;z-index:80;width:56px;height:56px;min-width:56px;min-height:56px;flex:none;border:0;padding:0;margin-left:4px;margin-right:4px;
            border-radius:50%;display:flex;align-items:center;justify-content:center;
-           font-size:27px;line-height:0;font-weight:300;margin-top:-21px;box-shadow:0 6px 16px rgba(247,201,72,.55)}
-  .tabbadge{position:absolute;top:-4px;right:8px;background:#F7C948;color:#4A4A46;font-size:9.5px;font-weight:700;
+           line-height:0}
+  #fabwrap svg{width:28px;height:28px}
+  @media (max-width:350px){.tabbtn b{font-size:12px}}
+  .tabbadge{position:absolute;top:0;left:calc(50% + 6px);background:#F7C948;color:#3F3F3A;font-size:12px;font-weight:700;
             border-radius:10px;padding:1px 5px;line-height:1.5}
   .daychip{flex:none;white-space:nowrap;padding:.5em .8em;border:1px solid;border-radius:1.3em;font-size:.82em;cursor:pointer}
   .stepimg{width:100%;max-width:100%;border-radius:.7em;margin-top:.5em;display:block;background:#F0E6CF}
@@ -86,18 +88,18 @@ input,button,textarea{font:inherit;color:inherit}
      while a recipe is read, and inside the recipe the ingredients stay put
      while the method is read. */
   @media (min-width:1024px){
-    #app{max-width:1440px;flex-direction:row;box-shadow:0 0 0 1px #EADFC2}
+    #app{max-width:1440px;flex-direction:row;box-shadow:0 0 0 1px #E6DABB}
     #tabbar{display:none}
 
-    #rail{width:236px;flex:none;background:#FFFBEE;border-right:1px solid #EADFC2;
+    #rail{width:236px;flex:none;background:#FFFCF3;border-right:1px solid #E6DABB;
           display:flex;flex-direction:column;padding:1.5em 1em 1.25em;min-height:0}
-    .navitem{display:flex;align-items:center;gap:.7em;padding:.62em .7em;border-radius:10px;
-             font-size:.85em;font-weight:600;cursor:pointer;line-height:1}
+    .navitem{border:0;width:100%;text-align:left;display:flex;align-items:center;gap:.7em;padding:.8em .8em;border-radius:12px;
+             font-size:.98em;font-weight:600;cursor:pointer;line-height:1}
     .navitem:hover{background:#FAF2DD}
     .navico{width:1.25em;height:1.25em;flex:none;display:block}
     .navico svg{width:100%;height:100%;display:block}
 
-    #browsecol{width:404px;flex:none;background:#FAF2DD;border-right:1px solid #EADFC2;
+    #browsecol{width:404px;flex:none;background:#FAF2DD;border-right:1px solid #E6DABB;
                display:flex;flex-direction:column;min-height:0}
     #recipecol{flex:1;min-width:0;background:#FFFBEE;display:flex;flex-direction:column;min-height:0}
     #recipecols{display:grid;grid-template-columns:1fr 1.15fr;gap:1.9em;margin-top:1.5em}
@@ -117,27 +119,88 @@ input,button,textarea{font:inherit;color:inherit}
   @media (max-height:520px) and (max-width:1023px){
     #tabbar{padding:5px 8px max(5px, env(safe-area-inset-bottom, 0px))}
     .tabbtn svg{width:19px;height:19px}
-    .tabbtn b{font-size:9.5px}
-    #fabwrap{width:42px;height:42px;min-width:42px;min-height:42px;font-size:23px;margin-top:-16px}
+    .tabbtn{min-height:44px;padding:2px 0}
+    #fabwrap{width:44px;height:44px;min-width:44px;min-height:44px}
   }
 
     #who{position:fixed;inset:0;background:rgba(45,42,38,.55);z-index:200;display:flex;align-items:center;justify-content:center;padding:1.2em}
   .whocard{background:#FAF2DD;border-radius:1.2em;padding:1.4em 1.3em;max-width:22em;width:100%;text-align:center}
   .whobtns{display:flex;flex-wrap:wrap;gap:.5em;justify-content:center;margin-top:1em}
-  .whobtns span{padding:.6em 1.1em;border-radius:1.4em;background:#FFFBEE;border:1px solid #EADFC2;cursor:pointer;font-size:1.02em}
+  .whobtns span{padding:.6em 1.1em;border-radius:1.4em;background:#FFFCF3;border:1px solid #E6DABB;cursor:pointer;font-size:1.02em}
   .whobtns span:hover{border-color:#F7C948}
-  .byline{font-size:.78em;color:#87806F;margin-top:.6em;font-family:'Instrument Sans',sans-serif}
+  .byline{font-size:.86em;color:#6A6152;margin-top:.6em;font-family:'Instrument Sans',sans-serif}
 .kindtab{border:1px solid;border-radius:1.3em;padding:.5em .85em;font-size:.82em;font-weight:600;cursor:pointer;white-space:nowrap}
-.kindbadge{position:absolute;left:.45em;bottom:.45em;background:#8A5A33;color:#FFFBEE;font-size:.66em;font-weight:700;border-radius:1em;padding:.25em .65em;white-space:nowrap}
-.tabbtn:hover{color:#8A5A33 !important}
-.chip{padding:.42em .8em;background:#F5E9CC;border-radius:.5em;font-size:.78em;font-weight:600;color:#6E6357;font-family:'Instrument Sans',sans-serif}
-.finput{width:100%;background:#FFFBEE;border:1px solid #EADFC2;border-radius:.7em;padding:.8em .9em;font-size:1em;outline:none;font-family:'Newsreader',serif}
-.crow{display:flex;justify-content:space-between;align-items:center;padding:.85em 0;border-bottom:1px solid #EADFC2;cursor:pointer}
+.kindbadge{position:absolute;left:.5em;bottom:.5em;background:#83532C;color:#FFFBEE;font-size:.8em;font-weight:700;border-radius:1em;padding:.25em .65em;white-space:nowrap}
+.tabbtn:hover{color:#83532C !important}
+.chip{padding:.55em .9em;background:#F5E9CC;border-radius:.7em;font-size:.88em;font-weight:600;color:#6A6152;font-family:'Instrument Sans',sans-serif}
+.finput{width:100%;background:#FFFCF3;border:1px solid #E6DABB;border-radius:.7em;padding:.8em .9em;font-size:1em;outline:none;font-family:'Newsreader',serif}
+.crow{display:flex;justify-content:space-between;align-items:center;padding:.85em 0;border-bottom:1px solid #E6DABB;cursor:pointer}
 .tgl{width:3em;height:1.75em;border-radius:1em;position:relative;flex:none;transition:background .2s}
 .tgl span{position:absolute;top:.18em;width:1.4em;height:1.4em;border-radius:50%;background:#FFFBEE;transition:left .2s}
-.setrow{display:flex;justify-content:space-between;align-items:center;background:#FFFBEE;border:1px solid #EADFC2;border-radius:.75em;padding:.85em 1em;cursor:pointer;gap:1em}
-.addrow{margin-top:.6em;text-align:center;border:1px dashed #DCCFAF;border-radius:.7em;padding:.7em;font-size:.9em;font-family:'Instrument Sans',sans-serif;font-weight:600;color:#8A5A33;cursor:pointer}
-textarea.f2{width:100%;background:#FFFBEE;border:1px solid #EADFC2;border-radius:.7em;padding:.7em .85em;font-size:1em;outline:none;resize:none;font-family:'Newsreader',serif;line-height:1.4}
+.setrow{display:flex;justify-content:space-between;align-items:center;background:#FFFCF3;border:1px solid #E6DABB;border-radius:.75em;padding:.85em 1em;cursor:pointer;gap:1em}
+.addrow{margin-top:.6em;text-align:center;border:1px dashed #DCCFAF;border-radius:.7em;padding:.7em;font-size:.9em;font-family:'Instrument Sans',sans-serif;font-weight:600;color:#83532C;cursor:pointer}
+textarea.f2{width:100%;background:#FFFCF3;border:1px solid #E6DABB;border-radius:.7em;padding:.7em .85em;font-size:1em;outline:none;resize:none;font-family:'Newsreader',serif;line-height:1.4}
+/* ============ the kit ============
+   Shared pieces every screen is built from. Dark means "this is what is being
+   cooked": today's menu and cook mode. Yellow means "tap to do it". */
+.tt{font-size:1.9em;font-weight:500;line-height:1.1;letter-spacing:-.02em;margin:0}
+.th{font-size:1.35em;font-weight:500;line-height:1.2;margin:0}
+.sub{color:#6A6152;line-height:1.35}
+.meta{font-family:'Instrument Sans',sans-serif;font-size:.86em;font-weight:500;color:#6A6152;line-height:1.35}
+.lbl,.btn,.pill,.tt,.th{word-break:keep-all;overflow-wrap:anywhere}
+.lbl{font-family:'Instrument Sans',sans-serif;font-size:.88em;font-weight:700;line-height:1.35}
+.btn{font-family:'Instrument Sans',sans-serif;font-size:1em;font-weight:700;line-height:1.2;min-height:3.2em;padding:.5em 1.05em;border-radius:.9em;border:1.5px solid transparent;background:#F7C948;color:#3F3F3A;display:flex;align-items:center;justify-content:center;gap:.5em;text-align:center;cursor:pointer;text-decoration:none}
+.btn:hover{background:#EFBB2C;opacity:1}
+.btn svg{width:1.25em;height:1.25em;flex:none;display:block}
+.btn.line{background:transparent;color:#83532C;border-color:#CDB98F}
+.btn.line:hover{background:#FFF6D8}
+.btn.dark{background:transparent;color:#FFFCF3;border-color:#77776C}
+.btn.dark:hover{background:#45453E}
+.btn.text{background:transparent;color:#83532C;padding-left:0;padding-right:0}
+.btn.text:hover{text-decoration:underline}
+.btn.grow{flex:1;min-width:0}
+.btn:focus-visible,.icb:focus-visible,.pill:focus-visible,.lrow:focus-visible,.tabbtn:focus-visible,.navitem:focus-visible{outline:3px solid #83532C;outline-offset:2px}
+.icb{width:3em;height:3em;min-width:44px;min-height:44px;border-radius:50%;border:0;padding:0;background:#FFFCF3;color:#3F3F3A;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
+.icb svg{width:1.4em;height:1.4em;display:block}
+.icb.bare{background:transparent}
+.ava{width:3em;height:3em;border-radius:50%;border:0;padding:0;background:#F7C948;color:#3F3F3A;font-family:'Instrument Sans',sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+button.ava{cursor:pointer}
+.hs{display:flex;gap:.5em;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.pill{font-family:'Instrument Sans',sans-serif;flex:none;min-height:2.75em;padding:0 1em;border-radius:1.4em;font-size:.94em;font-weight:600;border:1px solid #E6DABB;background:#FFFCF3;color:#6A6152;white-space:nowrap;cursor:pointer}
+.pill.on{background:#35352F;border-color:#35352F;color:#FFFBEE}
+.pill i{font-style:normal;opacity:.75;margin-left:.3em}
+.srch{display:flex;align-items:center;gap:.6em;background:#FFFCF3;border:1px solid #E6DABB;border-radius:1em;padding:0 1em;min-height:3.2em;color:#6A6152}
+.srch svg{width:1.25em;height:1.25em;flex:none}
+.srch input{flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:1.06em;font-family:'Newsreader','Noto Serif TC',serif;color:#3F3F3A}
+.night{background:#35352F;color:#FFFCF3;border-radius:1.4em;padding:1.25em}
+.night .sub,.night .meta{color:#CFCBBD}
+.note{background:#FFF1BF;border-radius:1.1em;padding:1em;cursor:pointer}
+.lrow{width:100%;display:flex;align-items:center;gap:.9em;min-height:3.6em;padding:.6em 0;border:0;border-top:1px solid #E6DABB;background:transparent;text-align:left;cursor:pointer}
+.lrow>svg{width:1.4em;height:1.4em;flex:none;color:#83532C}
+.lrow>span{flex:1;min-width:0}
+.ph{flex:none;background-color:#F0E6CF;background-size:cover;background-position:center;border-radius:.8em}
+.tick{flex:none;width:1.8em;height:1.8em;border-radius:.35em;border:2px solid #9A8E74;background:#FFFCF3;color:#FFFCF3;display:flex;align-items:center;justify-content:center;font-size:1em}
+.tick.on{background:#55632E;border-color:#55632E}
+.stick{flex:none;display:flex;gap:.6em;padding:.75em 1.25em max(1em,env(safe-area-inset-bottom,0px));background:#FFFCF3;border-top:1px solid #E6DABB}
+.dayrow{display:flex;align-items:center;gap:.9em;padding:.75em 0;border-top:1px solid #E6DABB}
+.daybox{width:3.4em;flex:none;text-align:center;border-radius:.9em;padding:.5em 0;font-family:'Instrument Sans',sans-serif;font-size:.94em;font-weight:700;color:#83532C}
+.daybox b{display:block;font-family:'Newsreader',serif;font-size:1.6em;font-weight:500;line-height:1.1;color:#3F3F3A}
+.daybox.now{background:#35352F;color:#F7C948}.daybox.now b{color:#FFFBEE}
+.dish{display:flex;flex-direction:column;gap:.5em;min-width:0;cursor:pointer;border:2px solid transparent;border-radius:1.1em}
+.dish .ph{width:100%;height:7.4em;border-radius:1em}
+.dish.big{flex-direction:row;align-items:center;gap:.9em}
+.dish.big .ph{width:5.8em;height:5.8em}
+.dish.chosen{border-color:#F7C948}
+.favb{position:absolute;top:.4em;right:.4em;width:2.4em;height:2.4em;min-width:40px;min-height:40px;border-radius:50%;border:0;padding:0;background:rgba(255,252,243,.94);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.favb svg{width:1.2em;height:1.2em}
+.role{width:100%;display:block;text-align:left;border:1.5px solid #E6DABB;background:#FFFCF3;border-radius:1em;padding:.9em 1em;cursor:pointer}
+.role.on{border:2px solid #83532C;background:#FFF6D8}
+.fl{display:block;font-family:'Instrument Sans',sans-serif;font-size:.94em;font-weight:700;margin:1.35em 0 .5em}
+#who.page{background:#FAF2DD;padding:0;align-items:flex-start;overflow-y:auto}
+#who.page .whocard{max-width:27em;text-align:left;padding:3em 1.5em 2em;max-height:none!important;overflow:visible!important}
+#todaywide{flex:1;min-height:0;display:flex}
+#todaywide>.pane{padding:2em;overflow-y:auto}
+#mainpane.full{max-width:none!important}
 </style>
 <script>
 window.COOKBOOK_API = "https://script.google.com/macros/s/AKfycby2VAR5v3oCzuyA_56QYC-E5X7FJWL9_R4VSaioxk1Nki_T5iM25mFSaADkFLW0PQCa/exec";
@@ -260,15 +323,15 @@ const blankDraft = () => ({en:'',cn:'',cat:'main',book:'VT',time:'',serves:'',yt
 /* ============ state ============ */
 const BASE = RECIPES.map((r,i)=>Object.assign({book:DEFAULT_BOOK}, r, {id:r.id||('r'+i)}));
 const S = {
-  view:'home', cat:'all', query:'', recipeId:null, step:0,
-  sheet:false, market:null, toast:'',
+  view:'today', cat:'all', query:'', recipeId:null, step:0,
+  market:null, toast:'',
   favs:[], shopping:[], size:'m', showCn:true, wake:true, book:DEFAULT_BOOK,
   tok:'', codes:[], mustJoin:false, house:null, shopQ:[], shopShared:false, member:null, showCode:'',
   role:'', lang:'en', showEn:true, kind:'all', who:null,
   customs:[], overrides:{}, rev:0,
   menus:{}, menuDate:'', menuBook:'', menuPick:'', pickCat:'', pickKind:'',
   notes:[], noteDraft:'', noteEditing:null, noteImg:'', zoom:'', backTo:'',
-  favPick:null, favPickQ:'',
+  favPick:null, favPickQ:'', planOpen:'', cookIng:false, addStart:'', addFrom:'', menuFrom:'',
   draft:null, editingId:null, newCourse:null,
   importing:false, importNote:'', importErr:false,
   saving:false, loaded:!GAS, askWho:false, syncing:false, tidy:null,
@@ -283,6 +346,73 @@ let wakeLock=null, toastT=null;
    by the English text itself, so a dish that is edited can never be shown with
    an out-of-date translation. */
 const UI_FIL = {
+"You and the household":"Ikaw at ang sambahayan",
+"Dishes":"Mga lutuin",
+"Week":"Linggo",
+"This week":"Ngayong linggo",
+"Good morning":"Magandang umaga",
+"All notes":"Lahat ng paalala",
+"Choose dishes":"Pumili ng lutuin",
+"note":"paalala",
+"notes":"mga paalala",
+"Write something for everyone":"Magsulat para sa lahat",
+"thing still to buy":"bagay na bibilhin pa",
+"things still to buy":"bagay na bibilhin pa",
+"Nothing left to buy":"Wala nang bibilhin",
+"Nothing planned yet":"Wala pang plano",
+"What we are cooking":"Ang ating lulutuin",
+"Pick another date":"Pumili ng ibang petsa",
+"Favourites":"Mga paborito",
+"Every course":"Lahat ng uri",
+"Add to a day":"Idagdag sa isang araw",
+"Add all to shopping":"Idagdag lahat sa bibilhin",
+"Add ingredients to shopping":"Idagdag ang mga sangkap sa bibilhin",
+"Planned for":"Nakaplano sa",
+"See the ingredients":"Tingnan ang mga sangkap",
+"Back to the step":"Bumalik sa hakbang",
+"To buy":"Bibilhin",
+"Bought":"Nabili na",
+"Everything is bought.":"Nabili na ang lahat.",
+"One list for the whole household":"Isang listahan para sa buong sambahayan",
+"On the menu":"Nasa menu",
+"Add to shopping":"Idagdag sa bibilhin",
+"show all":"ipakita lahat",
+"Clear this day's menu":"Alisin ang menu ng araw na ito",
+"A note for the kitchen":"Paalala sa kusina",
+"Special occasion":"Espesyal na okasyon",
+"Tap a day to put this dish on that meal.":"Pindutin ang araw para idagdag ang lutuing ito.",
+"How do you want to start? You can check and change everything before it is saved.":"Paano mo gustong magsimula? Puwede mong tingnan at baguhin ang lahat bago i-save.",
+"I have a link":"May link ako",
+"A recipe page or a YouTube video":"Pahina ng recipe o video sa YouTube",
+"Fill it in for me":"Punan para sa akin",
+"I will write it":"Isusulat ko",
+"The name, the ingredients and the steps":"Ang pangalan, mga sangkap at mga hakbang",
+"Start writing":"Magsimulang magsulat",
+"Picture":"Larawan",
+"Time":"Oras",
+"Fill in from a link":"Punan mula sa link",
+"On this phone":"Sa teleponong ito",
+"Add a course":"Magdagdag ng uri",
+"Invite someone":"Mag-imbita",
+"Works until":"Gumagana hanggang",
+"Another code for the next helper":"Isa pang code para sa susunod na kasambahay",
+"Another code for the next person":"Isa pang code para sa susunod na tao",
+"Who is it for? Each person gets a code of their own.":"Para kanino ito? May sariling code ang bawat tao.",
+"Cooks, shops, writes notes and adds new dishes":"Nagluluto, namimili, nagsusulat ng paalala at nagdaragdag ng lutuin",
+"Cooks, shops and writes notes":"Nagluluto, namimili at nagsusulat ng paalala",
+"Does all that, and plans the menu and changes every dish":"Lahat ng iyon, at nagpaplano ng menu at nagbabago ng lutuin",
+"Join the cookbook":"Sumali sa cookbook",
+"Take off Today":"Alisin sa Ngayon",
+"Show on Today":"Ipakita sa Ngayon",
+"On Today":"Nasa Ngayon",
+"Photo":"Litrato",
+"Paste a link first.":"I-paste muna ang link.",
+"Reading the page… this takes a few seconds.":"Binabasa ang pahina… ilang segundo lang.",
+"That didn't work. Try again, or fill it in by hand below.":"Hindi gumana. Subukan ulit, o isulat na lang sa ibaba.",
+"Something went wrong reading that page. Try again in a minute.":"May problema sa pagbasa ng pahina. Subukan ulit mamaya.",
+"Add ingredient":"Magdagdag ng sangkap",
+"Add step":"Magdagdag ng hakbang",
+"The link fills the code in, so send it only to that person.":"Kusang inilalagay ng link ang code, kaya sa taong iyon lang ito ipadala.",
 "+ Add a dish":"+ Magdagdag ng lutuin",
 "Ingredient and amount":"Sangkap at dami",
 "What to do":"Ano ang gagawin",
@@ -1202,7 +1332,7 @@ function fetchFil(){
 const say = (en, priv) => S.lang==='fil' ? (fil(en, priv) || en) : (en||'');
 function enUnder(en, style){
   if(S.lang!=='fil' || !S.showEn || !en || !fil(en)) return '';
-  return `<div class="enline" style="font-size:.86em;line-height:1.35;color:#87806F;margin-top:.12em;${style||''}">${esc(en)}</div>`;
+  return `<div class="enline" style="font-size:.86em;line-height:1.35;color:#6A6152;margin-top:.12em;${style||''}">${esc(en)}</div>`;
 }
 /* A family note is one piece of text, "English 中文". */
 function tipText(tip){
@@ -1224,56 +1354,30 @@ const inKind = r => S.kind==='all' || kindOf(r)===S.kind;
 const shelfDishes = () => merged();
 const unsorted = () => shelfDishes().filter(r=>!kindOf(r));
 
-function kindBarHtml(){
-  if(S.cat==='fav') return '';
-  const shelf = shelfDishes();
-  const tab = (k, label, cn, n) => {
-    const on = S.kind===k;
-    return `<div data-act="pickKind:${k}" class="kindtab" style="background:${on?'#8A5A33':'#FFFBEE'};border-color:${on?'#8A5A33':'#EADFC2'};color:${on?'#FFFBEE':'#6E6357'}">${esc(t(label))}${zh(' '+cn)} <span style="opacity:.7">${n}</span></div>`;
-  };
-  const left = isHelper() ? 0 : unsorted().length;
-  return `
-  <div class="ins" style="margin-bottom:.9em">
-    <div style="display:flex;flex-wrap:wrap;gap:.4em">
-      ${tab('all','All','全部',shelf.length)}
-      ${KINDS.map(k=>tab(k.key,k.en,k.cn,shelf.filter(r=>kindOf(r)===k.key).length)).join('')}
-    </div>
-    ${left?`<div data-act="goSort" style="margin-top:.6em;font-size:.82em;font-weight:600;color:#8A5A33;cursor:pointer;padding:.3em 0">${left} ${t(left===1?'dish':'dishes')} not sorted yet · <u>Sort ${left===1?'it':'them'}</u>${zh(' 分類')} ›</div>`:''}
-  </div>`;
-}
 const kindBadge = r => kindOf(r)==='try'
   ? `<span class="ins kindbadge">${t('New')}${zh(' 新菜')}</span>` : '';
 /* On the dish itself: the family can move it, a helper only reads it. */
 function kindRowHtml(r){
   const k = kindOf(r);
   if(isHelper()) return k ? `<span class="chip" style="background:#EFE6CF">${t(KINDS.find(x=>x.key===k).en)}</span>` : '';
-  return KINDS.map(x=>`<span data-act="setKind:${r.id}:${x.key}" class="chip kindpick" style="cursor:pointer;background:${k===x.key?'#8A5A33':'#FFFBEE'};color:${k===x.key?'#FFFBEE':'#8A5A33'};box-shadow:inset 0 0 0 1px ${k===x.key?'#8A5A33':'#DCCFAF'}">${k===x.key?'✓ ':''}${t(x.en)}${zh(' '+x.cn)}</span>`).join('');
+  return KINDS.map(x=>`<span data-act="setKind:${r.id}:${x.key}" class="chip kindpick" style="cursor:pointer;background:${k===x.key?'#83532C':'#FFFBEE'};color:${k===x.key?'#FFFBEE':'#83532C'};box-shadow:inset 0 0 0 1px ${k===x.key?'#83532C':'#DCCFAF'}">${k===x.key?'✓ ':''}${t(x.en)}${zh(' '+x.cn)}</span>`).join('');
 }
 function sortHtml(){
-  const list = unsorted();
-  const total = shelfDishes().length;
-  const btn = (r,x) => `<div data-act="setKind:${r.id}:${x.key}" class="ins" style="flex:1;text-align:center;border:1.5px solid ${x.key==='home'?'#8A5A33':'#DCCFAF'};color:#8A5A33;border-radius:.65em;padding:.65em .3em;font-size:.84em;font-weight:700;cursor:pointer">${x.en}${zh(' '+x.cn)}</div>`;
+  const list = unsorted(), total = shelfDishes().length;
   return `
   <div style="flex:1;display:flex;flex-direction:column;min-height:0">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:.75em;padding:1em 1.25em .8em;border-bottom:1px solid #EADFC2;flex:none">
-      <span data-act="goHome" class="ins" style="font-size:.92em;font-weight:600;color:#87806F;cursor:pointer;padding:.3em .2em">‹ Back</span>
-      <span style="font-size:1.05em">Sort the dishes${zh(' 分類')}</span>
-      <span class="ins" style="font-size:.82em;color:#87806F">${total-list.length}/${total}</span>
-    </div>
-    <div class="pane" style="flex:1;overflow-y:auto;padding:1em 1.25em 2.5em">
-      ${list.length?`<div style="font-size:.95em;color:#7A6A52;line-height:1.5;margin-bottom:.9em">Have you cooked this at home before? Everyone sees your answer, and you can change it on the dish at any time.${zh(' 屋企煮過未？')}</div>`:
-        `<div style="text-align:center;padding:3em 1em;color:#87806F;font-size:1.05em;line-height:1.5">Every dish is sorted.${zh(' 全部分類好。')}</div>`}
-      <div style="display:flex;flex-direction:column;gap:.7em">
+    ${barHtml('goHome', 'Sort the dishes'+zh(' 分類'), `<span class="lbl" style="color:#6A6152;padding-right:.5em">${total-list.length}/${total}</span>`)}
+    <div class="pane" style="flex:1;overflow-y:auto;padding:.5em 1.25em 2.5em">
+      ${list.length?`<div class="sub" style="font-size:1.06em;margin-bottom:.9em">Have you cooked this at home before? Everyone sees your answer, and you can change it on the dish at any time.${zh(' 屋企煮過未？')}</div>`:
+        `<div class="sub" style="text-align:center;padding:3em 1em;font-size:1.05em">Every dish is sorted.${zh(' 全部分類好。')}</div>`}
       ${list.map(r=>`
-        <div style="background:#FFFBEE;border:1px solid #EADFC2;border-radius:.9em;padding:.7em">
-          <div style="display:flex;align-items:center;gap:.7em">
-            <div${phMark(r.img)} style="flex:none;width:3.2em;height:3.2em;border-radius:.5em;background-color:#F0E6CF;${bgStyle(r.img)};background-size:cover;background-position:center"></div>
-            <div style="flex:1;min-width:0"><div style="line-height:1.25">${esc(r.en)}</div>${S.showCn&&r.cn?`<div class="tc" style="font-size:.86em;color:#7A6A52">${esc(r.cn)}</div>`:''}</div>
+        <div style="border-top:1px solid #E6DABB;padding:.9em 0">
+          <div style="display:flex;align-items:center;gap:.9em">${ph(r.img,'width:3.7em;height:3.7em')}
+            <div style="flex:1;min-width:0"><div style="font-size:1.1em;font-weight:500;line-height:1.25">${esc(r.en)}</div>${cnLine(r)}</div>
           </div>
-          <div style="display:flex;gap:.5em;margin-top:.65em">${KINDS.map(x=>btn(r,x)).join('')}</div>
+          <div style="display:flex;gap:.6em;margin-top:.7em">${KINDS.map(x=>btn(`setKind:${r.id}:${x.key}`, x.en+zh(' '+x.cn), 'line grow')).join('')}</div>
         </div>`).join('')}
-      </div>
-      ${list.length>1?`<div data-act="restToTry" class="addrow" style="margin-top:1.1em">The other ${list.length} are all new dishes${zh(' 其餘都係新菜')}</div>`:''}
+      ${list.length>1?btn('restToTry', `The other ${list.length} are all new dishes${zh(' 其餘都係新菜')}`, 'line', '', 'width:100%;margin-top:.6em;border-style:dashed'):''}
     </div>
   </div>`;
 }
@@ -1344,32 +1448,35 @@ function openWho(fresh){
     : {name:whoAmI(), role:S.role||'family', lang:langKey(S.lang,S.showCn), fresh:false, join:S.mustJoin, locked:S.mustJoin};
   S.askWho = true;
 }
-function landing(){ S.view = isHelper() ? 'today' : 'home'; S.cat='all'; S.kind='all'; S.query=''; S.recipeId=null; S.backTo=''; S.menuBook=''; }
+function landing(){ S.view='today'; S.planOpen=''; S.cat='all'; S.kind='all'; S.query=''; S.recipeId=null; S.backTo=''; S.menuBook=''; }
 
 function whoHtml(){
   const w = S.who || (openWho(false), S.who);
   /* The box itself speaks the language being chosen in it. */
   const L = x => w.lang==='fil' ? (UI_FIL[x]||x) : x;
   const c = x => w.lang==='encn' ? x : '';
-  const pick = (act, val, label, sub, on) => `<div data-act="${act}:${val}" class="ins" style="flex:1;min-width:0;border:${on?'2px solid #8A5A33':'1px solid #EADFC2'};background:${on?'#FFF6D8':'#FFFBEE'};border-radius:.75em;padding:.7em .4em;text-align:center;cursor:pointer;color:${on?'#8A5A33':'#6E6357'}"><div style="font-size:.92em;font-weight:700">${label}</div>${sub?`<div style="font-size:.7em;line-height:1.3;margin-top:.25em;font-weight:500">${sub}</div>`:''}</div>`;
+  const pick = (act, val, label, sub, on) => `<button type="button" data-act="${act}:${val}" aria-pressed="${on}" class="role${on?' on':''}" style="flex:1 1 5.6em;min-width:0;padding:.85em .2em;text-align:center;color:${on?'#83532C':'#6A6152'}"><span class="lbl" style="display:block">${label}</span>${sub?`<span class="ins" style="display:block;font-size:.82em;line-height:1.3;margin-top:.25em">${sub}</span>`:''}</button>`;
   const others = w.fresh || !whoAmI() ? [] : Object.keys(people()).filter(n=>n!==whoAmI());
+  const mayLeave = whoAmI() && S.role && !w.locked;
   return `
-  <div id="who">
-    <div class="whocard" style="max-height:92vh;overflow-y:auto">
-      <div style="font-size:1.3em;line-height:1.2">${L('Who is using this phone?')}${c('<div class="tc" style="font-size:.7em;color:#7A6A52;margin-top:.25em">請問點稱呼？</div>')}</div>
-      ${others.length?`<div class="whobtns">${others.map((n,i)=>`<span data-act="switchTo:${i}">${esc(n)}</span>`).join('')}</div>`:''}
-      <div style="display:flex;gap:.4em;margin-top:1em">${LANGS.map(l=>pick('whoLang', l.key, l.name, '', w.lang===l.key)).join('')}</div>
-      <input id="whoInput" data-in="whoname" value="${esc(w.name)}" placeholder="${L('Your name')}${c(' 你嘅名')}" class="finput" style="margin-top:.8em;text-align:center;font-size:1.05em">
-      ${w.join?`${w.linked?`<div class="ins" style="font-size:.84em;font-weight:600;color:#6B7A45;margin-top:.8em">✓ ${L('Your code was filled in from the link')}${c(' 已填好加入碼')}</div>`:''}<input id="codeInput" data-in="whocode" value="${esc(w.code||'')}" placeholder="${L('Join code')}${c(' 加入碼')}" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="12" class="finput ins" style="margin-top:.6em;text-align:center;font-size:1.15em;font-weight:700;letter-spacing:.1em">
-      <div style="font-size:.84em;color:#7A6A52;line-height:1.45;margin-top:.7em">${w.setup?L('Your owner code is in Google Apps Script. After this, every other phone needs its own join code, which you send from Settings.'):L('Ask the family for your code. It decides what you can do here.')+c('<br>請向屋企人攞加入碼。')}</div>`
-      :houseOn()?'':`<div style="display:flex;gap:.4em;margin-top:.8em">
+  <div id="who"${mayLeave?'':' class="page"'}>
+    <div class="whocard" style="max-height:92vh;overflow-y:auto;text-align:left">
+      ${mayLeave?'':`<div class="lbl" style="color:#83532C;margin-bottom:.4em">Tin's Family Cookbook</div>`}
+      <div class="tt" style="font-size:${mayLeave?'1.5em':'2em'}">${L(w.join?'Join the cookbook':'Who is using this phone?')}${c(`<div class="tc" style="font-size:.6em;color:#6A6152;margin-top:.35em">${w.join?'加入食譜':'請問點稱呼？'}</div>`)}</div>
+      ${others.length?`<div class="whobtns" style="justify-content:flex-start">${others.map((n,i)=>`<span data-act="switchTo:${i}">${esc(n)}</span>`).join('')}</div>`:''}
+      <div class="fl">${L('Language')}${c(' 語言')}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:.5em">${LANGS.map(l=>pick('whoLang', l.key, l.name, '', w.lang===l.key)).join('')}</div>
+      <label class="fl">${L('Your name')}${c(' 你嘅名')}<input id="whoInput" data-in="whoname" value="${esc(w.name)}" placeholder="${L('Your name')}" autocomplete="off" class="finput" style="margin-top:.45em;font-size:1.15em;font-weight:400;font-family:'Newsreader','Noto Serif TC',serif"></label>
+      ${w.join?`<label class="fl">${L('Join code')}${c(' 加入碼')}<input id="codeInput" data-in="whocode" value="${esc(w.code||'')}" placeholder="XXXX XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="12" class="finput ins" style="margin-top:.45em;font-size:1.3em;font-weight:700;letter-spacing:.06em;font-family:'Instrument Sans',sans-serif"></label>
+      ${w.linked?`<div class="lbl" style="color:#55632E;margin-top:.6em">✓ ${L('Your code was filled in from the link')}${c(' 已填好加入碼')}</div>`:''}
+      <div class="sub" style="line-height:1.45;margin-top:.7em">${w.linked?'':w.setup?L('Your owner code is in Google Apps Script. After this, every other phone needs its own join code, which you send from Settings.'):L('Ask the family for your code. It decides what you can do here.')+c('<br>請向屋企人攞加入碼。')}</div>`
+      :houseOn()?'':`<div style="display:flex;gap:.5em;margin-top:1em">
         ${pick('whoRole','family',L('Family')+c(' 家人'), L('Plan, add and edit dishes'), w.role==='family')}
         ${pick('whoRole','helper',L('Helper')+c(' 姐姐'), L("See today's menu and cook"), w.role==='helper')}
       </div>`}
-      <div data-act="${w.join?'joinHouse':'saveWho'}" class="ybtn ins" style="margin-top:1em;border-radius:.85em;padding:.85em;text-align:center;font-weight:700">${L('Done')}${c(' 完成')}</div>
-      ${whoAmI() && S.role && !w.locked ? `<div class="ins" style="display:flex;justify-content:center;gap:1.6em;margin-top:.5em;font-size:.86em;font-weight:600">
-        ${w.fresh||w.setup?'':`<span data-act="someoneElse" style="color:#8A5A33;cursor:pointer;padding:.6em">${L('+ Someone else')}${c(' 另一位')}</span>`}
-        <span data-act="closeWho" style="color:#87806F;cursor:pointer;padding:.6em">${L('Cancel')}</span></div>`:''}
+      ${btn(w.join?'joinHouse':'saveWho', L(w.join?'Open the cookbook':'Done')+c(w.join?' 打開食譜':' 完成'), '', '', 'width:100%;margin-top:1.3em')}
+      ${mayLeave ? `<div style="display:flex;justify-content:center;gap:1.6em;margin-top:.3em">
+        ${w.fresh||w.setup?'':btn('someoneElse', L('+ Someone else')+c(' 另一位'), 'text')}${btn('closeWho', L('Cancel'), 'text')}</div>`:''}
     </div>
   </div>`;
 }
@@ -1377,40 +1484,52 @@ function whoHtml(){
 /* The helper's front page: what to cook, for which kitchen, and nothing else
    in the way. */
 function todayHtml(){
-  const today = dayKey(0), items = menuItems(S.book, today), m = menuFor(S.book, today), note = pinnedNote();
+  const wide = WIDE(), helper = isHelper();
+  const today = dayKey(0), next = dayKey(1), items = menuItems(S.book, today), m = menuFor(S.book, today), note = pinnedNote();
   const day = new Date().toLocaleDateString(LOCALE(),{weekday:'long', day:'numeric', month:'long'});
-  const card = r => {
-    const done = r.lastCooked===today_();
-    return `
-    <div data-act="fromToday:${r.id}" class="card" style="display:flex;align-items:stretch">
-      <div${phMark(r.img)} style="flex:none;width:6.4em;min-height:6.4em;background-color:#F0E6CF;${bgStyle(r.img)};background-size:cover;background-position:center"></div>
-      <div style="flex:1;min-width:0;padding:.75em .9em">
-        <div class="ins" style="font-size:.66em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A5A33">${esc(courseName(courseOf(r.cat)))}</div>
-        <div style="font-size:1.15em;line-height:1.22;margin-top:.15em">${esc(say(r.en))}</div>
-        ${enUnder(r.en)}
-        ${S.showCn&&r.cn?`<div class="tc" style="font-size:.9em;color:#7A6A52">${esc(r.cn)}</div>`:''}
-        <div class="ins" style="font-size:.76em;color:${done?'#6B7A45':'#87806F'};margin-top:.4em;font-weight:${done?700:400}">${done?'✓ '+t('Cooked today')+(r.cookedBy?' · '+esc(r.cookedBy):''):[esc(r.time||''), (r.steps||[]).length+' '+t('steps')].filter(Boolean).join(' · ')}</div>
-      </div>
+  const h = new Date().getHours();
+  const hello = S.lang==='fil' ? t('Hello') : (h<12 ? 'Good morning' : h<18 ? 'Good afternoon' : 'Good evening');
+  const state = r => r.lastCooked===today_()
+    ? `<div class="meta" style="font-weight:700;color:${helper?'#55632E':'#F7C948'}">✓ ${t('Cooked today')}${r.cookedBy?' · '+esc(r.cookedBy):''}</div>`
+    : (helper||wide) && r.time ? `<div class="meta">${esc(r.time)}</div>` : '';
+  const words = (r, course) => `${course?`<div class="lbl" style="color:${helper?'#83532C':'#F7C948'}">${esc(courseName(courseOf(r.cat)))}</div>`:''}
+      <div style="font-size:1.16em;font-weight:500;line-height:1.22">${esc(say(r.en))}</div>${enUnder(r.en)}${cnLine(r)}${state(r)}`;
+  /* The family sees the menu as one dark panel; a helper gets a card per dish,
+     because opening one is the job. */
+  const row = r => helper
+    ? `<div data-act="fromToday:${r.id}" class="card" style="display:flex;align-items:center;gap:.9em;padding:.75em">${ph(r.img,'width:5.7em;height:5.7em')}<div style="flex:1;min-width:0">${words(r,true)}</div></div>`
+    : wide ? `<div data-act="fromToday:${r.id}" style="cursor:pointer;min-width:0">${ph(r.img,'width:100%;height:10em;border-radius:1em;margin-bottom:.75em')}${words(r,true)}</div>`
+    : `<div data-act="fromToday:${r.id}" style="display:flex;align-items:center;gap:.9em;cursor:pointer">${ph(r.img,'width:3.700em;height:3.700em')}<div style="flex:1;min-width:0">${words(r)}</div></div>`;
+  const title = `<h2 class="th" style="font-size:1.45em">${t("Today's menu")}${zh(' 今日餐單')}</h2>`;
+  const extra = m ? [m.occasion, m.note].filter(Boolean).map(x=>esc(say(x,true))).join(' · ') : '';
+  const menu = helper ? `
+    <div>${title}${extra&&items.length?`<div class="lbl" style="color:#83532C;margin-top:.3em;font-size:.96em">${extra}</div>`:''}</div>
+    ${items.length ? items.map(row).join('') + btn('todayToList', t(S.shopShared?'Add ingredients to the shopping list':'Add ingredients to my shopping list')+zh(' 加入買餸清單'), 'line', 'plus')
+      : `<div style="border:1.5px dashed #CDB98F;border-radius:1.1em;padding:1.6em 1em;text-align:center"><div class="sub" style="font-size:1.06em">${t('Nothing planned for today yet.')}${zh(' 今日未有餐單。')}</div>${btn('goBook', t('Open the cookbook'), 'text', '', 'margin:.4em auto 0')}</div>`}`
+  : `<section class="night" style="display:flex;flex-direction:column;gap:1em">
+      <div>${title}${extra&&items.length?`<div class="lbl" style="color:#F7C948;margin-top:.35em;font-size:.96em">${extra}</div>`:''}</div>
+      ${items.length ? `<div style="${wide?'display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5em,1fr));gap:1.1em':'display:flex;flex-direction:column;gap:.9em'}">${items.map(row).join('')}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:.6em">${btn('shareMenuOn:'+today, t('Send to helper'), wide?'':'grow', 'send')}${btn('goMenuOn:'+today, t('Change'), 'dark')}${btn('todayToList', t('Add ingredients to shopping'), 'dark', '', wide?'':'flex:1 0 100%')}</div>`
+      : `<div class="sub" style="font-size:1.06em">${t('Nothing planned for today yet.')}${zh(' 今日未有餐單。')}</div>${btn('goMenuOn:'+today, t('Choose dishes')+zh(' 揀菜'), '', 'plus')}`}
+    </section>`;
+  const count = shelfNotes().length;
+  const noteBox = note ? `
+    <div class="note" data-act="goBoard">
+      <div style="display:flex;gap:.6em"><h2 class="lbl" style="flex:1;color:#83532C;margin:0">${t('Family note')}${zh(' 家庭留言')}</h2><span class="lbl" style="color:#83532C;text-decoration:underline">${t('All notes')}</span></div>
+      <div style="margin-top:.35em;font-size:1.16em;font-weight:500;line-height:1.35;white-space:pre-wrap;word-break:break-word;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden">${esc(say(note.text, true))}</div>
+      ${note.img?imgTag(note.img,'','width:100%;max-height:9em;object-fit:cover;border-radius:.6em;margin-top:.55em;display:block',`data-act="zoomNote:${note.id}"`):''}
+    </div>` : '';
+  const buy = toBuy(), later = menuItems(S.book, next);
+  const lines = `<div>
+      ${note?'':lrow('goBoard','pen', t('Family notes')+zh(' 家庭留言'), count?count+' '+t(count===1?'note':'notes'):t('Write something for everyone'))}
+      ${wide?'':lrow('goList','', buy?`${buy} ${t(buy===1?'thing still to buy':'things still to buy')}`:t('Nothing left to buy'), '')}
+      ${wide?'':lrow(helper?'goWeek':'goMenuOn:'+next,'', t('Tomorrow'), later.length?later.map(r=>esc(say(r.en))).join(', '):t('Nothing planned yet'))}
     </div>`;
-  };
-  const ahead = plannedDays(S.book).filter(k=>k!==today).slice(0,4).map(k=>`
-    <div style="padding:.65em 0;border-top:1px solid #EADFC2">
-      <div class="ins" style="font-size:.78em;font-weight:700;color:#8A5A33">${esc(dayLabel(k))}</div>
-      ${menuItems(S.book,k).map(r=>`<div data-act="fromToday:${r.id}" style="font-size:.98em;line-height:1.45;cursor:pointer;padding:.15em 0">${esc(say(r.en))}${S.showCn&&r.cn?` <span class="tc" style="font-size:.88em;color:#7A6A52">${esc(r.cn)}</span>`:''}</div>`).join('')}
-    </div>`).join('');
-  return `
-  <div class="pane" style="flex:1;overflow-y:auto;padding:1.2em 1.25em 1.6em">
-    <div class="eyebrow" style="font-size:.66em">${esc(day)}</div>
-    <div style="font-size:1.6em;letter-spacing:-.02em;line-height:1.15;margin-top:.35em">${t('Hello')}${whoAmI()?', '+esc(whoAmI()):''}</div>
-    ${note?`<div data-act="goBoard" style="background:#FFF6D8;border:1px solid #F7C948;border-radius:.9em;padding:.8em .95em;margin-top:1em;cursor:pointer">
-      <div class="eyebrow" style="font-size:.64em">${t('Family note')}${zh(' 家庭留言')}</div>
-      <div style="margin-top:.35em;line-height:1.45;white-space:pre-wrap;word-break:break-word">${esc(say(note.text, true))}</div></div>`:''}
-    <div class="rule" style="margin:1.3em 0 .8em"><span class="eyebrow">${t("Today's menu")}${zh(' 今日餐單')}${m&&m.occasion?' · '+esc(say(m.occasion,true)):''}</span><span class="line"></span></div>
-    ${items.length?`<div style="display:flex;flex-direction:column;gap:.7em">${items.map(card).join('')}</div>
-      ${m&&m.note?`<div style="margin-top:.8em;border-left:2px solid #8A5A33;padding:.1em 0 .1em .8em"><div class="eyebrow" style="font-size:.62em">${t('Note for the kitchen')}</div><div style="margin-top:.25em;line-height:1.45">${esc(say(m.note,true))}</div></div>`:''}
-      <div data-act="todayToList" class="ybtn ins" style="margin-top:1em;border-radius:.85em;padding:.9em;text-align:center;font-size:.95em;font-weight:700">${t(S.shopShared?'Add ingredients to the shopping list':'Add ingredients to my shopping list')}${zh(' 加入買餸清單')}</div>`
-    :`<div style="text-align:center;border:1px dashed #DCCFAF;border-radius:.9em;padding:1.8em 1em;color:#87806F;line-height:1.5">${t('Nothing planned for today yet.')}${zh(' 今日未有餐單。')}<div data-act="goBook" class="ins" style="margin-top:.7em;font-size:.9em;font-weight:700;color:#8A5A33;cursor:pointer">${t('Open the cookbook')} ›</div></div>`}
-    ${ahead?`<div class="rule" style="margin:1.6em 0 .3em"><span class="eyebrow">${t('Coming up')}${zh(' 之後')}</span><span class="line"></span></div>${ahead}`:''}
+  const body = topHtml(`${hello}${whoAmI()?', '+esc(whoAmI()):''}`, esc(day)) + (helper ? noteBox + menu : menu + noteBox) + lines;
+  if(!wide) return `<div class="pane" style="flex:1;overflow-y:auto;padding:1.2em 1.25em 1.6em"><div style="display:flex;flex-direction:column;gap:1.1em">${body}</div></div>`;
+  return `<div id="todaywide">
+    <div class="pane" style="flex:1;min-width:0"><div style="max-width:52em;margin:0 auto;display:flex;flex-direction:column;gap:1.4em">${body}</div></div>
+    <aside class="pane" style="flex:none;width:23em;border-left:1px solid #E6DABB;padding:2em 1.5em"><h2 class="th" style="margin-bottom:.75em">${t('This week')}${zh(' 今個星期')}</h2>${weekRowsHtml()}</aside>
   </div>`;
 }
 
@@ -1509,55 +1628,42 @@ function inviteText(code){
 }
 function houseHtml(){
   if(!S.house) return '';
-  const head=`<div class="eyebrow" style="margin:1.5em 0 .7em">${t('Household')}${zh(' 家庭成員')}</div>`;
-  if(!S.house.on) return isHelper() ? '' : head + `
-      <div data-act="setupHouse" class="setrow">
-        <div><div style="font-size:1.02em">${t('Set up the household')}${zh(' 設定家庭')}</div><div style="font-size:.85em;color:#7A6A52;line-height:1.4">${t('Give each person a role and a join code. You need the owner code first.')}</div></div>
-        <span class="ins" style="font-size:.85em;font-weight:700;color:#8A5A33">›</span>
-      </div>`;
+  const head=`<h2 class="th" style="margin:.6em 0 .5em">${t('Household')}${zh(' 家庭成員')}</h2>`;
+  if(!S.house.on) return isHelper() ? '' : head + lrow('setupHouse','',t('Set up the household')+zh(' 設定家庭'), t('Give each person a role and a join code. You need the owner code first.'));
   const me=S.house.me, mayTap = m => m.id===me.id || me.role==='owner' || (me.role==='family' && m.role==='helper');
-  const rows=S.house.members.map(m=>`
-      <div ${mayTap(m)?`data-act="openMember:${m.id}"`:''} class="setrow" style="margin-bottom:.45em${mayTap(m)?'':';cursor:default'}">
-        <div style="display:flex;align-items:center;gap:.7em;min-width:0">
-          <span class="ins" style="flex:none;width:2.1em;height:2.1em;border-radius:50%;background:#F7C948;color:#4A4A46;font-weight:700;display:flex;align-items:center;justify-content:center">${esc(Array.from(m.name)[0]||'?').toUpperCase()}</span>
-          <div style="min-width:0"><div style="font-size:1.02em;overflow-wrap:anywhere">${esc(m.name)}${m.id===me.id?` <span style="color:#87806F;font-size:.85em">${t('(you)')}</span>`:''}</div>
-          <div style="font-size:.85em;color:#7A6A52">${roleName(m.role)}</div></div>
-        </div>
-        ${mayTap(m)?'<span class="ins" style="font-weight:700;color:#8A5A33">›</span>':''}
-      </div>`).join('');
+  const rows=S.house.members.map(m=>{
+    const inner=`<span class="ava" style="flex:none;background:${m.role==='helper'?'#DDE3C8':'#F7C948'}">${initial(m.name)}</span><span><span style="display:block;font-size:1.12em;font-weight:500;overflow-wrap:anywhere">${esc(m.name)}${m.id===me.id?` <span class="sub" style="font-weight:400">${t('(you)')}</span>`:''}</span><span class="sub" style="display:block">${roleName(m.role)}</span></span>`;
+    return mayTap(m)?`<button type="button" data-act="openMember:${m.id}" class="lrow">${inner}${ic('go')}</button>`:`<div class="lrow" style="cursor:default">${inner}</div>`;
+  }).join('');
   const open=(S.house.invites||[]).map(i=>{
     const m=i.member && S.house.members.find(x=>x.id===i.member);
-    return `<div data-act="openCode:${i.code}" class="ins" style="display:flex;justify-content:space-between;gap:.6em;padding:.6em .2em;border-top:1px solid #EADFC2;font-size:.86em;color:#7A6A52;cursor:pointer"><span><b style="letter-spacing:.08em;color:#8A5A33">${codeShown(i.code)}</b> · ${m?esc(m.name):roleName(i.role)}</span><span>›</span></div>`; }).join('');
-  return head + rows + (isHelper()?'':`
-      <div class="ins" style="display:flex;gap:.5em;margin-top:.2em">
-        <div data-act="invite:helper" class="addrow" style="flex:1;margin-top:0">${t('+ Invite a helper')}${zh(' 邀請姐姐')}</div>
-        <div data-act="invite:family" class="addrow" style="flex:1;margin-top:0">${t('+ Invite family')}${zh(' 邀請家人')}</div>
-      </div>
-      ${open?`<div class="eyebrow" style="margin:1.1em 0 .3em;font-size:.62em">${t('Open codes')}${zh(' 有效加入碼')}</div>${open}`:''}`);
+    return `<button type="button" data-act="openCode:${i.code}" class="lrow" style="min-height:3em"><span class="ins" style="font-size:.95em"><b style="letter-spacing:.06em;color:#83532C">${codeShown(i.code)}</b> · ${m?esc(m.name):roleName(i.role)}</span>${ic('go')}</button>`; }).join('');
+  return head + rows + (isHelper()?'':`<div style="border-top:1px solid #E6DABB;padding-top:1em">${btn('goInvite', t('Invite someone')+zh(' 邀請'), '', 'plus', 'width:100%')}</div>
+      ${open?`<div class="fl">${t('Open codes')}${zh(' 有效加入碼')}</div>${open}`:''}`);
 }
 const POP = inner => `
   <div id="who" data-act="closePop"><div class="whocard" data-act="noop" style="max-height:92vh;overflow-y:auto">${inner}
-      <div data-act="closePop" class="ins" style="color:#87806F;cursor:pointer;padding:.9em .6em .2em;font-size:.88em;font-weight:600">${t('Close')}</div></div></div>`;
+      <div data-act="closePop" class="ins" style="color:#6A6152;cursor:pointer;padding:.9em .6em .2em;font-size:.88em;font-weight:600">${t('Close')}</div></div></div>`;
 function codePopHtml(){
   const code=S.showCode, i=inviteFor(code), m=i && i.member && S.house.members.find(x=>x.id===i.member);
   const till=i ? new Date(i.until).toLocaleDateString(LOCALE(),{weekday:'short',day:'numeric',month:'short'}) : '';
   return POP(`
       <div style="font-size:1.25em;line-height:1.25">${t('Join code')}${zh(' 加入碼')}</div>
-      <div style="font-size:.92em;color:#7A6A52;margin-top:.3em">${m?esc(m.name):i?roleName(i.role):''}</div>
-      <div class="ins" style="font-size:1.9em;font-weight:700;letter-spacing:.1em;color:#8A5A33;margin:.55em 0 .35em;user-select:all;-webkit-user-select:all">${codeShown(code)}</div>
-      <div style="font-size:.86em;color:#7A6A52;line-height:1.45">${t('For one person only. Works until')} ${esc(till)}.${i&&!i.member?'<br>'+t('The link fills the code in, so send it only to that person.'):''}</div>
+      <div style="font-size:.92em;color:#6A6152;margin-top:.3em">${m?esc(m.name):i?roleName(i.role):''}</div>
+      <div class="ins" style="font-size:1.9em;font-weight:700;letter-spacing:.1em;color:#83532C;margin:.55em 0 .35em;user-select:all;-webkit-user-select:all">${codeShown(code)}</div>
+      <div style="font-size:.86em;color:#6A6152;line-height:1.45">${t('For one person only. Works until')} ${esc(till)}.${i&&!i.member?'<br>'+t('The link fills the code in, so send it only to that person.'):''}</div>
       <div data-act="sendCode" class="ybtn ins" style="margin-top:1em;border-radius:.85em;padding:.85em;font-weight:700">${t('Send the code')}${zh(' 傳送')}</div>
-      ${i&&!i.member&&i.role!=='owner'?`<div data-act="invite:${i.role}" class="ins" style="margin-top:.55em;border:1.5px solid #EADFC2;border-radius:.8em;padding:.8em;font-size:.94em;font-weight:700;color:#8A5A33;cursor:pointer">${t(i.role==='helper'?'+ Another code for the next helper':'+ Another code for the next person')}</div>`:''}
-      ${i&&(i.role!=='owner'||isOwner())?`<div data-act="cancelCode" class="ins" style="color:#A0947E;cursor:pointer;padding:.9em .6em 0;font-size:.88em;font-weight:600">${t('Cancel this code')}</div>`:''}`);
+      ${i&&!i.member&&i.role!=='owner'?`<div data-act="invite:${i.role}" class="ins" style="margin-top:.55em;border:1.5px solid #E6DABB;border-radius:.8em;padding:.8em;font-size:.94em;font-weight:700;color:#83532C;cursor:pointer">${t(i.role==='helper'?'Another code for the next helper':'Another code for the next person')}</div>`:''}
+      ${i&&(i.role!=='owner'||isOwner())?`<div data-act="cancelCode" class="ins" style="color:#6A6152;cursor:pointer;padding:.9em .6em 0;font-size:.88em;font-weight:600">${t('Cancel this code')}</div>`:''}`);
 }
 function memberPopHtml(){
   const m=S.house.members.find(x=>x.id===S.member), me=S.house.me;
   if(!m) return '';
-  const self=m.id===me.id, btn=(act,label)=>`<div data-act="${act}" class="ins" style="margin-top:.55em;border:1.5px solid #EADFC2;border-radius:.8em;padding:.8em;font-size:.94em;font-weight:700;color:#8A5A33;cursor:pointer">${label}</div>`;
+  const self=m.id===me.id, btn=(act,label)=>`<div data-act="${act}" class="ins" style="margin-top:.55em;border:1.5px solid #E6DABB;border-radius:.8em;padding:.8em;font-size:.94em;font-weight:700;color:#83532C;cursor:pointer">${label}</div>`;
   return POP(`
       <div style="font-size:1.25em;line-height:1.25;overflow-wrap:anywhere">${esc(m.name)}</div>
-      <div style="font-size:.92em;color:#7A6A52;margin-top:.3em">${roleName(m.role)}</div>
-      ${isOwner()&&!self?`<div class="ins" style="display:flex;gap:.4em;margin-top:1em">${['owner','family','helper'].map(r=>`<div data-act="setRole:${r}" style="flex:1;border:${m.role===r?'2px solid #8A5A33':'1px solid #EADFC2'};background:${m.role===r?'#FFF6D8':'#FFFBEE'};border-radius:.75em;padding:.7em .2em;font-size:.88em;font-weight:700;color:${m.role===r?'#8A5A33':'#6E6357'};cursor:pointer">${t(r==='owner'?'Owner':r==='helper'?'Helper':'Family')}</div>`).join('')}</div>`:''}
+      <div style="font-size:.92em;color:#6A6152;margin-top:.3em">${roleName(m.role)}</div>
+      ${isOwner()&&!self?`<div class="ins" style="display:flex;gap:.4em;margin-top:1em">${['owner','family','helper'].map(r=>`<div data-act="setRole:${r}" style="flex:1;border:${m.role===r?'2px solid #83532C':'1px solid #E6DABB'};background:${m.role===r?'#FFF6D8':'#FFFBEE'};border-radius:.75em;padding:.7em .2em;font-size:.88em;font-weight:700;color:${m.role===r?'#83532C':'#6A6152'};cursor:pointer">${t(r==='owner'?'Owner':r==='helper'?'Helper':'Family')}</div>`).join('')}</div>`:''}
       ${self?btn('changeWho',t('Change name or language')+zh(' 更改名稱')):''}
       ${btn('phoneCode',t('Code for another phone')+zh(' 加另一部手機'))}
       ${isOwner()&&!self?`<div data-act="removeMember" class="ins" style="color:#A0523C;cursor:pointer;padding:1em .6em .2em;font-size:.88em;font-weight:700">${t('Remove from the household')}${zh(' 移除')}</div>`:''}`);
@@ -2015,31 +2121,12 @@ function imgTag(v, cls, style, extra){
 }
 
 function homeHtml(){
-  const day = new Date().toLocaleDateString(LOCALE(),{weekday:'long'});
   return `
-  <div style="flex:1;display:flex;flex-direction:column;min-height:0">
-    <div style="padding:1.1em 1.25em .7em;display:flex;justify-content:space-between;align-items:flex-end;gap:.75em">
-      <div style="min-width:0">
-        <div class="eyebrow" style="font-size:.66em;letter-spacing:.18em">${day} · ${t("What's cooking?")}</div>
-        <div style="font-size:1.42em;letter-spacing:-.02em;margin-top:.4em;line-height:1.1;white-space:nowrap">Tin's Family Cookbook</div>
-        <div style="font-size:.86em;font-style:italic;color:#87806F;margin-top:.35em">${t("Made with love for our home kitchen")}</div>
-      </div>
-      <div data-act="goSettings" title="${t('Family settings')}${zh(' 家庭設定')}" style="width:2.6em;height:2.6em;border-radius:50%;background:#F7C948;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;overflow:hidden"><img src="${AVATAR}" alt="" style="width:82%;height:82%;object-fit:contain;display:block"></div>
-    </div>
-    ${S.cat==='fav'?'':`<div style="padding:0 1.25em 1em;display:flex;gap:.6em">
-      <div style="flex:1;display:flex;align-items:center;gap:.6em;background:#FFFBEE;border:1px solid #EADFC2;border-radius:1.7em;padding:.72em 1.1em;min-width:0">
-        <span style="width:.85em;height:.85em;border:2px solid #A0947E;border-radius:50%;flex:none"></span>
-        <input data-in="query" value="${esc(S.query)}" placeholder="${t('Search')}" style="flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:1em;font-family:'Newsreader','Noto Serif TC',serif">
-      </div>
-      <div data-act="openSheet" class="ybtn" style="flex:none;display:flex;align-items:center;gap:.5em;border-radius:1.7em;padding:.72em 1.1em;font-size:1em;white-space:nowrap">${esc(catLabel())} <span style="font-size:.6em">▼</span></div>
-    </div>`}
-    <div class="pane grid-pane" style="flex:1;overflow-y:auto;padding:${S.cat==='fav'?'1em':'0'} 1.25em 1.25em;-webkit-overflow-scrolling:touch">
-      ${S.cat==='fav'||isHelper()?'':noticeCardHtml()}
-      ${S.cat==='fav'||isHelper()?'':todayCardHtml()}
-      ${isHelper()&&mayAdd()&&S.cat!=='fav'?`<div data-act="goAdd" class="ybtn ins" style="margin-bottom:.9em;border-radius:.85em;padding:.85em;text-align:center;font-weight:700">${t('+ Add a dish')}${zh(' 加菜式')}</div>`:''}
-      ${kindBarHtml()}
-      <div id="gridzone">${gridZoneHtml()}</div>
-    </div>
+  <div class="pane grid-pane" style="flex:1;overflow-y:auto;padding:1.2em 1.25em 1.5em;-webkit-overflow-scrolling:touch">
+    ${topHtml(t('Dishes')+zh(' 菜式'))}
+    <div style="margin:1em 0 .8em">${searchHtml('query', S.query)}</div>
+    ${filterHtml()}
+    <div id="gridzone" style="margin-top:.9em">${gridZoneHtml()}</div>
   </div>`;
 }
 
@@ -2086,24 +2173,13 @@ function menuItems(book, date){
    disagree. */
 const PLAN_DAYS = 7;
 function planRowHtml(r){
-  const b = S.book;
-  const chips = [];
-  for(let i = 0; i < PLAN_DAYS; i++){
-    const k = dayKey(i);
-    const on = onMenu(r.id, b, k);
-    chips.push(`<span data-act="menuDay:${r.id}:${k}" class="daychip ins" style="border-color:${on?'#6B7A45':'#EADFC2'};background:${on?'#6B7A45':'#FFFBEE'};color:${on?'#FFFBEE':'#6E6357'};font-weight:${on?700:600}">${on?'✓ ':''}${esc(dayLabel(k))}</span>`);
-  }
-  const planned = [];
-  for(let i = 0; i < PLAN_DAYS; i++){ const k = dayKey(i); if(onMenu(r.id, b, k)) planned.push(dayLabel(k)); }
-  const note = planned.length
-    ? 'Planned for ' + planned.join(', ')
-    : 'Tap a day to put this dish on that meal.' + zh(' 揀一日，加入嗰日嘅餐單。');
-  return `
-  <div style="margin-top:1em;border:1px solid #EADFC2;background:#FFFBEE;border-radius:.85em;padding:.8em .9em">
-    <div class="eyebrow" style="margin-bottom:.55em">Plan this dish${zh(' 加入餐單')}</div>
-    <div class="ins" style="display:flex;gap:.4em;overflow-x:auto;padding-bottom:.25em;-webkit-overflow-scrolling:touch">${chips.join('')}</div>
-    <div class="ins" style="font-size:.78em;color:${planned.length?'#6B7A45':'#87806F'};margin-top:.55em;line-height:1.4">${esc(note)}</div>
-  </div>`;
+  const b = S.book, keys = [];
+  for(let i = 0; i < PLAN_DAYS; i++) keys.push(dayKey(i));
+  const planned = keys.filter(k=>onMenu(r.id, b, k)).map(k=>dayLabel(k));
+  const line = planned.length ? `<div class="lbl" style="color:#55632E;margin-top:.7em">✓ ${t('Planned for')} ${esc(planned.join(', '))}</div>` : '';
+  if(S.planOpen!==r.id) return line;
+  return `<div class="hs" data-hs="plan" style="margin-top:.8em">${keys.map(k=>pill(`menuDay:${r.id}:${k}`, (onMenu(r.id,b,k)?'✓ ':'')+esc(dayLabel(k)), onMenu(r.id,b,k))).join('')}</div>
+    ${line || `<div class="sub" style="font-size:.94em;margin-top:.5em">${t('Tap a day to put this dish on that meal.')}${zh(' 揀一日，加入嗰日嘅餐單。')}</div>`}`;
 }
 
 /* Days this shelf has something planned for, today first. */
@@ -2112,50 +2188,6 @@ function plannedDays(book){
   return Object.keys(S.menus)
     .filter(k=>k.indexOf(b+'|')===0 && k.split('|')[1] >= dayKey(0) && (S.menus[k].items||[]).length)
     .map(k=>k.split('|')[1]).sort();
-}
-
-function todayCardHtml(){
-  /* Shown whichever course is being filtered — what the kitchen is cooking is
-     just as worth seeing when you are looking only at soups. Hidden only while
-     searching, so the results stay tight. */
-  if(S.query.trim()) return '';
-  const today = dayKey(0);
-  const items = menuItems(S.book, today);
-  const ahead = plannedDays(S.book).filter(k=>k !== today);
-
-  const aheadRow = ahead.length ? `
-      <div data-act="goMenuOn:${ahead[0]}" class="ins" style="display:flex;align-items:center;justify-content:space-between;gap:.6em;margin-top:${items.length?'.7em':'0'};padding:.6em .2em 0;border-top:${items.length?'1px solid #EADFC2':'none'};font-size:.8em;color:#8A5A33;cursor:pointer">
-        <span>Planned ahead: ${ahead.map(k=>esc(dayLabel(k)+' ('+((S.menus[menuKey(S.book,k)]||{items:[]}).items||[]).length+')')).join(' · ')}</span><span>›</span>
-      </div>` : '';
-
-  if(!items.length){
-    return `<div style="margin-bottom:.9em">
-      <div data-act="goMenu" class="ins" style="display:flex;align-items:center;justify-content:space-between;gap:.6em;border:1px dashed #DCCFAF;border-radius:.85em;padding:.8em 1em;cursor:pointer;color:#8A5A33;font-size:.88em;font-weight:600">
-        <span>${t('Plan a menu for the kitchen')}${zh(' 安排餐單')}</span><span>›</span>
-      </div>${ahead.length?`<div style="border:1px dashed #DCCFAF;border-top:none;border-radius:0 0 .85em .85em;padding:0 1em .6em">${aheadRow}</div>`:''}
-    </div>`;
-  }
-
-  const m = menuFor(S.book, today);
-  const rows = items.map(r=>`<div data-act="open:${r.id}" style="display:flex;gap:.55em;align-items:baseline;padding:.28em 0;cursor:pointer">
-      <span class="ins" style="flex:none;font-size:.66em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A5A33;min-width:5.2em;white-space:nowrap">${esc(courseName(courseOf(r.cat)))}</span>
-      <span style="flex:1;min-width:0">${esc(say(r.en))}${S.showCn&&r.cn?` <span class="tc" style="color:#7A6A52;font-size:.9em">${esc(r.cn)}</span>`:''}</span>
-    </div>`).join('');
-  return `
-    <div style="background:#FFFBEE;border:1px solid #F7C948;border-radius:1em;padding:.9em 1em;margin-bottom:.95em">
-      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:.5em">
-        <span class="eyebrow">${t("Today's menu")}${zh(' 今日餐單')}${m&&m.occasion?' · '+esc(m.occasion):''}</span>
-        <span data-act="goMenu" class="ins" style="font-size:.8em;font-weight:700;color:#8A5A33;cursor:pointer">Change</span>
-      </div>
-      <div style="margin-top:.55em;font-size:.98em;line-height:1.45">${rows}</div>
-      ${m&&m.note?`<div style="margin-top:.5em;font-size:.9em;font-style:italic;color:#6E6357">${esc(m.note)}</div>`:''}
-      <div class="ins" style="display:flex;gap:.5em;margin-top:.8em">
-        <div data-act="shareMenuOn:${today}" class="ybtn" style="flex:1;border-radius:.7em;padding:.72em;text-align:center;font-size:.86em;font-weight:700">Send to helper${zh(' 發給姐姐')}</div>
-        <div data-act="menuToList:${today}" style="flex:none;padding:.72em .9em;border:1.5px solid #EADFC2;border-radius:.7em;font-size:.86em;font-weight:700;color:#6B7A45;cursor:pointer">+ Shopping</div>
-      </div>
-      ${m&&m.by?`<div class="byline" style="margin-top:.55em">Chosen by ${esc(m.by)}</div>`:''}
-      ${aheadRow}
-    </div>`;
 }
 
 /* ============ the whiteboard ============
@@ -2191,59 +2223,44 @@ function noteRowHtml(n){
   /* A photo of the prescription, the label, the note left on the counter. */
   const photo = n.img ? imgTag(n.img, '', 'width:100%;border-radius:.6em;margin-top:.6em;display:block;background:#F0E6CF',
                                `data-act="zoomNote:${n.id}"`) : '';
+  const small='font-size:.92em;min-height:44px;min-width:44px';
   return `
-  <div style="background:#FFFBEE;border:1px solid ${n.pinned?'#F7C948':'#EADFC2'};border-radius:.85em;padding:.8em .9em">
-    <div style="display:flex;gap:.6em;align-items:flex-start">
-      <div style="flex:1;min-width:0;font-size:1em;line-height:1.5;white-space:pre-wrap;word-break:break-word">${esc(say(n.text,true))}</div>
-      ${isHelper()?'':`<span data-act="pinNote:${n.id}" class="ins" title="Keep this on the front page"
-            style="flex:none;cursor:pointer;font-size:1.05em;line-height:1;color:${n.pinned?'#F7C948':'#DCCFAF'}">${n.pinned?'★':'☆'}</span>`}
-    </div>
+  <div style="background:${n.pinned?'#FFF1BF':'#FFFCF3'};border:1px solid ${n.pinned?'#FFF1BF':'#E6DABB'};border-radius:1.1em;padding:1em 1em .3em">
+    <div style="font-size:1.12em;line-height:1.45;white-space:pre-wrap;word-break:break-word">${esc(say(n.text,true))}</div>
     ${photo}
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:.6em;margin-top:.5em">
-      <span class="byline" style="margin:0">${meta}</span>
-      <span class="ins" style="display:flex;gap:.7em;flex:none">
-        ${isHelper() && !(n.byId && houseOn() ? n.byId===S.house.me.id : n.by===whoAmI()) ? '' : `<span data-act="editNote:${n.id}" style="font-size:.78em;font-weight:600;color:#8A5A33;cursor:pointer">${t('Edit')}</span>
-        <span data-act="delNote:${n.id}" style="font-size:.78em;font-weight:600;color:#A0947E;cursor:pointer">${t('Remove')}</span>`}
-      </span>
+    <div class="meta" style="margin-top:.5em">${meta}</div>
+    <div style="display:flex;gap:1.2em;min-height:.7em">
+      ${isHelper()?'':btn('pinNote:'+n.id, t(n.pinned?'Take off Today':'Show on Today'), 'text', '', small)}
+      ${isHelper() && !(n.byId && houseOn() ? n.byId===S.house.me.id : n.by===whoAmI()) ? '' : btn('editNote:'+n.id, t('Edit'), 'text', '', small)+btn('delNote:'+n.id, t('Remove'), 'text', '', small)}
     </div>
   </div>`;
 }
 
 function boardHtml(){
   const editing = S.noteEditing ? S.notes.find(n=>n.id===S.noteEditing) : null;
-  const mine = shelfNotes();
-  const pinned = mine.filter(n=>n.pinned);
-  const rest = mine.filter(n=>!n.pinned);
+  const mine = shelfNotes(), pinned = mine.filter(n=>n.pinned), rest = mine.filter(n=>!n.pinned);
   const section = (label, list) => list.length ? `
-    <div class="rule" style="margin:1.1em 0 .7em"><span class="eyebrow">${label}</span><span class="line"></span></div>
-    <div style="display:flex;flex-direction:column;gap:.6em">${list.map(noteRowHtml).join('')}</div>` : '';
+    <h2 class="th" style="margin:1.3em 0 .6em">${label}</h2>
+    <div style="display:flex;flex-direction:column;gap:.7em">${list.map(noteRowHtml).join('')}</div>` : '';
   return `
   <div style="flex:1;display:flex;flex-direction:column;min-height:0">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:.75em;padding:1em 1.25em .8em;border-bottom:1px solid #EADFC2;flex:none">
-      <span data-act="${isHelper()?'goToday':'goHome'}" class="ins" style="font-size:.92em;font-weight:600;color:#87806F;cursor:pointer;padding:.3em .2em">‹ ${t('Back')}</span>
-      <span style="font-size:1.05em">${t('Family notes')}${zh(' 家庭留言')}</span>
-      <span style="width:3em"></span>
-    </div>
-    <div class="pane" style="flex:1;overflow-y:auto;padding:1em 1.25em 2.5em">
-      <textarea data-in="notedraft" class="f2" rows="3"
+    ${barHtml('goToday', t('Family notes')+zh(' 家庭留言'))}
+    <div class="pane" style="flex:1;overflow-y:auto;padding:.5em 1.25em 2.5em">
+      <textarea data-in="notedraft" class="f2" rows="3" aria-label="${t('Write something for the family…')}"
         placeholder="${t(editing?'Change this note…':'Write something for the family…')}${zh(editing?' 修改留言':' 寫低俾屋企人')}">${esc(S.noteDraft)}</textarea>
       ${S.noteImg?`
       <div style="position:relative;margin-top:.55em">
         ${imgTag(S.noteImg,'','width:100%;border-radius:.7em;display:block;background:#F0E6CF')}
-        <span data-act="dropNotePhoto" class="ins" style="position:absolute;top:.45em;right:.45em;width:1.8em;height:1.8em;border-radius:50%;background:rgba(20,16,12,.72);color:#FFFBEE;display:flex;align-items:center;justify-content:center;cursor:pointer">×</span>
-      </div>`:`
-      <label class="ins" style="display:flex;align-items:center;justify-content:center;gap:.5em;margin-top:.55em;border:1.5px dashed #DCCFAF;border-radius:.7em;padding:.7em;font-size:.86em;font-weight:600;color:#8A5A33;cursor:pointer">
-        <input data-in="notephoto" type="file" accept="image/*" style="display:none">
-        <span>${t('+ Add a photo')}${zh(' 加相片')}</span>
-      </label>`}
-      <div class="ins" style="display:flex;gap:.5em;margin-top:.55em">
-        <div data-act="saveNote" class="ybtn" style="flex:1;border-radius:.7em;padding:.75em;text-align:center;font-size:.9em;font-weight:700">${t(editing?'Save note':'Put it on the board')}${zh(editing?' 儲存':' 貼上')}</div>
-        ${editing?`<div data-act="cancelNote" class="ins" style="flex:none;padding:.75em 1em;border:1.5px solid #EADFC2;border-radius:.7em;font-size:.9em;font-weight:700;color:#87806F;cursor:pointer">${t('Cancel')}</div>`:''}
+        <div style="position:absolute;top:.45em;right:.45em">${icb('dropNotePhoto','x',t('Remove'))}</div>
+      </div>`:''}
+      <div style="display:flex;gap:.6em;margin-top:.6em">
+        ${S.noteImg?'':`<label class="btn line"><input data-in="notephoto" type="file" accept="image/*" style="display:none">${ic('cam')}<span>${t('Photo')}${zh(' 相片')}</span></label>`}
+        ${btn('saveNote', t(editing?'Save note':'Put it on the board')+zh(editing?' 儲存':' 貼上'), 'grow')}
       </div>
-      ${isHelper()?'':`<div class="ins" style="font-size:.78em;color:#87806F;margin-top:.5em;line-height:1.45">${S.lang==='fil'?t('Tap ☆ to keep one note on the Cook page.'):`Tap ☆ to keep one note on the Cook page.`}${zh(' 只喺呢個廚房嘅白板。撳 ☆ 可以釘一個喺首頁。')}</div>`}
-      ${section(t('On the Cook page'), pinned)}
+      ${editing?btn('cancelNote', t('Cancel'), 'text'):''}
+      ${section(t('On Today')+zh(' 喺首頁'), pinned)}
       ${section(t(pinned.length?'Everything else':'Notes'), rest)}
-      ${mine.length?'':`<div style="text-align:center;padding:2.6em 1em;color:#87806F;font-size:1em;line-height:1.5">${S.lang==='fil'?t('Nothing on this board yet.'):`Nothing on this board yet.`}${zh(' 白板未有留言。')}</div>`}
+      ${mine.length?'':`<div class="sub" style="text-align:center;padding:2.6em 1em;font-size:1.05em">${t('Nothing on this board yet.')}${zh(' 白板未有留言。')}</div>`}
     </div>
   </div>`;
 }
@@ -2251,32 +2268,6 @@ function boardHtml(){
 /* The front page only ever shows the pinned notes, and only a couple of them.
    With nothing pinned it stays a single quiet line — which is also the only way
    onto the board from a phone, where the tab bar has no room for a sixth. */
-function noticeCardHtml(){
-  if(S.query.trim()) return '';
-  const note = pinnedNote();
-  if(!note){
-    const n = shelfNotes().length;
-    return `<div data-act="goBoard" class="ins" style="display:flex;align-items:center;justify-content:space-between;gap:.6em;border:1px dashed #DCCFAF;border-radius:.85em;padding:.8em 1em;margin-bottom:.9em;cursor:pointer;color:#8A5A33;font-size:.9em;font-weight:600">
-      <span>${t('Family notes')}${zh(' 家庭留言')}${n?` · ${n}`:''}</span><span>›</span>
-    </div>`;
-  }
-  /* Long notes are clamped to four lines rather than pushing the dishes off
-     the screen; "Read more" opens the board where the whole thing is. */
-  const long = note.text.length > 150 || note.text.split('\n').length > 4;
-  const who = note.editedBy || note.by;
-  return `
-    <div style="background:#FFFBEE;border:1px solid #F7C948;border-radius:1em;padding:.9em 1em;margin-bottom:.95em">
-      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:.5em">
-        <span class="eyebrow">${t('Family note')}${zh(' 家庭留言')}</span>
-        <span data-act="goBoard" class="ins" style="font-size:.8em;font-weight:700;color:#8A5A33;cursor:pointer">Board ›</span>
-      </div>
-      <div style="margin-top:.5em;font-size:.98em;line-height:1.45;white-space:pre-wrap;word-break:break-word;${long?'display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden':''}">${esc(say(note.text,true))}</div>
-      ${note.img?imgTag(note.img,'','width:100%;max-height:9em;object-fit:cover;border-radius:.6em;margin-top:.55em;display:block;background:#F0E6CF',`data-act="zoomNote:${note.id}"`):''}
-      ${long?`<div data-act="goBoard" class="ins" style="margin-top:.45em;font-size:.82em;font-weight:700;color:#8A5A33;cursor:pointer">${t('Read more')}${zh(' 睇晒')} ›</div>`:''}
-      ${who?`<div class="byline" style="margin-top:.5em">${esc(who)} · ${noteWhen(note)}</div>`:''}
-    </div>`;
-}
-
 function zoomHtml(){
   return `
   <div data-act="closeZoom" style="position:absolute;inset:0;background:rgba(20,16,12,.92);z-index:120;display:flex;align-items:center;justify-content:center;padding:1em;cursor:pointer">
@@ -2294,12 +2285,12 @@ function favPickHtml(){
   const rows = pool.map(r=>{
     const on = picked.indexOf(r.id) >= 0;
     return `
-    <div data-act="togglePick:${r.id}" style="display:flex;align-items:center;gap:.7em;background:${on?'#FFF6D8':'#FFFBEE'};border:1px solid ${on?'#F7C948':'#EADFC2'};border-radius:.75em;padding:.6em .7em;cursor:pointer">
-      <span style="flex:none;width:1.5em;height:1.5em;border-radius:.4em;border:2px solid ${on?'#8A5A33':'#DCCFAF'};background:${on?'#8A5A33':'transparent'};color:#FFFBEE;display:flex;align-items:center;justify-content:center;font-size:.85em">${on?'✓':''}</span>
+    <div data-act="togglePick:${r.id}" style="display:flex;align-items:center;gap:.7em;background:${on?'#FFF6D8':'#FFFBEE'};border:1px solid ${on?'#F7C948':'#E6DABB'};border-radius:.75em;padding:.6em .7em;cursor:pointer">
+      <span style="flex:none;width:1.5em;height:1.5em;border-radius:.4em;border:2px solid ${on?'#83532C':'#DCCFAF'};background:${on?'#83532C':'transparent'};color:#FFFBEE;display:flex;align-items:center;justify-content:center;font-size:.85em">${on?'✓':''}</span>
       <div${phMark(r.img)} style="flex:none;width:2.6em;height:2.6em;border-radius:.5em;background-color:#F0E6CF;${bgStyle(r.img)};background-size:cover;background-position:center"></div>
       <div style="flex:1;min-width:0">
         <div style="font-size:.98em;line-height:1.25">${esc(say(r.en))}</div>
-        ${S.showCn&&r.cn?`<div class="tc" style="font-size:.84em;color:#7A6A52">${esc(r.cn)}</div>`:''}
+        ${S.showCn&&r.cn?`<div class="tc" style="font-size:.84em;color:#6A6152">${esc(r.cn)}</div>`:''}
       </div>
     </div>`;
   }).join('');
@@ -2311,15 +2302,15 @@ function favPickHtml(){
         <div style="width:2.6em;height:.28em;border-radius:.2em;background:#E0D5B8;margin:0 auto .8em"></div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:.6em">
           <span class="eyebrow">${t('Add to favourites')}${zh(' 加入最愛')}</span>
-          <span data-act="closeFavPick" class="ins" style="font-size:.85em;font-weight:600;color:#87806F;cursor:pointer">${t('Close')}</span>
+          <span data-act="closeFavPick" class="ins" style="font-size:.85em;font-weight:600;color:#6A6152;cursor:pointer">${t('Close')}</span>
         </div>
-        <div style="display:flex;align-items:center;gap:.6em;background:#FFFBEE;border:1px solid #EADFC2;border-radius:1.7em;padding:.6em 1em;margin-top:.7em">
-          <span style="width:.85em;height:.85em;border:2px solid #A0947E;border-radius:50%;flex:none"></span>
+        <div style="display:flex;align-items:center;gap:.6em;background:#FFFCF3;border:1px solid #E6DABB;border-radius:1.7em;padding:.6em 1em;margin-top:.7em">
+          <span style="width:.85em;height:.85em;border:2px solid #6A6152;border-radius:50%;flex:none"></span>
           <input data-in="favpick" value="${esc(S.favPickQ)}" placeholder="${t('Search dish or ingredient')}${zh(' 搵菜式')}" style="flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:1em;font-family:'Newsreader','Noto Serif TC',serif">
         </div>
       </div>
       <div id="pickzone" class="pane" style="flex:1;overflow-y:auto;padding:.7em 1.35em .6em;display:flex;flex-direction:column;gap:.5em">
-        ${rows || `<div style="text-align:center;padding:2.2em 1em;color:#87806F">${pool.length===0&&!q?t('Every dish is already a favourite.'):t('Nothing matches that.')}</div>`}
+        ${rows || `<div style="text-align:center;padding:2.2em 1em;color:#6A6152">${pool.length===0&&!q?t('Every dish is already a favourite.'):t('Nothing matches that.')}</div>`}
       </div>
       <div style="flex:none;padding:.7em 1.35em 1.4em">
         <div data-act="addFavPicked" class="ybtn ins" style="border-radius:.85em;padding:.9em;text-align:center;font-weight:700;opacity:${picked.length?1:.5}">
@@ -2338,67 +2329,35 @@ function renderPickOnly(){
   z.innerHTML = pool.map(r=>{
     const on=picked.indexOf(r.id)>=0;
     return `
-    <div data-act="togglePick:${r.id}" style="display:flex;align-items:center;gap:.7em;background:${on?'#FFF6D8':'#FFFBEE'};border:1px solid ${on?'#F7C948':'#EADFC2'};border-radius:.75em;padding:.6em .7em;cursor:pointer">
-      <span style="flex:none;width:1.5em;height:1.5em;border-radius:.4em;border:2px solid ${on?'#8A5A33':'#DCCFAF'};background:${on?'#8A5A33':'transparent'};color:#FFFBEE;display:flex;align-items:center;justify-content:center;font-size:.85em">${on?'✓':''}</span>
+    <div data-act="togglePick:${r.id}" style="display:flex;align-items:center;gap:.7em;background:${on?'#FFF6D8':'#FFFBEE'};border:1px solid ${on?'#F7C948':'#E6DABB'};border-radius:.75em;padding:.6em .7em;cursor:pointer">
+      <span style="flex:none;width:1.5em;height:1.5em;border-radius:.4em;border:2px solid ${on?'#83532C':'#DCCFAF'};background:${on?'#83532C':'transparent'};color:#FFFBEE;display:flex;align-items:center;justify-content:center;font-size:.85em">${on?'✓':''}</span>
       <div${phMark(r.img)} style="flex:none;width:2.6em;height:2.6em;border-radius:.5em;background-color:#F0E6CF;${bgStyle(r.img)};background-size:cover;background-position:center"></div>
       <div style="flex:1;min-width:0">
         <div style="font-size:.98em;line-height:1.25">${esc(say(r.en))}</div>
-        ${S.showCn&&r.cn?`<div class="tc" style="font-size:.84em;color:#7A6A52">${esc(r.cn)}</div>`:''}
+        ${S.showCn&&r.cn?`<div class="tc" style="font-size:.84em;color:#6A6152">${esc(r.cn)}</div>`:''}
       </div>
     </div>`;
-  }).join('') || `<div style="text-align:center;padding:2.2em 1em;color:#87806F">${t('Nothing matches that.')}</div>`;
+  }).join('') || `<div style="text-align:center;padding:2.2em 1em;color:#6A6152">${t('Nothing matches that.')}</div>`;
   paintPhotos(); watchPhotos();
 }
 
-function catLabel(){
-  if(S.cat==='fav') return t('Favourite');
-  const c=CATS.find(c=>c.key===S.cat); return c?courseName(c):t('All');
-}
 function gridZoneHtml(){
   const list=filtered();
   const big=(SIZES.find(z=>z.key===S.size)||SIZES[1]).base>=18.5;
-  const label=`${catLabel()} · ${list.length} ${t(list.length===1?'dish':'dishes')}`;
-  /* On Favourite the grid ends with a tile the same size as a dish, so adding
-     more is where the eye already is, not behind a heart on every dish. */
-  const addTile = S.cat!=='fav' ? '' : (big
-    ? `<div data-act="openFavPick" class="card" style="display:flex;align-items:center;justify-content:center;gap:.7em;border-style:dashed;border-color:#DCCFAF;background:transparent;min-height:5.6em;height:100%;padding:0 1em">
-         <span class="ins" style="font-size:1.5em;color:#8A5A33;line-height:1">+</span>
-         <span class="ins" style="font-size:.92em;font-weight:600;color:#8A5A33">${t('Add favourites')}${zh(' 加入最愛')}</span>
-       </div>`
-    : `<div data-act="openFavPick" class="card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35em;border-style:dashed;border-color:#DCCFAF;background:transparent;min-height:10.4em;height:100%">
-         <span class="ins" style="font-size:1.8em;color:#8A5A33;line-height:1">+</span>
-         <span class="ins" style="font-size:.86em;font-weight:600;color:#8A5A33;text-align:center;padding:0 .6em">${t('Add favourites')}${zh(' 加入最愛')}</span>
-       </div>`);
+  const addTile = S.cat!=='fav' ? '' : `<button type="button" data-act="openFavPick" class="btn line" style="border-style:dashed;min-height:${big?'5.8em':'9em'}">${ic('plus')}<span>${t('Add favourites')}${zh(' 加入最愛')}</span></button>`;
   const cards=list.map(r=>{
-    const favC=S.favs.includes(r.id)?'#E5734F':'#DCCFAF';
-    const body=`<div style="padding:.62em .75em .78em;min-width:0">
-        <div style="font-size:1.05em;line-height:1.2">${esc(say(r.en))}</div>${enUnder(r.en)}
-        ${S.showCn&&r.cn?`<div class="tc" style="font-size:.87em;color:#7A6A52;margin-top:.12em">${esc(r.cn)}</div>`:''}
-        <div class="ins" style="font-size:.74em;color:#87806F;margin-top:.38em">${esc(r.time||'')}${r.serves?' · '+t('serves')+' '+esc(r.serves):''}</div>
-      </div>`;
-    const chosen = WIDE() && r.id===S.recipeId ? ' chosen' : '';
-    if(big) return `<div data-act="open:${r.id}" class="card${chosen}" style="display:flex;align-items:stretch">
-        <div style="position:relative;flex:none;width:5.6em">
-          <div${phMark(r.img)} style="width:100%;height:100%;min-height:5.6em;background-color:#F0E6CF;${bgStyle(r.img)};background-size:cover;background-position:center"></div>
-          ${kindBadge(r)}
-        </div>
-        <div style="flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:.4em">${body}
-          <span data-act="fav:${r.id}" style="margin-right:.6em;width:1.7em;height:1.7em;border-radius:50%;background:rgba(255,255,255,.93);display:flex;align-items:center;justify-content:center;font-size:.85em;color:${favC};flex:none">♥</span></div>
-      </div>`;
-    return `<div data-act="open:${r.id}" class="card${chosen}" style="display:flex;flex-direction:column">
-      <div style="position:relative;flex:none">
-        <div${phMark(r.img)} style="width:100%;height:6.5em;background-color:#F0E6CF;${bgStyle(r.img)};background-size:cover;background-position:center"></div>
-        ${kindBadge(r)}
-        <span data-act="fav:${r.id}" style="position:absolute;top:.45em;right:.45em;width:1.7em;height:1.7em;border-radius:50%;background:rgba(255,255,255,.93);display:flex;align-items:center;justify-content:center;font-size:.85em;color:${favC}">♥</span>
-      </div>${body}
+    const on=S.favs.includes(r.id), chosen = WIDE() && r.id===S.recipeId ? ' chosen' : '';
+    return `<div data-act="open:${r.id}" class="dish${big?' big':''}${chosen}">
+      <div style="position:relative;flex:none">${ph(r.img)}${kindBadge(r)}
+        <button type="button" data-act="fav:${r.id}" class="favb" aria-pressed="${on}" aria-label="${esc(t('Favourite')+' '+say(r.en))}">${heart(on)}</button></div>
+      <div style="min-width:0;padding:0 .2em .3em"><div style="font-size:1.1em;font-weight:500;line-height:1.2">${esc(say(r.en))}</div>${enUnder(r.en)}${cnLine(r)}
+        <div class="meta" style="margin-top:.15em">${esc(r.time||'')}${r.serves?' · '+t('serves')+' '+esc(r.serves):''}</div></div>
     </div>`;
   }).join('');
   return `
-    <div style="display:flex;align-items:baseline;gap:.5em;margin-bottom:.7em;position:sticky;top:0;background:#FAF2DD;padding-bottom:.3em;z-index:2">
-      <span class="eyebrow">${esc(label)}</span><span style="flex:1;height:1px;background:#EADFC2"></span>
-    </div>
-    <div class="dishgrid${big?' wide':''}${S.cat==='fav'?' even':''}">${cards}${addTile}</div>
-    ${list.length===0&&S.cat!=='fav'?`<div style="text-align:center;padding:2.5em 1em;color:#87806F;font-size:1.05em">${t('Nothing here yet.')}<br>${t('Try another course or filter.')}</div>`:''}`;
+    ${S.query.trim()?`<div class="lbl" style="color:#83532C;margin-bottom:.7em">${list.length} ${t(list.length===1?'dish':'dishes')}</div>`:''}
+    <div class="dishgrid${big?' wide':''}" style="gap:1.2em .85em">${cards}${addTile}</div>
+    ${list.length===0&&S.cat!=='fav'?`<div class="sub" style="text-align:center;padding:2.5em 1em;font-size:1.05em">${t('Nothing here yet.')}<br>${t('Try another course or filter.')}</div>`:''}`;
 }
 
 /* The ingredient list and the method are the same on a phone and at a desk —
@@ -2406,324 +2365,363 @@ function gridZoneHtml(){
 function ingRows(r){
   return (r.ing||[]).map((i,ix)=>{
     const on=inList(i[1]);
-    return `<div style="display:flex;align-items:center;gap:.7em;background:#FFFBEE;border:1px solid #EADFC2;border-radius:.75em;padding:.7em .85em">
-      <span style="font-size:1.15em">${esc(i[0])}</span>
+    return `<div style="display:flex;align-items:center;gap:.7em;border-top:1px solid #E6DABB;padding:.55em 0">
+      <span aria-hidden="true" style="font-size:1.15em">${esc(i[0])}</span>
       <div data-act="ingShow:${ix}" style="flex:1;cursor:pointer;min-width:0">
-        <div style="font-size:1em;line-height:1.25">${esc(say(i[1]))}</div>${enUnder(i[1])}
-        ${S.showCn?`<div class="tc" style="font-size:.88em;color:#7A6A52">${esc(i[2])}</div>`:''}
+        <div style="font-size:1.08em;line-height:1.3">${esc(say(i[1]))}</div>${enUnder(i[1])}
+        ${S.showCn?`<div class="tc sub" style="font-size:.94em">${esc(i[2])}</div>`:''}
       </div>
-      <span data-act="ingAdd:${ix}" class="ins" style="font-size:.66em;color:${on?'#6B7A45':'#8A5A33'};font-weight:700;border:1.5px solid #EADFC2;border-radius:.5em;padding:.45em .6em;cursor:pointer;white-space:nowrap">${t(on?'ON LIST':'+ LIST')}</span>
+      <button type="button" data-act="ingAdd:${ix}" class="icb bare" style="color:${on?'#55632E':'#83532C'}" aria-label="${esc(t(on?'ON LIST':'+ LIST')+' '+say(i[1]))}">${ic(on?'check':'plus')}</button>
     </div>`;
   }).join('');
 }
 function stepRows(r){
   return (r.steps||[]).map((s,i)=>`
-    <div style="display:flex;gap:.8em;padding:.8em 0;border-top:1px solid #EADFC2">
-      <span class="ins" style="font-size:.78em;font-weight:700;color:#8A5A33;padding-top:.25em">${String(i+1).padStart(2,'0')}</span>
+    <div style="display:flex;gap:.9em;padding:.85em 0;border-top:1px solid #E6DABB">
+      <span style="flex:none;width:1em;font-size:1.55em;font-weight:500;line-height:1.1;color:#83532C">${i+1}</span>
       <div style="min-width:0;flex:1">
-        <div style="font-size:1.02em;line-height:1.45;text-wrap:pretty">${esc(say(s[0]))}</div>${enUnder(s[0])}
-        ${S.showCn?`<div class="tc" style="font-size:.9em;line-height:1.5;color:#7A6A52;margin-top:.15em">${esc(s[1])}</div>`:''}
+        <div style="font-size:1.08em;line-height:1.42;text-wrap:pretty">${esc(say(s[0]))}</div>${enUnder(s[0])}
+        ${S.showCn?`<div class="tc sub" style="font-size:.96em;line-height:1.5;margin-top:.15em">${esc(s[1])}</div>`:''}
       </div>
       ${s[2]?imgTag(s[2],'stepthumb','',`onerror="this.style.display='none'"`):''}
     </div>`).join('');
 }
 
 function recipeHtml(r){
-  const favC=S.favs.includes(r.id)?'#E5734F':'#FFFBEE';
-  const prov = r.addedBy ? t('By')+' '+r.addedBy : t('Family recipe');
-  const ing=ingRows(r), steps=stepRows(r);
   return `
   <div class="pane" style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch">
     <div style="position:relative">
-      <div${phMark(r.img)} style="width:100%;height:13.5em;background-color:#F0E6CF;${bgStyle(r.img)};background-size:cover;background-position:center"></div>
-      <div style="position:absolute;top:0;left:0;right:0;height:5em;background:linear-gradient(rgba(0,0,0,.45),transparent);pointer-events:none"></div>
-      <div data-act="recipeBack" class="ins" style="position:absolute;top:.75em;left:.75em;display:flex;align-items:center;gap:.35em;height:2.8em;padding:0 1em 0 .8em;border-radius:1.4em;background:rgba(20,16,12,.72);border:1px solid rgba(255,255,255,.35);color:#FFFBEE;font-size:.92em;font-weight:600;cursor:pointer">‹ ${t('Back')}</div>
-      <div style="position:absolute;top:.75em;right:.75em;display:flex;gap:.5em">
-        <span data-act="toggleFav" style="width:2.8em;height:2.8em;border-radius:50%;background:rgba(20,16,12,.72);border:1px solid rgba(255,255,255,.35);color:${favC};display:flex;align-items:center;justify-content:center;font-size:1em;cursor:pointer">♥</span>
-        ${!mayEdit(r)?'':`<span data-act="editThis" class="ins" style="height:2.8em;padding:0 1em;border-radius:1.4em;background:rgba(20,16,12,.72);border:1px solid rgba(255,255,255,.35);color:#FFFBEE;display:flex;align-items:center;justify-content:center;font-size:.92em;font-weight:600;cursor:pointer">Edit</span>`}
+      ${ph(r.img,'width:100%;height:15em;border-radius:0')}
+      <div style="position:absolute;top:.9em;left:.9em;right:.9em;display:flex;gap:.5em">
+        ${icb('recipeBack','back',t('Back'))}<span style="flex:1"></span>
+        <button type="button" data-act="toggleFav" class="icb" aria-pressed="${S.favs.includes(r.id)}" aria-label="${t('Favourite')}">${heart(S.favs.includes(r.id))}</button>
+        ${mayEdit(r)?icb('editThis','pen',t('Edit')):''}
       </div>
     </div>
-    <div style="padding:1em 1.25em 2em">
-      <div style="font-size:1.6em;line-height:1.15;letter-spacing:-.02em">${esc(say(r.en))}</div>${enUnder(r.en)}
-      ${S.showCn?`<div class="tc" style="font-size:1.12em;color:#7A6A52;margin-top:.15em">${esc(r.cn)}</div>`:''}
-      <div style="display:flex;gap:.45em;margin-top:.75em;flex-wrap:wrap">
-        <span class="chip">${esc(r.time||'—')}</span>
-        <span class="chip">${t('Serves')} ${esc(r.serves||'—')}</span>
-        <span class="chip">${esc(prov)}</span>
-        ${r.lastCooked?`<span class="chip">${t('Cooked on')} ${esc(r.lastCooked)}${r.cookedBy?' · '+esc(r.cookedBy):''}</span>`:''}
-      </div>
-      <div style="display:flex;gap:.45em;margin-top:.6em;flex-wrap:wrap">${kindRowHtml(r)}</div>
+    <div style="padding:1.1em 1.25em 1.6em">
+      <h1 class="tt" style="font-size:1.8em">${esc(say(r.en))}</h1>${enUnder(r.en,'font-size:1.15em')}${cnLine(r,'1.2em')}
+      ${factsHtml(r)}
+      <div style="display:flex;gap:.45em;margin-top:.7em;flex-wrap:wrap">${kindRowHtml(r)}</div>
       ${bylineFor(r)}
-      <div class="ins" style="display:flex;gap:.6em;margin-top:.85em">
-        <div data-act="startCook" class="ybtn" style="flex:1;border-radius:.85em;padding:.95em;text-align:center;font-size:1em;font-weight:700">${t('Start cooking')}</div>
-        ${r.ytid?`<a href="https://www.youtube.com/watch?v=${esc(r.ytid)}" target="_blank" rel="noopener" style="flex:none;padding:0 1em;background:#FFFBEE;border:1.5px solid #EADFC2;border-radius:.85em;display:flex;align-items:center;justify-content:center;font-size:.8em;font-weight:700;color:#6E6357">▶ Video</a>`:''}
-      </div>
+      ${dishActs(r)}
       ${isHelper()?'':planRowHtml(r)}
-      <div class="rule" style="margin:1.4em 0 .7em"><span class="eyebrow">${t('Ingredients')}</span><span class="line"></span><span data-act="addAll" style="font-size:.75em;font-weight:700;color:#6B7A45;cursor:pointer">${t('+ Add all')}</span></div>
-      <div style="display:flex;flex-direction:column;gap:.55em">${ing}</div>
-      <div class="rule" style="margin:1.4em 0 .7em"><span class="eyebrow">${t('Method')}</span><span class="line"></span></div>
-      <div style="display:flex;flex-direction:column">${steps}</div>
-      ${tipText(r.tip)?`<div style="margin-top:1.2em;border-left:2px solid #8A5A33;padding:.2em 0 .2em .9em;font-style:italic;color:#6E6357;font-size:.98em;line-height:1.5">${esc(tipText(r.tip))}</div>`:''}
+      ${tipHtml(r)}
+      <div style="margin-top:1.4em">${ingHead()}${ingRows(r)}</div>
+      <div style="margin-top:1.6em"><h2 class="th" style="margin-bottom:.6em">${t('Method')}${zh(' 做法')}</h2>${stepRows(r)}</div>
     </div>
-  </div>`;
+  </div>
+  <div class="stick">${btn('startCook', t('Start cooking')+zh(' 開始煮'), 'grow')}</div>`;
 }
 
 function shopRowsHtml(){
-  const rows=S.shopping.map((s,i)=>`
-    <div style="display:flex;align-items:center;gap:.75em;background:#FFFBEE;border:1px solid #EADFC2;border-radius:.75em;padding:.75em .85em">
-      <span data-act="shopToggle:${i}" style="width:1.5em;height:1.5em;border-radius:.4em;border:2px solid ${s.done?'#6B7A45':'#DCCFAF'};background:${s.done?'#6B7A45':'transparent'};color:#FFFBEE;display:flex;align-items:center;justify-content:center;font-size:.8em;flex:none;cursor:pointer">${s.done?'✓':''}</span>
-      <div data-act="shopShow:${i}" style="flex:1;min-width:0;cursor:pointer;opacity:${s.done?.45:1}">
-        ${s.en?`<div style="font-size:1em;line-height:1.25">${esc(say(s.en))}</div>${enUnder(s.en)}`:''}
-        ${s.cn?`<div class="tc" style="font-size:${s.en?'.88em;color:#7A6A52':'1em'}">${esc(s.cn)}</div>`:''}
-        ${S.shopShared&&s.by&&s.by!==whoAmI()?`<div class="ins" style="font-size:.72em;color:#A0947E;margin-top:.2em">${esc(s.by)}</div>`:''}
+  const rowOf=(s,i)=>`
+    <div style="display:flex;align-items:center;gap:.9em;border-top:1px solid #E6DABB;min-height:4.1em;padding:.45em 0">
+      <button type="button" data-act="shopToggle:${i}" role="checkbox" aria-checked="${!!s.done}" aria-label="${esc(say(s.en)||s.cn)}" style="flex:none;width:44px;height:44px;margin-left:-6px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="tick${s.done?' on':''}">${s.done?ic('check'):''}</span></button>
+      <div data-act="shopShow:${i}" style="flex:1;min-width:0;cursor:pointer;${s.done?'text-decoration:line-through;color:#6A6152':''}">
+        ${s.en?`<div style="font-size:1.12em;font-weight:500;line-height:1.25">${esc(say(s.en))}</div>${enUnder(s.en)}`:''}
+        ${s.cn?`<div class="tc" style="${s.en?'color:#6A6152':'font-size:1.12em'}">${esc(s.cn)}</div>`:''}
       </div>
-      <span data-act="shopRemove:${i}" style="color:#B0A28C;font-size:1.1em;padding:0 .3em;cursor:pointer">×</span>
-    </div>`).join('');
-  return `
-      <div style="display:flex;flex-direction:column;gap:.55em">${rows}</div>
-      ${S.shopping.length===0?`<div style="text-align:center;padding:3em 1em;color:#87806F;font-size:1.05em;line-height:1.5">${t('Nothing on the list.')}<br>${t('Open a recipe and tap')} <span style="color:#6B7A45">${t('+ Add all')}</span>.</div>`:''}
-      ${S.shopping.some(s=>s.done)?`<div data-act="clearBought" class="ins" style="margin-top:1.2em;text-align:center;font-size:.85em;font-weight:600;color:#8A5A33;cursor:pointer;padding:.8em">${t('Clear bought items')}</div>`:''}`;
+      ${S.shopShared&&s.by?`<span class="meta">${esc(s.by)}</span>`:''}
+      ${icb('shopRemove:'+i,'x',t('Remove')+' '+(say(s.en)||s.cn),'bare')}
+    </div>`;
+  const all=S.shopping.map((s,i)=>[s,i]), open=all.filter(x=>!x[0].done), done=all.filter(x=>x[0].done);
+  const draw=l=>l.map(x=>rowOf(x[0],x[1])).join('');
+  if(!all.length) return `<div class="sub" style="text-align:center;padding:3em 1em;font-size:1.08em;line-height:1.5">${t('Nothing on the list.')}<br>${t('Open a recipe and tap')} <b style="color:#83532C">${t('Add all to shopping')}</b>.</div>`;
+  return `${open.length?`<h2 class="th" style="margin:.3em 0 .55em">${t('To buy')}${zh(' 要買')} · ${open.length}</h2>${draw(open)}`:`<div class="sub" style="padding:1em 0;font-size:1.08em">${t('Everything is bought.')}</div>`}
+    ${done.length?`<div style="display:flex;align-items:center;justify-content:space-between;margin-top:1.2em"><h2 class="th">${t('Bought')}${zh(' 已買')} · ${done.length}</h2>${btn('clearBought', t('Clear bought items'), 'text', '', 'font-size:.92em')}</div>${draw(done)}`:''}`;
 }
-function shopCountHtml(){ return `${S.showCn?zh('買餸清單') + ' · ':''}${S.shopping.length} ${t(S.shopping.length===1?'item':'items')}${S.shopShared?' · '+t('shared with the household')+zh(' 全家共用'):''}${S.shopQ.length?' · '+t('waiting to send'):''}`; }
+function shopCountHtml(){ return `${S.shopShared?t('One list for the whole household')+zh(' 全家共用'):t('on this device')}${S.shopQ.length?' · '+t('waiting to send'):''}`; }
 function listHtml(){
   return `
   <div style="flex:1;display:flex;flex-direction:column;min-height:0">
-    <div style="padding:1.1em 1.25em .8em">
-      <div style="font-size:1.72em;line-height:1.1">${t('Shopping list')}</div>
-      <div id="shopcount" class="tc" style="font-size:.9em;color:#7A6A52;margin-top:.15em">${shopCountHtml()}</div>
-      <div class="ins" style="display:flex;gap:.5em;margin-top:.8em">
-        <input id="shopInput" data-in="shopdraft" value="${esc(S.shopDraft||'')}" placeholder="${t('Add something to buy')}${zh(' 加買餸項目')}" enterkeyhint="done" class="finput" style="flex:1;min-width:0;padding:.65em .85em">
-        <div data-act="shopType" class="ybtn" style="flex:none;border-radius:.75em;padding:.65em 1.05em;font-weight:700">+</div>
+    <div style="padding:1.2em 1.25em .8em">
+      ${topHtml(t('Shopping list')+zh(' 買餸清單'), `<span id="shopcount">${shopCountHtml()}</span>`)}
+      <div style="display:flex;gap:.6em;margin-top:1em">
+        <input id="shopInput" data-in="shopdraft" value="${esc(S.shopDraft||'')}" aria-label="${t('Add something to buy')}" placeholder="${t('Add something to buy')}${zh(' 加買餸項目')}" enterkeyhint="done" class="finput" style="flex:1;min-width:0">
+        <button type="button" data-act="shopType" class="btn" aria-label="${t('Add')}">${ic('plus')}</button>
       </div>
     </div>
-    <div id="shoprows" class="pane" style="flex:1;overflow-y:auto;padding:0 1.25em 1.25em">
-${shopRowsHtml()}
-    </div>
+    <div id="shoprows" class="pane" style="flex:1;overflow-y:auto;padding:0 1.25em 1.25em">${shopRowsHtml()}</div>
   </div>`;
 }
 
 function settingsHtml(){
-  const sizes=SIZES.map(z=>`
-    <div data-act="pickSize:${z.key}" style="flex:1;border:${S.size===z.key?'2px solid #8A5A33':'1px solid #EADFC2'};background:#FFFBEE;border-radius:.75em;padding:.85em 0;text-align:center;cursor:pointer">
-      <div style="font-size:${z.sample};color:${S.size===z.key?'#8A5A33':'#7A6A52'};line-height:1">Aa</div>
-      <div class="ins" style="font-size:.68em;color:${S.size===z.key?'#8A5A33':'#7A6A52'};margin-top:.5em;font-weight:600">${t(z.name)}</div>
-    </div>`).join('');
-  const tgl=(on)=>`background:${on?'#F7C948':'#E4DAC2'}"><span style="left:${on?'calc(100% - 1.58em)':'.18em'}"></span>`;
+  const pick=(act,on,label,style)=>`<button type="button" data-act="${act}" aria-pressed="${on}" class="role${on?' on':''}" style="flex:1;min-width:0;text-align:center;padding:.75em 0;color:${on?'#83532C':'#6A6152'};${style||''}">${label}</button>`;
+  const sizes=SIZES.map(z=>pick('pickSize:'+z.key, S.size===z.key, `<span style="display:block;font-size:${z.sample};line-height:1.1">Aa</span><span class="lbl" style="display:block;margin-top:.3em;font-size:.76em">${t(z.name)}</span>`)).join('');
+  const tgl=(act,on,a,b)=>`<div data-act="${act}" class="setrow" role="switch" aria-checked="${on}" style="margin-top:.5em"><div><div style="font-size:1.06em">${a}</div><div class="sub" style="font-size:.94em">${b}</div></div><div class="tgl" style="background:${on?'#55632E':'#CFC3A3'}"><span style="left:${on?'calc(100% - 1.58em)':'.18em'}"></span></div></div>`;
+  const h=(x)=>`<h2 class="th" style="margin:1.5em 0 .6em">${x}</h2>`, s=(x)=>`<div class="fl">${x}</div>`;
+  const alone = !houseOn();
   return `
-  <div class="pane" style="flex:1;overflow-y:auto">
-    <div style="padding:1.1em 1.25em 2em">
-      <div style="font-size:1.72em;line-height:1.1">${t('Reading comfort')}</div>
-      <div style="font-size:.95em;color:#7A6A52;margin-top:.2em">${t('Only changes this phone.')}${zh(' 只影響這部手機。')}</div>
-      <div class="eyebrow" style="margin:1.5em 0 .7em">${t("Who's cooking")}${zh(' 使用者')}</div>
-      <div data-act="changeWho" class="setrow">
-        <div><div style="font-size:1.02em">${esc(whoAmI()||t('Not set yet') + zh(' 未設定'))}</div><div style="font-size:.85em;color:#7A6A52">${houseOn()?roleName(S.house.me.role):t(isHelper()?'Helper':'Family')}</div></div>
-        <span class="ins" style="font-size:.85em;font-weight:700;color:#8A5A33">${t('Change')}</span>
-      </div>
+  <div style="flex:1;display:flex;flex-direction:column;min-height:0">
+    ${barHtml('goToday', t('You and the household'))}
+    <div class="pane" style="flex:1;overflow-y:auto;padding:.3em 1.25em 2.5em">
+      ${alone?`<div style="margin-top:.4em">${lrow('changeWho','', esc(whoAmI()||t('Not set yet')), t(isHelper()?'Helper':'Family'), `<span class="lbl" style="color:#83532C;flex:none!important">${t('Change')}</span>`)}</div>`:''}
       ${houseHtml()}
-      <div class="eyebrow" style="margin:1.5em 0 .7em">${t('Text size')}</div>
-      <div style="display:flex;gap:.5em">${sizes}</div>
-      <div class="eyebrow" style="margin:1.5em 0 .7em">${t('Language')}${zh(' 語言')}</div>
-      <div class="ins" style="display:flex;gap:.5em">${[['en','English'],['fil','Filipino']].map(l=>`<div data-act="pickLang:${l[0]}" style="flex:1;border:${S.lang===l[0]?'2px solid #8A5A33':'1px solid #EADFC2'};background:#FFFBEE;border-radius:.75em;padding:.85em 0;text-align:center;cursor:pointer;font-size:.95em;font-weight:600;color:${S.lang===l[0]?'#8A5A33':'#7A6A52'}">${l[1]}</div>`).join('')}</div>
-      ${S.lang==='fil'?`<div data-act="toggleEn" class="setrow" style="margin-top:.5em">
-        <div><div style="font-size:1.02em">${t('Show English')}</div><div style="font-size:.85em;color:#7A6A52">${t('Under the Filipino, smaller')}</div></div>
-        <div class="tgl" style="${tgl(S.showEn)}</div>
-      </div>`:''}
-      <div class="eyebrow" style="margin:1.5em 0 .7em">${t('Chinese')}${zh(' 中文')}</div>
-      <div data-act="toggleCn" class="setrow">
-        <div><div style="font-size:1.02em">${t('Show Chinese')}</div><div style="font-size:.85em;color:#7A6A52">${t('Under the main text, smaller')}</div></div>
-        <div class="tgl" style="${tgl(S.showCn)}</div>
-      </div>
-      <div class="eyebrow" style="margin:1.5em 0 .7em">${t('While cooking')}</div>
-      <div data-act="toggleWake" class="setrow">
-        <div><div style="font-size:1.02em">${t('Keep screen awake')}</div><div style="font-size:.85em;color:#7A6A52">${t('Never sleeps in cook mode')}</div></div>
-        <div class="tgl" style="${tgl(S.wake)}</div>
-      </div>
-      ${isHelper()?'':`<div class="eyebrow" style="margin:1.5em 0 .7em">${t('Courses')}${zh(' 菜式分類')}</div>
-      <div style="display:flex;flex-wrap:wrap;gap:.45em">
-        ${COURSES.map(c=>`<span class="chip" style="font-size:.85em">${esc(courseName(c))}${S.showCn&&c.cn?`<span class="tc" style="opacity:.65;margin-left:.35em">${esc(c.cn)}</span>`:''}</span>`).join('')}
-      </div>
-      <div data-act="newCourse" class="addrow">${t('+ Add a course')}${zh(' 加分類')}</div>
-      <div style="font-size:.82em;color:#87806F;margin-top:.4em;line-height:1.45">${t('Shared with everyone. Existing courses stay as they are.')}${zh(' 全家共用。')}</div>`}
-
-      <div class="eyebrow" style="margin:1.5em 0 .7em">${t('Preview')}</div>
-      <div style="background:#FFFBEE;border:1px solid #EADFC2;border-radius:1em;display:flex;gap:.85em;align-items:center;padding:.7em">
-        <img src="https://i.ytimg.com/vi/dUq64G_HRyI/hqdefault.jpg" alt="" style="width:4.6em;height:4.6em;object-fit:cover;border-radius:.6em;flex:none">
-        <div style="min-width:0"><div style="font-size:1.3em;line-height:1.2">${esc(say("Clear Broth Beef Brisket"))}</div>${S.showCn?`<div class="tc" style="font-size:1em;color:#7A6A52;margin-top:.1em">${zh('清湯牛腩')}</div>`:''}</div>
-      </div>
-      <div style="margin-top:1.6em;text-align:center;font-size:.9em;color:#A0947E;font-style:italic">${t("Made with love for our home kitchen")}</div>
+      ${h(t('On this phone')+zh(' 這部手機'))}
+      ${s(t('Language')+zh(' 語言'))}<div style="display:flex;gap:.5em">${[['en','English'],['fil','Filipino']].map(l=>pick('pickLang:'+l[0], S.lang===l[0], `<span class="lbl">${l[1]}</span>`)).join('')}</div>
+      ${S.lang==='fil'?tgl('toggleEn',S.showEn,t('Show English'),t('Under the Filipino, smaller')):''}
+      ${tgl('toggleCn',S.showCn,t('Show Chinese')+zh(' 顯示中文'),t('Under the main text, smaller'))}
+      ${s(t('Text size')+zh(' 字體大小'))}<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(5em,1fr));gap:.4em">${sizes}</div>
+      ${s(t('While cooking')+zh(' 煮食時'))}${tgl('toggleWake',S.wake,t('Keep screen awake'),t('Never sleeps in cook mode'))}
+      ${isHelper()?'':`${h(t('Courses')+zh(' 菜式分類'))}
+      <div style="display:flex;flex-wrap:wrap;gap:.45em">${COURSES.map(c=>`<span class="chip" style="font-size:.9em">${esc(courseName(c))}${S.showCn&&c.cn?` ${esc(c.cn)}`:''}</span>`).join('')}</div>
+      ${btn('newCourse', t('Add a course')+zh(' 加分類'), 'text', 'plus')}`}
+      <div class="sub" style="margin-top:1.6em;text-align:center;font-style:italic">${t("Made with love for our home kitchen")}</div>
     </div>
   </div>`;
 }
 
 function editHtml(){
-  const d=S.draft;
-  const cats=COURSES.map(c=>{
-    const on=d.cat===c.key;
-    return `<span data-act="pickDraftCat:${c.key}" style="padding:.5em .95em;border-radius:1.3em;background:${on?'#F7C948':'#FFFBEE'};color:#4A4A46;border:1px solid ${on?'#F7C948':'#EADFC2'};font-size:.95em;cursor:pointer">${esc(courseName(c))}</span>`;
-  }).join('');
-  const ingRows=d.ing.map((row,i)=>`
-    <div style="display:flex;gap:.45em;align-items:flex-start">
-      <input data-in="ing:${i}:0" value="${esc(row[0])}" style="width:2.6em;flex:none;text-align:center;background:#FFFBEE;border:1px solid #EADFC2;border-radius:.7em;padding:.75em 0;font-size:1em;outline:none">
+  if(S.addStart) return addStartHtml();
+  const d=S.draft, cn=S.showCn;
+  const num=i=>`<span style="flex:none;width:.9em;font-size:1.5em;font-weight:500;color:#83532C;padding-top:.3em">${i+1}</span>`;
+  const ings=d.ing.map((row,i)=>`
+    <div style="display:flex;gap:.4em;align-items:flex-start">
+      <input data-in="ing:${i}:0" value="${esc(row[0])}" aria-label="${t('Picture')}" class="finput" style="width:3em;flex:none;text-align:center;padding-left:0;padding-right:0">
       <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:.35em">
-        <input data-in="ing:${i}:1" value="${esc(row[1])}" placeholder="${t('Ingredient and amount')}" class="finput" style="padding:.7em .85em">
-        <input data-in="ing:${i}:2" value="${esc(row[2])}" placeholder="${zh('中文')}" class="finput tc" style="padding:.6em .85em;font-size:.9em;color:#7A6A52;font-family:'Noto Serif TC',serif">
+        <input data-in="ing:${i}:1" value="${esc(row[1])}" aria-label="${t('Ingredient and amount')}" placeholder="${t('Ingredient and amount')}" class="finput">
+        ${cn?`<input data-in="ing:${i}:2" value="${esc(row[2])}" aria-label="中文" placeholder="中文" class="finput tc" style="color:#6A6152;font-family:'Noto Serif TC',serif">`:''}
       </div>
-      <span data-act="remIng:${i}" style="flex:none;color:#B0A28C;font-size:1.2em;padding:.5em .25em;cursor:pointer">×</span>
+      ${icb('remIng:'+i,'x',t('Remove'),'bare')}
     </div>`).join('');
-  const stepRows=d.steps.map((row,i)=>`
-    <div style="display:flex;gap:.55em;align-items:flex-start">
-      <span class="ins" style="flex:none;font-size:.8em;font-weight:700;color:#8A5A33;padding-top:.9em">${String(i+1).padStart(2,'0')}</span>
+  const steps=d.steps.map((row,i)=>`
+    <div style="display:flex;gap:.4em;align-items:flex-start">${num(i)}
       <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:.35em">
-        <textarea data-in="step:${i}:0" rows="2" placeholder="${t('What to do')}" class="f2">${esc(row[0])}</textarea>
-        <textarea data-in="step:${i}:1" rows="2" placeholder="${zh('中文步驟')}" class="f2 tc" style="padding:.6em .85em;font-size:.9em;color:#7A6A52;font-family:'Noto Serif TC',serif;line-height:1.5">${esc(row[1])}</textarea>
-        <label class="ins" style="display:flex;align-items:center;gap:.5em;font-size:.78em;color:#8A5A33;cursor:pointer">
-          <input type="file" accept="image/*" data-in="stepphoto:${i}" style="display:none">
-          <span style="border:1px dashed #DCCFAF;border-radius:.5em;padding:.35em .7em">${row[2]?'✓ '+t('Photo added') + zh(' 已有相片'):'📷 '+t('Add a photo of this step') + zh(' 加步驟相片')}</span>
-          ${row[2]?`<span data-act="remStepPhoto:${i}" style="color:#B0A28C">${t('Remove')}</span>`:''}
-        </label>
+        <textarea data-in="step:${i}:0" rows="2" aria-label="${t('What to do')} ${i+1}" placeholder="${t('What to do')}" class="f2">${esc(row[0])}</textarea>
+        ${cn?`<textarea data-in="step:${i}:1" rows="2" aria-label="中文步驟" placeholder="中文步驟" class="f2 tc" style="color:#6A6152;font-family:'Noto Serif TC',serif;line-height:1.5">${esc(row[1])}</textarea>`:''}
         ${row[2]?imgTag(row[2],'stepimg','max-height:8em;object-fit:cover'):''}
+        <div style="display:flex;gap:1.2em"><label class="btn text" style="font-size:.9em;min-height:2.8em"><input type="file" accept="image/*" data-in="stepphoto:${i}" style="display:none">${ic('cam')}<span>${t(row[2]?'Photo added':'Add a photo of this step')}</span></label>
+        ${row[2]?btn('remStepPhoto:'+i, t('Remove'), 'text', '', 'font-size:.9em;min-height:2.8em'):''}</div>
       </div>
-      <span data-act="remStep:${i}" style="flex:none;color:#B0A28C;font-size:1.2em;padding:.5em .25em;cursor:pointer">×</span>
+      ${icb('remStep:'+i,'x',t('Remove'),'bare')}
     </div>`).join('');
   return `
   <div style="flex:1;display:flex;flex-direction:column;min-height:0">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:.75em;padding:1em 1.25em .8em;border-bottom:1px solid #EADFC2;flex:none">
-      <span data-act="cancelEdit" class="ins" style="font-size:.92em;font-weight:600;color:#87806F;cursor:pointer;padding:.3em .2em">${t('Cancel')}</span>
-      <span style="font-size:1.05em">${t(S.editingId?'Edit dish':'New dish')}</span>
-      <span data-act="saveDraft" class="ins" style="font-size:.92em;font-weight:700;color:#8A5A33;cursor:pointer;padding:.3em .2em">${t(S.saving?'Saving…':'Save')}</span>
-    </div>
-    <div class="pane" style="flex:1;overflow-y:auto;padding:1.1em 1.25em 2.5em">
-      <label${phMark(d.img)} style="display:block;position:relative;border-radius:1em;overflow:hidden;border:1.5px dashed #DCCFAF;background-color:#FFFBEE;${bgStyle(d.img)};background-size:cover;background-position:center;height:9em;cursor:pointer">
-        <input data-in="photo" type="file" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer">
-        <div class="ins" style="position:absolute;inset:auto 0 0 0;padding:.6em;text-align:center;background:rgba(74,74,70,.72);color:#FFFBEE;font-size:.82em;font-weight:600">${t(d.img?'Tap to use your own photo instead':'Add a photo of the dish')}</div>
+    ${barHtml('cancelEdit', t(S.editingId?'Edit dish':'New dish')+zh(S.editingId?' 修改':' 新菜式'))}
+    <div class="pane" style="flex:1;overflow-y:auto;padding:.5em 1.25em 2em">
+      ${importNoteHtml()?`<div style="margin-bottom:.9em">${importNoteHtml()}</div>`:''}
+      <label${phMark(d.img)} style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;border-radius:1.1em;overflow:hidden;border:1.5px dashed #B99B66;background-color:#FFFCF3;${bgStyle(d.img)};background-size:cover;background-position:center;height:${d.img?'11em':'7.500em'};color:#83532C;cursor:pointer">
+        <input data-in="photo" type="file" accept="image/*" aria-label="${t('Add a photo of the dish')}" style="position:absolute;inset:0;opacity:0;cursor:pointer">
+        ${d.img?`<span class="lbl" style="position:absolute;inset:auto 0 0 0;padding:.7em;text-align:center;background:rgba(53,53,47,.85);color:#FFFBEE">${t('Tap to use your own photo instead')}</span>`:`<span style="width:1.9em;height:1.9em">${ic('cam')}</span><span class="lbl">${t('Add a photo of the dish')}${zh(' 加相片')}</span>`}
       </label>
-      <div class="eyebrow" style="margin:1.4em 0 .6em">${t('Start from a link')}</div>
-      <div style="background:#FFFBEE;border:1px solid #EADFC2;border-radius:.85em;padding:.85em">
-        <div style="font-size:.92em;color:#6E6357;line-height:1.45">${t("Paste a recipe page or YouTube link — we'll fill in the ingredients and steps for you, in both languages.")}</div>
-        <input data-in="dsource" value="${esc(d.source)}" placeholder="https://…" class="ins" style="width:100%;background:#FAF2DD;border:1px solid #EADFC2;border-radius:.6em;padding:.7em .8em;font-size:.95em;outline:none;margin-top:.6em">
-        <div data-act="runImport" class="ins" style="margin-top:.55em;background:${S.importing?'#F5E9CC':'#F7C948'};color:${S.importing?'#8A5A33':'#4A4A46'};border:1px solid #8A5A33;border-radius:.6em;padding:.75em;text-align:center;font-size:.92em;font-weight:700;cursor:pointer">${t(S.importing?'Working…':'Fill in from this link')}</div>
-        ${S.importNote?`<div class="ins" id="importNote" style="margin-top:.55em;font-size:.85em;color:${S.importErr?'#8A5A33':'#6B7A45'};line-height:1.4">${esc(S.importNote)}</div>`:''}
+      ${S.lang==='fil'?`<div class="note" style="cursor:default;margin-top:1em">${t('Write in Filipino or English. The family sees it in English and Chinese.')}</div>`:''}
+      <label class="fl">${t('Name of the dish')}${zh(' 菜名')}<input data-in="den" value="${esc(d.en)}" placeholder="${S.lang==='fil'?'Adobong Manok':'Name in English'+zh('（留空會由中文翻譯）')}" class="finput" style="margin-top:.45em;font-weight:400;font-family:'Newsreader','Noto Serif TC',serif"></label>
+      ${cn?`<input data-in="dcn" value="${esc(d.cn)}" aria-label="中文名" placeholder="中文名（留空會自動翻譯）" class="finput tc" style="margin-top:.5em;color:#6A6152;font-family:'Noto Serif TC',serif">`:''}
+      <div class="fl">${t('Course')}${zh(' 分類')}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:.5em">${COURSES.map(c=>pill('pickDraftCat:'+c.key, esc(courseName(c)), d.cat===c.key)).join('')}${isHelper()?'':pill('newCourse','+ New',false)}</div>
+      <div class="fl">${t('Cooked at home before?')}${zh(' 屋企煮過未')}</div>
+      <div style="display:flex;gap:.5em">${KINDS.map(k=>pill('pickDraftKind:'+k.key, t(k.en)+zh(' '+k.cn), d.kind===k.key)).join('')}</div>
+      <div style="display:flex;gap:.7em">
+        <label class="fl" style="flex:1;min-width:0">${t('Time')}${zh(' 時間')}<input data-in="dtime" value="${esc(d.time)}" placeholder="30 min" class="finput" style="margin-top:.45em;font-weight:400"></label>
+        <label class="fl" style="flex:1;min-width:0">${t('Serves')}${zh(' 人數')}<input data-in="dserves" value="${esc(d.serves)}" placeholder="4" class="finput" style="margin-top:.45em;font-weight:400"></label>
       </div>
-      <div class="eyebrow" style="margin:1.4em 0 .6em">${t('The dish')}</div>
-      ${S.lang==='fil'?`<div style="font-size:.88em;color:#7A6A52;line-height:1.45;margin-bottom:.6em">${t('Write in Filipino or English. The family sees it in English and Chinese.')}</div>`:''}
-      <input data-in="den" value="${esc(d.en)}" placeholder="${S.lang==='fil'?t('Name of the dish'):'Name in English'}${zh('（留空會由中文翻譯）')}" class="finput" style="font-size:1.05em;font-family:'Newsreader','Noto Serif TC',serif">
-      <input data-in="dcn" value="${esc(d.cn)}" placeholder="${zh('中文名（留空會自動翻譯）') || t('Name in Chinese (leave blank to translate)')}" class="finput tc" style="font-size:.95em;margin-top:.5em;color:#7A6A52;font-family:'Noto Serif TC',serif">
-      <div style="display:flex;flex-wrap:wrap;gap:.45em;margin-top:.7em">${cats}${isHelper()?'':`<span data-act="newCourse" style="padding:.5em .95em;border-radius:1.3em;background:#FFFBEE;color:#8A5A33;border:1px dashed #DCCFAF;font-size:.95em;cursor:pointer">+ New</span>`}</div>
-      <div class="eyebrow" style="margin:1.1em 0 .5em">${t('Cooked at home before?')}${zh(' 屋企煮過未')}</div>
-      <div style="display:flex;gap:.45em">${KINDS.map(k=>`<span data-act="pickDraftKind:${k.key}" class="ins" style="flex:1;text-align:center;padding:.6em 0;border-radius:.7em;background:${d.kind===k.key?'#F7C948':'#FFFBEE'};border:1px solid ${d.kind===k.key?'#F7C948':'#EADFC2'};font-size:.92em;font-weight:${d.kind===k.key?700:600};cursor:pointer">${t(k.en)}${zh(' '+k.cn)}</span>`).join('')}</div>
-      <div style="display:flex;gap:.5em;margin-top:.7em">
-        <input data-in="dtime" value="${esc(d.time)}" placeholder="30 min" class="finput" style="flex:1;min-width:0;width:auto">
-        <input data-in="dserves" value="${esc(d.serves)}" placeholder="${t('Serves')} 4" class="finput" style="flex:1;min-width:0;width:auto">
-      </div>
-      <div style="display:flex;gap:.5em;margin-top:.5em">
-        <input data-in="dyt" value="${esc(d.ytid)}" placeholder="${t('YouTube link')}" class="finput" style="flex:1;min-width:0;width:auto">
-      </div>
-      <div class="rule" style="margin:1.5em 0 .6em"><span class="eyebrow">${t('Ingredients')}</span><span class="line"></span></div>
-      <div style="display:flex;flex-direction:column;gap:.5em">${ingRows}</div>
-      <div data-act="addIng" class="addrow">${t('+ Add ingredient')}</div>
-      <div class="rule" style="margin:1.5em 0 .6em"><span class="eyebrow">${t('Method')}</span><span class="line"></span></div>
-      <div style="display:flex;flex-direction:column;gap:.6em">${stepRows}</div>
-      <div data-act="addStep" class="addrow">${t('+ Add step')}</div>
-      <div class="eyebrow" style="margin:1.5em 0 .6em">${t('Family note')}</div>
-      <textarea data-in="dtip" rows="3" placeholder="${t('The little thing that makes it ours…')}" class="f2" style="font-style:italic;font-family:'Newsreader','Noto Serif TC',serif;line-height:1.5;padding:.8em .9em">${esc(d.tip)}</textarea>
-      <div data-act="saveDraft" class="ybtn ins" style="margin-top:1.4em;border-radius:.85em;padding:1em;text-align:center;font-size:1.05em;font-weight:700">${t(S.saving?'Saving…':(S.editingId?'Save changes':'Add to the cookbook'))}</div>
-      ${S.editingId?`<div data-act="deleteDish" class="ins" style="margin-top:.7em;text-align:center;font-size:.88em;font-weight:600;color:#A0947E;cursor:pointer;padding:.7em">${t('Delete this dish')}</div>`:''}
+      <div class="fl">${t('Ingredients')}${zh(' 材料')}</div>
+      <div style="display:flex;flex-direction:column;gap:.55em">${ings}</div>
+      ${btn('addIng', t('Add ingredient'), 'text', 'plus')}
+      <div class="fl" style="margin-top:.7em">${t('Method')}${zh(' 做法')}</div>
+      <div style="display:flex;flex-direction:column;gap:.7em">${steps}</div>
+      ${btn('addStep', t('Add step'), 'text', 'plus')}
+      <label class="fl" style="margin-top:.7em">${t('Family note')}${zh(' 家庭心得')}<textarea data-in="dtip" rows="3" placeholder="${t('The little thing that makes it ours…')}" class="f2" style="margin-top:.45em;font-weight:400;font-family:'Newsreader','Noto Serif TC',serif;line-height:1.5">${esc(d.tip)}</textarea></label>
+      <label class="fl">${t('YouTube link')}<input data-in="dyt" value="${esc(d.ytid)}" class="finput" style="margin-top:.45em;font-weight:400"></label>
+      ${btn('startLink', t('Fill in from a link'), 'text', 'link')}
+      ${S.editingId?btn('deleteDish', t('Delete this dish')+zh(' 刪除'), 'text', '', 'color:#9A3F28'):''}
     </div>
+    <div class="stick">${btn('saveDraft', t(S.saving?'Saving…':(S.editingId?'Save changes':'Add to the cookbook'))+zh(' 儲存'), 'grow')}</div>
   </div>`;
 }
 
 function cookHtml(r){
   const steps=r.steps||[];
-  const idx=Math.min(S.step, Math.max(0, steps.length-1));
-  const bars=steps.map((s,i)=>`<span style="flex:1;height:.35em;background:${i<=idx?'#F7C948':'#5C5C55'};border-radius:.2em"></span>`).join('');
+  const idx=Math.min(S.step, Math.max(0, steps.length-1)), s=steps[idx]||['',''];
+  const bars=steps.map((x,i)=>`<span style="flex:1;height:.4em;background:${i<=idx?'#F7C948':'#5C5C55'};border-radius:.2em"></span>`).join('');
+  const list = `<div style="margin-top:.4em">${(r.ing||[]).map(i=>`<div style="display:flex;gap:.7em;padding:.65em 0;border-top:1px solid #5C5C55"><span aria-hidden="true">${esc(i[0])}</span><div style="flex:1;min-width:0"><div style="font-size:1.2em;line-height:1.3">${esc(say(i[1]))}</div>${enUnder(i[1],'color:#CFCBBD')}${S.showCn?`<div class="tc" style="color:#CFCBBD">${esc(i[2])}</div>`:''}</div></div>`).join('')}</div>`;
+  const step = `<div style="font-size:1.95em;font-weight:500;line-height:1.28;margin-top:.5em;text-wrap:pretty">${esc(say(s[0]))}</div>${enUnder(s[0],'font-size:1.12em;color:#CFCBBD;margin-top:.8em')}
+      ${S.showCn?`<div class="tc" style="font-size:1.35em;line-height:1.55;color:#CFCBBD;margin-top:.7em">${esc(s[1])}</div>`:''}
+      ${s[2]?imgTag(s[2],'cookimg','',`onerror="this.style.display='none'"`):''}`;
   return `
-  <div style="position:absolute;inset:0;background:#35352F;color:#FFFBEE;z-index:25;display:flex;flex-direction:column;font-family:'Newsreader','Noto Serif TC',serif">
-    <div style="display:flex;align-items:center;gap:.7em;padding:1.2em 1.25em .9em">
-      <span data-act="endCook" class="ins" style="font-size:.8em;font-weight:700;color:#A9A69B;cursor:pointer;padding:.3em .5em .3em 0">✕ ${t('Exit')}</span>
+  <div style="position:absolute;inset:0;background:#35352F;color:#FFFBEE;z-index:65;display:flex;flex-direction:column;font-family:'Newsreader','Noto Serif TC',serif">
+    <div style="display:flex;align-items:center;gap:.8em;padding:.8em 1.1em 0 .6em">
+      <button type="button" data-act="endCook" class="icb bare" style="color:#FFFBEE" aria-label="${t('Exit')}">${ic('x')}</button>
       <div style="flex:1;display:flex;gap:.3em">${bars}</div>
-      <span class="ins" style="font-size:.85em;font-weight:700">${idx+1}/${steps.length}</span>
+      <span class="ins" style="font-size:1.05em;font-weight:700">${idx+1} / ${steps.length}</span>
     </div>
-    <div class="pane" style="flex:1;overflow-y:auto;padding:.5em 1.5em 0;display:flex;flex-direction:column">
-      <div class="ins" style="font-size:.8em;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#F7C948">${esc(say(r.en))}</div>
-      <div style="font-size:1.75em;font-weight:500;line-height:1.3;margin-top:.7em;text-wrap:pretty">${esc(steps[idx]?say(steps[idx][0]):'')}</div>${steps[idx]?enUnder(steps[idx][0],'font-size:1.05em;color:#C9C6BB;margin-top:.7em'):''}
-      ${S.showCn?`<div class="tc" style="font-size:1.3em;line-height:1.55;color:#C9C6BB;margin-top:.7em">${esc(steps[idx]?steps[idx][1]:'')}</div>`:''}
-      ${steps[idx]&&steps[idx][2]?imgTag(steps[idx][2],'cookimg','',`onerror="this.style.display='none'"`):''}
+    <div class="pane" style="flex:1;overflow-y:auto;padding:1.2em 1.5em 1em">
+      <div class="lbl" style="font-size:1em;color:#F7C948">${S.cookIng?t('Ingredients')+zh(' 材料'):esc(say(r.en))+(S.showCn&&r.cn?' '+esc(r.cn):'')}</div>
+      ${S.cookIng?list:step}
     </div>
-    <div style="display:flex;gap:.6em;padding:1em 1.25em 1.6em">
-      <div data-act="prevStep" style="flex:none;width:4.4em;border:2px solid #63635B;border-radius:.85em;display:flex;align-items:center;justify-content:center;font-size:1.4em;cursor:pointer">‹</div>
-      <div data-act="nextStep" class="ybtn ins" style="flex:1;border-radius:.85em;padding:1.15em;text-align:center;font-size:1.1em;font-weight:700">${idx>=steps.length-1?(S.showCn?'Done —' + zh(' 好味！'):t('Done!')):t('Next step')}</div>
+    <div style="flex:none;display:flex;flex-direction:column;gap:.7em;padding:.5em 1.25em max(1.5em,env(safe-area-inset-bottom,0px))">
+      ${btn('toggleCookIng', t(S.cookIng?'Back to the step':'See the ingredients')+zh(S.cookIng?' 返回步驟':' 睇材料'), 'dark')}
+      ${S.cookIng?'':`<div style="display:flex;gap:.7em">${btn('prevStep', t('Back'), 'dark', '', 'min-height:4.4em;width:5.6em;padding:.3em;flex:none'+(idx===0?';opacity:.4;pointer-events:none':''))}
+      ${btn('nextStep', idx>=steps.length-1?(S.showCn?'Done 好味！':t('Done!')):t('Next step'), 'grow', '', 'min-height:3.5em;font-size:1.25em;padding:.3em')}</div>`}
     </div>
   </div>`;
 }
 
 /* One set of icons, drawn once, used by the phone's bottom bar and the rail. */
-const ICON = {
-  heart: on => `<svg viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6c0 4.9-8.8 10.2-8.8 10.2S3.2 13.5 3.2 8.6a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9z"/></svg>`,
-  list: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>`,
-  gear: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.1 14.4a1.5 1.5 0 0 0 .3 1.7l.1.1a1.9 1.9 0 1 1-2.7 2.7l-.1-.1a1.5 1.5 0 0 0-1.7-.3 1.5 1.5 0 0 0-.9 1.4v.2a1.9 1.9 0 1 1-3.8 0v-.1a1.5 1.5 0 0 0-1-1.4 1.5 1.5 0 0 0-1.7.3l-.1.1a1.9 1.9 0 1 1-2.7-2.7l.1-.1a1.5 1.5 0 0 0 .3-1.7 1.5 1.5 0 0 0-1.4-.9h-.2a1.9 1.9 0 1 1 0-3.8h.1a1.5 1.5 0 0 0 1.4-1 1.5 1.5 0 0 0-.3-1.7l-.1-.1a1.9 1.9 0 1 1 2.7-2.7l.1.1a1.5 1.5 0 0 0 1.7.3h.1a1.5 1.5 0 0 0 .9-1.4v-.2a1.9 1.9 0 1 1 3.8 0v.1a1.5 1.5 0 0 0 .9 1.4 1.5 1.5 0 0 0 1.7-.3l.1-.1a1.9 1.9 0 1 1 2.7 2.7l-.1.1a1.5 1.5 0 0 0-.3 1.7v.1a1.5 1.5 0 0 0 1.4.9h.2a1.9 1.9 0 1 1 0 3.8h-.1a1.5 1.5 0 0 0-1.4.9z"/></svg>`,
-  pot: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16v5.5a4.5 4.5 0 0 1-4.5 4.5h-7A4.5 4.5 0 0 1 4 14.5z"/><path d="M2.5 9h19"/><path d="M9 6c0-1.1.9-2 2-2M14 6c0-1.1.9-2 2-2"/></svg>`,
-  pin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5h5l-.7 5.2 3.2 2.6v1.9H7v-1.9l3.2-2.6z"/><path d="M12 13.2V20"/></svg>`,
-  cal: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3.5v3M16 3.5v3"/><path d="M8.5 14.5l1.5 1.5 3-3.2"/></svg>`
-};
 
 function tabsHtml(){
-  const c=(on)=>on?'#8A5A33':'#A0947E';
-  if(isHelper()){
-    const tab=(act,icon,label,on,n)=>`<div data-act="${act}" class="tabbtn" style="color:${c(on)};position:relative">${icon}<b>${t(label)}</b>${n?`<span class="tabbadge">${n}</span>`:''}</div>`;
-    return `
-  <div id="tabbar" class="ins">
-    ${tab('goToday', ICON.cal, 'Today', S.view==='today')}
-    ${tab('goBook', ICON.pot, 'Cookbook', S.view==='home')}
-    ${tab('goList', ICON.list, 'Shopping', S.view==='list', S.shopping.length)}
-    ${tab('goBoard', ICON.pin, 'Notes', S.view==='board')}
-    ${tab('goSettings', ICON.gear, 'Settings', S.view==='settings')}
-  </div>`;
-  }
-  const fav = S.view==='home'&&S.cat==='fav';
+  const v=S.view, tab=(act,icon,label,on,n)=>`<button type="button" data-act="${act}" class="tabbtn" ${on?'aria-current="page"':''} style="color:${on?'#83532C':'#6A6152'}">${ic(icon).replace('stroke-width="2"',`stroke-width="${on?2.4:2}"`)}<b>${t(label)}</b>${n?`<span class="tabbadge">${n}</span>`:''}</button>`;
   return `
-  <div id="tabbar" class="ins">
-    <div data-act="goHome" class="tabbtn" style="color:${c(S.view==='home'&&S.cat!=='fav')}">${ICON.pot}<b>${t('Cook')}</b></div>
-    <div data-act="goFavs" class="tabbtn" style="color:${fav?'#E5734F':c(false)}">${ICON.heart(fav)}<b>${t('Favourite')}</b></div>
-    <div id="fabwrap" data-act="goAdd" class="ybtn">+</div>
-    <div data-act="goList" class="tabbtn" style="color:${c(S.view==='list')};position:relative">${ICON.list}<b>${t('Shopping')}</b>${S.shopping.length?`<span class="tabbadge">${S.shopping.length}</span>`:''}</div>
-    <div data-act="goSettings" class="tabbtn" style="color:${c(S.view==='settings')}">${ICON.gear}<b>${t('Settings')}</b></div>
-  </div>`;
-}
-
-function sheetHtml(){
-  const list=filtered();
-  const shelf=merged().filter(inKind);
-  const rows=CATS.map(c=>{
-    const n=c.key==='all'?shelf.length:shelf.filter(r=>r.cat===c.key).length;
-    const on=S.cat===c.key;
-    return `<div data-act="pickCat:${c.key}" class="crow">
-      <span style="font-size:1.12em;color:${on?'#8A5A33':'#4A4A46'}">${esc(courseName(c))}${S.showCn&&c.cn?` <span class="tc" style="font-size:.82em;color:${on?'#8A5A33':'#7A6A52'}">${esc(c.cn)}</span>`:''}</span>
-      <span style="font-size:.9em;color:${on?'#8A5A33':'#4A4A46'}">${on?'✓':n}</span>
-    </div>`;
-  }).join('');
-  return `
-  <div data-act="closeSheet" id="scrim" style="position:absolute;inset:0;background:rgba(45,42,38,.45);z-index:20;display:flex;flex-direction:column;justify-content:flex-end;animation:fade .16s ease-out">
-    <div data-act="noop" style="background:#FAF2DD;border-radius:1.4em 1.4em 0 0;padding:.9em 1.35em 1.6em;max-height:88%;overflow-y:auto;animation:rise .22s cubic-bezier(.2,.8,.3,1)">
-      <div style="width:2.8em;height:.3em;border-radius:.2em;background:#E2D6BA;margin:0 auto 1em"></div>
-      <div class="eyebrow">${t('Course')}</div>
-      ${rows}
-      <div data-act="closeSheet" class="ybtn ins" style="border-radius:.85em;padding:.95em;text-align:center;font-size:1.02em;font-weight:700;margin-top:1.2em">${t('Show')} ${list.length} ${t(list.length===1?'dish':'dishes')}</div>
-    </div>
-  </div>`;
+  <nav id="tabbar" class="ins">
+    ${tab('goToday','home','Today',v==='today')}
+    ${tab('goBook','pot','Dishes',v==='home')}
+    ${mayAdd()?`<button type="button" id="fabwrap" data-act="goAdd" class="ybtn" aria-label="${t('Add a dish')}">${ic('plus')}</button>`:''}
+    ${tab('goWeek','week','Week',v==='week')}
+    ${tab('goList','list','Shopping',v==='list',toBuy())}
+  </nav>`;
 }
 
 function marketHtml(){
   const m=S.market;
   return `
-  <div data-act="closeMarket" style="position:absolute;inset:0;background:#4A4A46;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5em;text-align:center;animation:fade .16s ease-out;cursor:pointer">
+  <div data-act="closeMarket" style="position:absolute;inset:0;background:#3F3F3A;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5em;text-align:center;animation:fade .16s ease-out;cursor:pointer">
     <div class="ins" style="font-size:.72em;letter-spacing:.18em;text-transform:uppercase;color:#F7C948;font-weight:700">${t('Show this to the stall')}</div>
     <div class="tc" style="font-size:3.1em;line-height:1.15;color:#FFFBEE;margin-top:.5em;text-wrap:balance">${esc(m.cn||m.en)}</div>
-    <div style="font-size:1.25em;color:#B0A28C;margin-top:.6em;text-wrap:pretty">${esc(say(m.en))}</div>${enUnder(m.en,"color:#B0A28C")}
+    <div style="font-size:1.25em;color:#CFCBBD;margin-top:.6em;text-wrap:pretty">${esc(say(m.en))}</div>${enUnder(m.en,"color:#CFCBBD")}
     <a class="ins" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(m.cn||m.en)}" target="_blank" rel="noopener" style="margin-top:2em;border:1.5px solid #6E6E66;color:#FAF2DD;border-radius:.85em;padding:.8em 1.4em;font-size:.9em;font-weight:600">${t('See photos of this')}</a>
     <div class="ins" style="margin-top:1.6em;font-size:.85em;color:#A9A69B">${t('Tap anywhere to close')}</div>
   </div>`;
 }
 
+
+/* ============ the shared pieces ============ */
+const IC = {
+  back:'<path d="M15 5l-7 7 7 7"/>', go:'<path d="M9 5l7 7-7 7"/>', plus:'<path d="M12 5v14M5 12h14"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  find:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>', pen:'<path d="M4 20l1-4.5L16 4.5 19.5 8 8.500 19z"/>', send:'<path d="M4 12 20 4.500 15.500 20l-3.500-6.500z"/>',
+  play:'<path d="M8 5.500v13l10.500-6.500z"/>', cam:'<path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.500"/>', check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',
+  link:'<path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/>',
+  home:'<path d="M4 11.500 12 5l8 6.500"/><path d="M6 10.500V19h12v-8.500"/><path d="M10 19v-4.500h4V19"/>', week:'<rect x="3.500" y="5" width="17" height="15" rx="2.500"/><path d="M3.500 10h17M8 3.500v3M16 3.500v3"/>',
+};
+IC.pot='<path d="M4 9h16v5.5a4.5 4.5 0 0 1-4.5 4.5h-7A4.5 4.5 0 0 1 4 14.5z"/><path d="M2.5 9h19"/><path d="M9 6c0-1.1.9-2 2-2M14 6c0-1.1.9-2 2-2"/>';
+IC.list='<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>';
+IC.pin='<path d="M9.5 3.5h5l-.7 5.200 3.200 2.600v1.900H7v-1.900l3.200-2.600z"/><path d="M12 13.200V20"/>';
+const ic = n => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+const heart = on => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="${on?'#C4512F':'none'}" stroke="${on?'#C4512F':'#6A6152'}" stroke-width="2" stroke-linejoin="round"><path d="M20.800 8.600c0 4.900-8.800 10.200-8.800 10.200S3.200 13.500 3.200 8.600a4.600 4.600 0 0 1 8.800-1.900 4.600 4.600 0 0 1 8.800 1.900z"/></svg>`;
+/* cls: '' yellow, 'line' outlined, 'dark' on a dark panel, 'text' words only. */
+const btn = (act, label, cls, icon, style) => `<button type="button" data-act="${act}" class="btn ${cls||''}"${style?` style="${style}"`:''}>${icon?ic(icon):''}<span>${label}</span></button>`;
+const icb = (act, icon, label, cls) => `<button type="button" data-act="${act}" class="icb ${cls||''}" aria-label="${esc(label)}">${ic(icon)}</button>`;
+const pill = (act, label, on, n) => `<button type="button" data-act="${act}" class="pill${on?' on':''}" aria-pressed="${!!on}">${label}${n===undefined?'':`<i>${n}</i>`}</button>`;
+const lrow = (act, icon, title, sub, right) => `<button type="button" data-act="${act}" class="lrow">${icon?ic(icon):''}<span><span style="display:block;font-size:1.1em;font-weight:500;line-height:1.3">${title}</span>${sub?`<span class="sub" style="display:block;font-size:.98em">${sub}</span>`:''}</span>${right||''}${ic('go')}</button>`;
+const ph = (img, style) => `<div${phMark(img)} class="ph" style="${style||''};${bgStyle(img)}"></div>`;
+const cnLine = (r, size) => S.showCn&&r.cn ? `<div class="tc sub" style="font-size:${size||'.96em'}">${esc(r.cn)}</div>` : '';
+const initial = n => esc((Array.from(n||'')[0]||'?').toUpperCase());
+const avatarBtn = () => WIDE() ? '' : `<button type="button" data-act="goSettings" class="ava" aria-label="${esc(t('You and the household'))}">${initial(whoAmI())}</button>`;
+/* A main screen: small line, title, and the person's initial on the right. */
+const topHtml = (title, sub) => `<div style="display:flex;align-items:flex-start;gap:.75em"><div style="flex:1;min-width:0">${sub?`<div class="lbl" style="color:#83532C;margin-bottom:.35em">${sub}</div>`:''}<h1 class="tt">${title}</h1></div>${avatarBtn()}</div>`;
+/* A screen you step into: back arrow and title. */
+const barHtml = (act, title, right) => `<div style="flex:none;display:flex;align-items:center;gap:.4em;padding:.6em .75em .3em">${icb(act,'back',t('Back'),'bare')}<h1 class="th" style="flex:1;min-width:0">${title}</h1>${right||''}</div>`;
+const searchHtml = (key, val) => `<label class="srch">${ic('find')}<input data-in="${key}" value="${esc(val)}" aria-label="${t('Search dish or ingredient')}" placeholder="${t('Search dish or ingredient')}"></label>`;
+const toBuy = () => S.shopping.filter(s=>!s.done).length;
+
+/* ============ the week ============ */
+function weekRowsHtml(){
+  const days = [];
+  for(let i=0;i<7;i++) days.push(dayKey(i));
+  plannedDays(S.book).forEach(k=>{ if(days.indexOf(k)<0) days.push(k); });
+  const helper = isHelper();
+  return days.map(k=>{
+    const p = k.split('-'), d = new Date(+p[0],+p[1]-1,+p[2]), items = menuItems(S.book,k), m = menuFor(S.book,k), far = days.indexOf(k)>6;
+    const wd = d.toLocaleDateString(LOCALE(), far?{month:'short'}:{weekday:'short'});
+    return `<div class="dayrow">
+      <div class="daybox${k===dayKey(0)?' now':''}">${esc(wd)}<b>${d.getDate()}</b></div>
+      ${items.length ? `<div style="flex:1;min-width:0">${m&&m.occasion?`<div class="lbl" style="color:#83532C">${esc(say(m.occasion,true))}</div>`:''}${items.map(r=>`<div data-act="fromWeek:${r.id}" style="font-size:1.08em;font-weight:500;line-height:1.3;padding:.18em 0;cursor:pointer">${esc(say(r.en))}${S.showCn&&r.cn?` <span class="tc sub" style="font-size:.86em;font-weight:400">${esc(r.cn)}</span>`:''}</div>`).join('')}</div>
+        ${helper?'':icb('goMenuOn:'+k,'pen',t('Change')+' '+wd+' '+d.getDate(),'bare')}`
+      : helper ? `<div class="sub">${t('Nothing planned yet')}</div>`
+      : btn('goMenuOn:'+k, t('Choose dishes')+zh(' 揀菜'), 'line grow', 'plus', 'border-style:dashed')}
+    </div>`; }).join('');
+}
+function weekHtml(){
+  return `<div class="pane" style="flex:1;overflow-y:auto;padding:1.2em 1.25em 1.6em">
+    ${topHtml(t('This week')+zh(' 今個星期'), t('What we are cooking'))}
+    <div style="margin-top:1.1em">${weekRowsHtml()}</div>
+    ${isHelper()?'':`<label class="btn text" style="position:relative;margin-top:.6em">${ic('week')}<span>${t('Pick another date')}${zh(' 其他日子')}</span><input type="date" data-in="weekdate" min="${esc(dayKey(0))}" aria-label="${t('Pick another date')}" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer"></label>`}
+  </div>`;
+}
+
+/* ============ the dishes ============ */
+function filterHtml(){
+  const shelf = shelfDishes(), fav = S.cat==='fav', left = isHelper()||fav ? 0 : unsorted().length;
+  const inK = shelf.filter(inKind);
+  return `
+    <div class="hs" data-hs="kind">
+      ${pill('pickKind:all', t('All')+zh(' 全部'), !fav&&S.kind==='all', shelf.length)}
+      ${KINDS.map(k=>pill('pickKind:'+k.key, t(k.en)+zh(' '+k.cn), !fav&&S.kind===k.key, shelf.filter(r=>kindOf(r)===k.key).length)).join('')}
+      ${pill('goFavs', t('Favourites')+zh(' 最愛'), fav, S.favs.length)}
+    </div>
+    ${fav?'':`<div class="hs" data-hs="course" style="margin-top:.6em">${CATS.map(c=>{
+      const n = c.key==='all' ? inK.length : inK.filter(r=>r.cat===c.key).length;
+      return n||c.key==='all'||S.cat===c.key ? pill('pickCat:'+c.key, (c.key==='all'?t('Every course'):esc(courseName(c)))+(S.showCn&&c.cn&&c.key!=='all'?' '+esc(c.cn):''), S.cat===c.key) : '';
+    }).join('')}</div>`}
+    ${left?`<button type="button" data-act="goSort" class="btn text" style="font-size:.92em;min-height:2.8em;margin-top:.3em;text-align:left">${left} ${t(left===1?'dish':'dishes')} not sorted yet. Sort ${left===1?'it':'them'}${zh(' 分類')} ›</button>`:''}`;
+}
+
+/* ============ a dish ============ */
+
+const videoBtn = r => r.ytid?`<a href="https://www.youtube.com/watch?v=${esc(r.ytid)}" target="_blank" rel="noopener" class="btn line">${ic('play')}<span>${t('Video')}</span></a>`:'';
+const factsHtml = r => `<div class="lbl" style="color:#6A6152;margin-top:.55em;font-weight:600;line-height:1.5">${[esc(r.time||''), r.serves?t('Serves')+' '+esc(r.serves):'', r.lastCooked?t('Cooked on')+' '+esc(r.lastCooked)+(r.cookedBy?' · '+esc(r.cookedBy):''):''].filter(Boolean).join(' · ')}</div>`;
+const tipHtml = r => tipText(r.tip)?`<div class="note" style="cursor:default;margin-top:1.3em"><div class="lbl" style="color:#83532C">${t('Family note')}${zh(' 家庭心得')}</div><div style="font-size:1.05em;line-height:1.5;margin-top:.25em">${esc(tipText(r.tip))}</div></div>`:'';
+const dishActs = r => { const v=videoBtn(r), p=isHelper()?'':btn('togglePlan', t('Add to a day')+zh(' 加入餐單'), 'line grow', 'week'); return p||v?`<div style="display:flex;gap:.6em;margin-top:1em">${p}${v}</div>`:''; };
+const ingHead = () => `<div style="display:flex;align-items:center;justify-content:space-between;gap:.75em;flex-wrap:wrap"><h2 class="th">${t('Ingredients')}${zh(' 材料')}</h2>${btn('addAll', t('Add all to shopping'), 'text', '', 'font-size:.92em;min-height:2.9em')}</div>`;
+
+/* Closed until "Add to a day" is tapped. What is already planned always shows. */
+
+/* ============ cooking ============ */
+
+/* ============ shopping ============ */
+
+/* ============ choosing the dishes for a day ============ */
+
+/* ============ adding a dish ============
+   Family start by saying where the recipe is; the form comes after. */
+function addStartHtml(){
+  const d=S.draft;
+  const tile=(icon,a,b)=>`<div style="display:flex;gap:.9em;align-items:center"><span style="width:3em;height:3em;border-radius:.9em;background:#FFF1BF;color:#83532C;display:flex;align-items:center;justify-content:center;flex:none"><span style="width:1.5em;height:1.5em;display:block">${ic(icon)}</span></span><div style="flex:1;min-width:0"><h2 class="th">${a}</h2><div class="sub" style="margin-top:.15em">${b}</div></div></div>`;
+  const box='background:#FFFCF3;border:1px solid #E6DABB;border-radius:1.1em;padding:1.1em;display:flex;flex-direction:column;gap:1em';
+  return `
+  <div style="flex:1;display:flex;flex-direction:column;min-height:0">
+    ${barHtml(S.addStart==='first'?'cancelEdit':'startWrite', t('Add a dish')+zh(' 加新菜'))}
+    <div class="pane" style="flex:1;overflow-y:auto;padding:.5em 1.25em 2em;display:flex;flex-direction:column;gap:1.1em">
+      <div class="sub" style="font-size:1.06em">${t('How do you want to start? You can check and change everything before it is saved.')}</div>
+      <div style="${box}">${tile('link',t('I have a link'),t('A recipe page or a YouTube video'))}
+        <input data-in="dsource" value="${esc(d.source)}" aria-label="${t('I have a link')}" placeholder="https://…" inputmode="url" class="finput">
+        ${btn('runImport', t(S.importing?'Working…':'Fill it in for me'), S.importing?'line':'')}
+        ${importNoteHtml()}
+      </div>
+      <div style="${box}">${tile('pen',t('I will write it'),t('The name, the ingredients and the steps'))}${btn('startWrite', t('Start writing'), 'line')}</div>
+    </div>
+  </div>`;
+}
+const importNoteHtml = () => S.importNote?`<div class="lbl" id="importNote" style="color:${S.importErr?'#83532C':'#55632E'};line-height:1.45">${esc(S.importNote)}</div>`:'';
+
+/* ============ you and the household ============ */
+
+/* Two choices, then the code. One code is for one person, and the button for
+   the next person is right under it. */
+function inviteHtml(){
+  const code=S.showCode, i=code&&inviteFor(code), role=i?i.role:'';
+  const card=(r,a,b)=>`<button type="button" data-act="invite:${r}" class="role${role===r?' on':''}"><span style="display:block;font-size:1.16em;font-weight:500">${a}</span><span class="sub" style="display:block;margin-top:.15em">${b}</span></button>`;
+  const till=i ? new Date(i.until).toLocaleDateString(LOCALE(),{weekday:'long',day:'numeric',month:'long'}) : '';
+  return `
+  <div style="flex:1;display:flex;flex-direction:column;min-height:0">
+    ${barHtml('leaveInvite', t('Invite someone')+zh(' 邀請'))}
+    <div class="pane" style="flex:1;overflow-y:auto;padding:.5em 1.25em 2em;display:flex;flex-direction:column;gap:1em">
+      ${i?`<section class="night" style="text-align:center;display:flex;flex-direction:column;gap:.8em">
+        <h2 class="lbl" style="color:#F7C948;margin:0">${t('Join code')}${zh(' 加入碼')} · ${roleName(i.role)}</h2>
+        <div class="ins" style="font-size:2.3em;font-weight:700;letter-spacing:.04em;line-height:1.1;user-select:all;-webkit-user-select:all">${codeShown(code)}</div>
+        <div class="sub" style="font-size:1.04em">${t('For one person only. Works until')} ${esc(till)}.</div>
+        ${btn('sendCode', t('Send the code')+zh(' 傳送'), '', 'send')}
+      </section>
+      <div style="font-size:1.06em;line-height:1.45">${t('The link fills the code in, so send it only to that person.')}</div>
+      ${i.role!=='owner'?btn('invite:'+i.role, t(i.role==='helper'?'Another code for the next helper':'Another code for the next person'), 'line', 'plus'):''}
+      <div style="text-align:center">${btn('cancelCode', t('Cancel this code'), 'text', '', 'margin:auto;font-size:.92em')}</div>`
+      :`<div class="sub" style="font-size:1.06em">${t('Who is it for? Each person gets a code of their own.')}</div>
+      ${card('helper', t('Helper')+zh(' 姐姐'), t(S.house&&S.house.can?'Cooks, shops, writes notes and adds new dishes':'Cooks, shops and writes notes'))}
+      ${card('family', t('Family')+zh(' 家人'), t('Does all that, and plans the menu and changes every dish'))}`}
+    </div>
+  </div>`;
+}
+
+/* ============ getting around ============ */
 
 /* ============ planning the meals ============
    Whoever plans taps dishes here, for today or for any day ahead. The plan is
@@ -2733,110 +2731,38 @@ function marketHtml(){
 function menuHtml(){
   const book = S.menuBook || S.book;
   const key = S.menuDate || dayKey(0);
-  const m = menuFor(book, key);
-  const chosen = menuItems(book, key);
+  const m = menuFor(book, key), chosen = menuItems(book, key);
   const q = S.menuPick.trim().toLowerCase();
-  /* The chips below just narrow what is on offer while you are choosing. */
   const openList = merged().filter(r=>!onMenu(r.id, book, key) && matches(r,q));
-  const pool = openList.filter(r=>
-    (!S.pickKind || kindOf(r)===S.pickKind) &&
-    (!S.pickCat  || r.cat===S.pickCat));
-
-  const chip = (act, val, label, count, on) =>
-    `<span data-act="${act}:${val}" class="daychip" style="background:${on?'#F7C948':'#FFFBEE'};border-color:${on?'#F7C948':'#EADFC2'};color:${on?'#4A4A46':'#7A6A52'};font-weight:${on?700:600}">${esc(label)}${count===null?'':`<span style="opacity:.6;margin-left:.3em">${count}</span>`}</span>`;
-
-    const courseFilter = [chip('pickPoolCat','', 'All courses', openList.length, !S.pickCat)]
-    .concat(COURSES.map(c=>{
-      const n = openList.filter(r=>r.cat===c.key).length;
-      return n ? chip('pickPoolCat', c.key, c.en, n, S.pickCat===c.key) : '';
-    })).join('');
-
-  const kindFilter = [chip('pickPoolKind','', 'All', openList.length, !S.pickKind)]
-    .concat(KINDS.map(k=>chip('pickPoolKind', k.key, k.en, openList.filter(r=>kindOf(r)===k.key).length, S.pickKind===k.key))).join('');
-
-  /* A week of days to plan into, plus any date already planned further out. */
-  const days = [];
-  for(let i=0;i<8;i++) days.push(dayKey(i));
-  plannedDays(book).forEach(k=>{ if(days.indexOf(k)<0) days.push(k); });
-  days.sort();
-  const dayChips = days.map(k=>{
-    const on = k===key;
-    const n = ((S.menus[menuKey(book,k)]||{items:[]}).items||[]).length;
-    return `<span data-act="pickMenuDay:${k}" class="daychip" style="background:${on?'#F7C948':'#FFFBEE'};border-color:${on?'#F7C948':'#EADFC2'};color:${on?'#4A4A46':'#7A6A52'};font-weight:${on?700:600}">${esc(dayLabel(k))}${n?`<span style="opacity:.65;margin-left:.3em">${n}</span>`:''}</span>`;
-  }).join('');
-
-  const chosenRows = chosen.map((r,i)=>`
-    <div data-act="preview:${r.id}" style="display:flex;align-items:center;gap:.7em;background:#FFFBEE;border:1px solid #EADFC2;border-radius:.75em;padding:.7em .85em;cursor:pointer">
-      <div style="flex:1;min-width:0">
-        <div class="ins" style="font-size:.62em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A5A33;line-height:1.3;margin-bottom:.15em">${esc(courseName(courseOf(r.cat)))}</div>
-        <div style="font-size:1em;line-height:1.25">${esc(r.en)}</div>
-        ${S.showCn&&r.cn?`<div class="tc" style="font-size:.87em;color:#7A6A52">${esc(r.cn)}</div>`:''}
-        <div class="ins" style="font-size:.72em;color:#87806F;margin-top:.2em">${esc(r.time||'')}</div>
-      </div>
-      <span data-act="menuOff:${r.id}" style="color:#B0A28C;font-size:1.15em;padding:0 .3em;cursor:pointer">×</span>
-    </div>`).join('');
-
-  const poolRow = r=>`
-    <div data-act="menuOn:${r.id}" style="display:flex;align-items:center;gap:.7em;padding:.6em .2em;border-bottom:1px solid #EADFC2;cursor:pointer">
-      <div${phMark(r.img)} style="width:2.6em;height:2.6em;border-radius:.5em;flex:none;background-color:#F0E6CF;${bgStyle(r.img)};background-size:cover;background-position:center"></div>
-      <div style="flex:1;min-width:0">
-        <div style="font-size:.98em;line-height:1.2">${esc(r.en)}</div>
-        ${S.showCn&&r.cn?`<div class="tc" style="font-size:.85em;color:#7A6A52">${esc(r.cn)}</div>`:''}
-        <div class="ins" style="font-size:.72em;color:#87806F">${esc(r.time||'')}</div>
-      </div>
-      <span class="ins" style="color:#8A5A33;font-weight:700;font-size:1.05em">+</span>
-    </div>`;
-  /* Every dish in the cookbook is here, in course order, the same way the Cook
-     tab is laid out, so a whole meal can be built straight down the list. */
+  const fits = r => !S.pickKind || (S.pickKind==='fav' ? S.favs.includes(r.id) : kindOf(r)===S.pickKind);
+  const pool = openList.filter(r=> fits(r) && (!S.pickCat || r.cat===S.pickCat));
+  const body = r => `${ph(r.img,'width:3.500em;height:3.500em')}<div style="flex:1;min-width:0"><div style="font-size:1.08em;font-weight:500;line-height:1.2">${esc(say(r.en))}</div>${cnLine(r)}<div class="meta">${[esc(courseName(courseOf(r.cat))),esc(r.time||'')].filter(Boolean).join(' · ')}</div></div>`;
+  const line = 'width:100%;display:flex;align-items:center;gap:.9em;min-height:4.7em;padding:.5em 0;border:0;border-top:1px solid #E6DABB;background:transparent;text-align:left;cursor:pointer';
+  const rowOn = r => `<div style="${line}"><div data-act="preview:${r.id}" style="flex:1;min-width:0;display:flex;align-items:center;gap:.9em">${body(r)}</div><button type="button" data-act="menuOff:${r.id}" aria-label="${esc(t('Remove')+' '+say(r.en))}" style="border:0;background:transparent;padding:8px;margin-right:-8px;cursor:pointer"><span class="tick on">${ic('check')}</span></button></div>`;
+  const rowOff = r => `<button type="button" data-act="menuOn:${r.id}" style="${line}">${body(r)}<span class="tick"></span></button>`;
   const known = COURSES.map(c=>c.key);
-  const groups = COURSES
-    .map(c=>({course:c, items:pool.filter(r=>r.cat===c.key)}))
-    .concat([{course:{key:'_rest', en:'Everything else', cn:'其他'},
-              items:pool.filter(r=>known.indexOf(r.cat)<0)}])
-    .filter(g=>g.items.length);
-  const poolRows = groups.map(g=>`
-    <div class="rule" style="margin:1.1em 0 .1em">
-      <span class="eyebrow" style="font-size:.64em">${esc(g.course.en)}${S.showCn&&g.course.cn?` <span class="tc" style="opacity:.7">${esc(g.course.cn)}</span>`:''}</span>
-      <span class="line"></span>
-      <span class="eyebrow" style="font-size:.64em;opacity:.55">${g.items.length}</span>
-    </div>
-    ${g.items.map(poolRow).join('')}`).join('');
-
+  const groups = COURSES.map(c=>({course:c, items:pool.filter(r=>r.cat===c.key)}))
+    .concat([{course:{key:'_rest', en:'Everything else', cn:'其他'}, items:pool.filter(r=>known.indexOf(r.cat)<0)}]).filter(g=>g.items.length);
+  const kinds = [pill('pickPoolKind:', t('All'), !S.pickKind, openList.length)].concat(KINDS.map(k=>pill('pickPoolKind:'+k.key, t(k.en)+zh(' '+k.cn), S.pickKind===k.key, openList.filter(r=>kindOf(r)===k.key).length)), pill('pickPoolKind:fav', t('Favourites')+zh(' 最愛'), S.pickKind==='fav')).join('');
+  const courses = [pill('pickPoolCat:', t('Every course'), !S.pickCat)].concat(COURSES.map(c=>openList.some(r=>r.cat===c.key)?pill('pickPoolCat:'+c.key, esc(courseName(c))+zh(' '+esc(c.cn)), S.pickCat===c.key):'')).join('');
   return `
   <div style="flex:1;display:flex;flex-direction:column;min-height:0">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:.75em;padding:1em 1.25em .8em;border-bottom:1px solid #EADFC2;flex:none">
-      <span data-act="goHome" class="ins" style="font-size:.92em;font-weight:600;color:#87806F;cursor:pointer;padding:.3em .2em">‹ Back</span>
-      <span style="font-size:1.05em">${esc(dayLabel(key))}</span>
-      <span data-act="shareMenu" class="ins" style="font-size:.92em;font-weight:700;color:${chosen.length?'#8A5A33':'#C4B99E'};cursor:pointer;padding:.3em .2em">Send</span>
+    ${barHtml('menuBack', esc(dayLabel(key, true)))}
+    <div class="pane" style="flex:1;overflow-y:auto;padding:.6em 1.25em 1.5em">
+      ${chosen.length?`<h2 class="lbl" style="color:#83532C;margin:0 0 .5em">${t('On the menu')}${zh(' 已揀')} · ${chosen.length}</h2>${chosen.map(rowOn).join('')}
+        <label class="fl" style="margin-top:.9em">${t('A note for the kitchen')}${zh(' 給廚房嘅備註')}<textarea data-in="menunote" rows="2" placeholder="Dinner at 7" class="f2" style="margin-top:.4em;font-weight:400">${esc((m&&m.note)||'')}</textarea></label>
+        <label class="fl" style="margin-top:.8em">${t('Special occasion')}${zh(' 特別日子')}<input data-in="menuoccasion" value="${esc((m&&m.occasion)||'')}" placeholder="Grandma's birthday" class="finput" style="margin-top:.4em;font-weight:400"></label>
+        <div style="display:flex;flex-wrap:wrap;gap:.6em;margin-top:.9em">${btn('shareMenu', t('Send to helper'), 'line grow', 'send')}${btn('menuToList:'+key, t('Add to shopping'), 'line grow', 'plus')}</div>
+        <div style="text-align:center">${btn('menuClear', t("Clear this day's menu"), 'text', '', 'font-size:.92em;margin:.3em auto .5em')}</div>`:''}
+      <h2 class="th" style="margin:.4em 0 .7em">${t('Choose dishes')}${zh(' 揀菜')}</h2>
+      ${searchHtml('menupick', S.menuPick)}
+      <div class="hs" data-hs="pkind" style="margin-top:.75em">${kinds}</div>
+      <div class="hs" data-hs="pcat" style="margin-top:.6em">${courses}</div>
+      ${(S.pickCat||S.pickKind)?btn('clearPoolFilters', `${pool.length} ${t(pool.length===1?'dish':'dishes')} · ${t('show all')}`, 'text', '', 'font-size:.92em'):''}
+      ${groups.map(g=>`<div class="lbl" style="color:#83532C;margin:1.2em 0 .5em">${esc(courseName(g.course))}${zh(' '+esc(g.course.cn))}</div>${g.items.map(rowOff).join('')}`).join('')}
+      ${pool.length===0?`<div class="sub" style="text-align:center;padding:1.5em">${t('Nothing matches that.')}</div>`:''}
     </div>
-    <div class="pane" style="flex:1;overflow-y:auto;padding:1em 1.25em 2.5em">
-      <div class="eyebrow" style="margin-bottom:.5em">Which day${zh(' 邊一日')}</div>
-      <div class="ins" style="display:flex;gap:.4em;overflow-x:auto;padding-bottom:.3em;-webkit-overflow-scrolling:touch">${dayChips}</div>
-      <label class="ins" style="display:flex;align-items:center;gap:.5em;margin-top:.5em;font-size:.8em;color:#8A5A33;cursor:pointer">
-        <span style="border:1px dashed #DCCFAF;border-radius:.5em;padding:.4em .7em">📅 Another date${zh(' 其他日子')}</span>
-        <input type="date" data-in="menudate" value="${esc(key)}" min="${esc(dayKey(0))}" style="border:none;background:transparent;color:#8A5A33;font-size:.85em;outline:none">
-      </label>
-
-      <div style="margin-top:1em;font-size:.92em;color:#7A6A52;line-height:1.5">Pick what to cook on <b>${esc(dayLabel(key, true))}</b>. Everyone sees it straight away.${zh(' 全家即時睇到。')}</div>
-
-      ${chosen.length?`<div style="display:flex;flex-direction:column;gap:.5em;margin-top:1em">${chosenRows}</div>`:`<div style="margin-top:1em;text-align:center;border:1px dashed #DCCFAF;border-radius:.8em;padding:1.4em 1em;color:#87806F;font-size:.95em">Nothing chosen for this day yet — tap a dish below.</div>`}
-      ${chosen.length?`
-      <input data-in="menuoccasion" value="${esc((m&&m.occasion)||'')}" placeholder="Special occasion? e.g. Grandma's birthday${zh(' 特別日子')}" class="finput" style="margin-top:.7em;font-size:.95em">
-      <textarea data-in="menunote" rows="2" placeholder="A note for the kitchen${zh(' 給廚房嘅備註')}" class="f2" style="margin-top:.5em">${esc((m&&m.note)||'')}</textarea>
-      <div class="ins" style="display:flex;gap:.5em;margin-top:.7em">
-        <div data-act="shareMenu" class="ybtn" style="flex:1;border-radius:.8em;padding:.9em;text-align:center;font-size:.95em;font-weight:700">Send to helper${zh(' 發給姐姐')}</div>
-        <div data-act="menuToList:${key}" style="flex:none;padding:.9em 1em;border:1.5px solid #EADFC2;border-radius:.8em;font-size:.9em;font-weight:700;color:#6B7A45;cursor:pointer">+ Shopping</div>
-      </div>
-      <div data-act="menuClear" class="ins" style="margin-top:.6em;text-align:center;font-size:.85em;font-weight:600;color:#A0947E;cursor:pointer;padding:.6em">Clear this day's menu</div>`:''}
-
-      <div class="rule" style="margin:1.6em 0 .5em"><span class="eyebrow">Add a dish</span><span class="line"></span></div>
-      <input data-in="menupick" value="${esc(S.menuPick)}" placeholder="Search every dish${zh(' 搜尋')}" class="finput">
-      <div class="ins" style="display:flex;gap:.4em;overflow-x:auto;margin-top:.35em;padding-bottom:.25em;-webkit-overflow-scrolling:touch">${kindFilter}</div>
-      <div class="ins" style="display:flex;gap:.4em;overflow-x:auto;margin-top:.35em;padding-bottom:.25em;-webkit-overflow-scrolling:touch">${courseFilter}</div>
-      <div class="ins" style="font-size:.75em;color:#87806F;margin-top:.55em">${pool.length} ${pool.length===1?'dish':'dishes'} to choose from${(S.pickCat||S.pickKind)?` · <span data-act="clearPoolFilters" style="color:#8A5A33;font-weight:700;cursor:pointer">show all</span>`:zh(' 全部菜式')}</div>
-      <div>${poolRows}</div>
-      ${pool.length===0?`<div style="text-align:center;padding:1.5em;color:#87806F;font-size:.95em">Nothing matches those filters.</div>`:''}
-    </div>
+    <div class="stick">${btn('menuBack', `${t('Done')}${chosen.length?` · ${chosen.length} ${t(chosen.length===1?'dish':'dishes')}`:''}`, 'grow')}</div>
   </div>`;
 }
 
@@ -3006,76 +2932,34 @@ const WIDE_Q = window.matchMedia('(min-width:1024px)');
 const WIDE = () => WIDE_Q.matches;
 
 function railNav(){
-  const c = on => on ? '#8A5A33' : '#6E6357';
-  const row = (act, icon, label, right, on) => `
-    <div data-act="${act}" class="navitem" style="background:${on?'#F5E9CC':'transparent'};color:${c(on)}">
-      <span class="navico">${icon}</span><span>${label}</span>${right||''}</div>`;
-  const count = n => n ? `<span style="margin-left:auto;font-size:.78em;color:#A0947E">${n}</span>` : '';
-  const pill  = n => n ? `<span style="margin-left:auto;background:#F7C948;color:#4A4A46;font-size:.68em;font-weight:700;border-radius:1em;padding:.15em .5em">${n}</span>` : '';
-  const today = menuItems(S.book, dayKey(0)).length;
-  const onHome = S.view==='home'||S.view==='recipe'||S.view==='cook';
-  if(isHelper()) return row('goToday', ICON.cal, t('Today'), pill(today), S.view==='today')
-       + row('goBook', ICON.pot, t('Cookbook'), '', onHome && S.cat!=='fav')
-       + row('goFavs', ICON.heart(S.cat==='fav'), t('Favourite'), count(S.favs.length), onHome && S.cat==='fav')
-       + row('goList', ICON.list, t('Shopping'), pill(S.shopping.length), S.view==='list')
-       + row('goBoard', ICON.pin, t('Notes'), pill(pinnedNote()?1:0), S.view==='board')
-       + row('goSettings', ICON.gear, t('Settings'), '', S.view==='settings');
-  return row('goHome', ICON.pot,  t('Cook'),      '',              onHome && S.cat!=='fav')
-       + row('goFavs', ICON.heart(S.cat==='fav'), t('Favourite'), count(S.favs.length), onHome && S.cat==='fav')
-       + row('goMenu', ICON.cal,  t('Today'),     pill(today),     S.view==='menu')
-       + row('goBoard', ICON.pin, t('Notes'),    pill(pinnedNote()?1:0), S.view==='board')
-       + row('goList', ICON.list, t('Shopping'),  pill(S.shopping.length), S.view==='list')
-       + row('goSettings', ICON.gear, t('Settings'), '',           S.view==='settings');
+  const v=S.view, dishes=v==='home'||v==='recipe'||v==='cook';
+  const row = (act, icon, label, on, n) => `<button type="button" data-act="${act}" class="navitem" ${on?'aria-current="page"':''} style="background:${on?'#F5E9CC':'transparent'};color:${on?'#83532C':'#6A6152'}"><span class="navico">${ic(icon)}</span><span>${t(label)}</span>${n?`<span style="margin-left:auto">${n}</span>`:''}</button>`;
+  return row('goToday','home','Today',v==='today') + row('goBook','pot','Dishes',dishes) + row('goWeek','week','Week',v==='week'||v==='menu')
+       + row('goList','list','Shopping',v==='list',toBuy()) + row('goBoard','pin','Notes',v==='board');
 }
 
 function railHtml(){
-  const day = new Date().toLocaleDateString(LOCALE(),{weekday:'long'});
-  const n = merged().length;
-  const who = whoAmI();
-  const state = t(S.syncing ? 'checking…' : (SHARED ? 'shared with the family' : 'on this device'));
   return `
   <div id="rail">
-    <div style="padding:0 .4em">
-      <div class="eyebrow" style="font-size:.62em;letter-spacing:.18em">${day}</div>
-      <div style="font-size:1.55em;line-height:1.12;letter-spacing:-.02em;margin-top:.5em">Tin's Family<br>Cookbook</div>
-      <div style="font-size:.85em;font-style:italic;color:#87806F;margin-top:.5em;line-height:1.4">${t('Made with love for our home kitchen')}</div>
-    </div>
-    <div class="ins" style="display:flex;flex-direction:column;gap:3px;margin-top:1.6em">${railNav()}</div>
-    ${isHelper()?'':`<div data-act="goAdd" class="ybtn ins" style="margin-top:1.15em;border-radius:.75em;padding:.85em;display:flex;align-items:center;justify-content:center;gap:.45em;font-size:.92em;font-weight:700">
-      <span style="font-size:1.25em;font-weight:300;line-height:1">+</span> Add a dish</div>`}
-    <div style="margin-top:auto;display:flex;align-items:center;gap:.65em;padding:.7em .4em 0;border-top:1px solid #EADFC2">
-      <span data-act="goSettings" style="width:2em;height:2em;border-radius:50%;background:#F7C948;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;overflow:hidden"><img src="${AVATAR}" alt="" style="width:82%;height:82%;object-fit:contain;display:block"></span>
-      <span class="ins" style="font-size:.78em;line-height:1.35;color:#6E6357;min-width:0">${n} ${t('dishes')}<br><span style="font-weight:400;color:#A0947E">${esc(who?who+' · '+state:state)}</span></span>
-    </div>
+    <div style="font-size:1.6em;font-weight:500;line-height:1.1;letter-spacing:-.02em;padding:0 .3em">Tin's Family<br>Cookbook</div>
+    <nav class="ins" style="display:flex;flex-direction:column;gap:4px;margin:1.5em 0 1.3em">${railNav()}</nav>
+    ${mayAdd()?btn('goAdd', t('Add a dish'), '', 'plus'):''}
+    <button type="button" data-act="goSettings" style="margin-top:auto;border:0;background:transparent;padding:.4em;text-align:left;display:flex;align-items:center;gap:.7em;cursor:pointer">
+      <span class="ava" style="overflow:hidden"><img src="${AVATAR}" alt="" style="width:82%;height:82%;object-fit:contain"></span>
+      <span style="min-width:0"><span style="display:block;font-size:1.1em;font-weight:500">${esc(whoAmI()||'')}</span><span class="sub" style="display:block;font-size:.92em">${t('You and the household')}</span></span>
+    </button>
   </div>`;
 }
 
 /* The browse column: the same shelves, search and cards as the phone, with the
    course sheet unfolded into chips because a sheet over a wide window is silly. */
 function browseHtml(){
-  const shelf = merged().filter(inKind);
-  const chips = CATS.map(c=>{
-    const on = S.cat===c.key;
-    const k = c.key==='all' ? shelf.length : shelf.filter(r=>r.cat===c.key).length;
-    if(c.key!=='all' && !k) return '';
-    return `<span data-act="pickCat:${c.key}" class="chipcat" style="background:${on?'#F7C948':'#FFFBEE'};border-color:${on?'#F7C948':'#EADFC2'};color:${on?'#4A4A46':'#6E6357'};font-weight:${on?700:600}">${esc(courseName(c))}${S.showCn&&c.cn?` <span class="tc" style="opacity:.75">${esc(c.cn)}</span>`:''}<span style="opacity:.6;margin-left:.35em">${k}</span></span>`;
-  }).join('');
   return `
   <div id="browsecol">
-    <div style="padding:1.35em 1.35em .85em;flex:none">
-        ${S.cat==='fav'?`<div style="font-size:1.2em;line-height:1.2">${t('Favourite')}${zh(' 最愛')}</div>`:`
-      <div style="display:flex;align-items:center;gap:.6em;background:#FFFBEE;border:1px solid #EADFC2;border-radius:1.7em;padding:.72em 1.1em">
-        <span style="width:.85em;height:.85em;border:2px solid #A0947E;border-radius:50%;flex:none"></span>
-        <input data-in="query" value="${esc(S.query)}" placeholder="${t('Search dish or ingredient')}" style="flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:1em;font-family:'Newsreader','Noto Serif TC',serif">
-      </div>
-      <div class="ins" style="display:flex;flex-wrap:wrap;gap:.4em;margin-top:.8em">${chips}</div>`}
-    </div>
+    <div style="padding:1.35em 1.35em .7em;flex:none">${searchHtml('query', S.query)}</div>
     <div class="pane grid-pane" style="flex:1;overflow-y:auto;padding:0 1.35em 1.35em">
-      ${S.cat==='fav'||isHelper()?'':noticeCardHtml()}
-      ${S.cat==='fav'||isHelper()?'':todayCardHtml()}
-      ${isHelper()&&mayAdd()&&S.cat!=='fav'?`<div data-act="goAdd" class="ybtn ins" style="margin-bottom:.9em;border-radius:.85em;padding:.85em;text-align:center;font-weight:700">${t('+ Add a dish')}${zh(' 加菜式')}</div>`:''}
-      ${kindBarHtml()}
-      <div id="gridzone">${gridZoneHtml()}</div>
+      ${filterHtml()}
+      <div id="gridzone" style="margin-top:.9em">${gridZoneHtml()}</div>
     </div>
   </div>`;
 }
@@ -3083,58 +2967,37 @@ function browseHtml(){
 function emptyPaneHtml(){
   return `
   <div id="recipecol">
-    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2em;color:#A0947E">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2em;color:#6A6152">
       <div style="font-size:2.4em;opacity:.5">🍲</div>
-      <div style="font-size:1.15em;color:#87806F;margin-top:.6em">${t('Pick a dish to start')}${zh('　揀個菜式開始')}</div>
+      <div style="font-size:1.15em;color:#6A6152;margin-top:.6em">${t('Pick a dish to start')}${zh('　揀個菜式開始')}</div>
     </div>
   </div>`;
 }
 
 /* The open dish, with the ingredients and the method beside each other. */
 function recipePaneHtml(r){
-  const favC = S.favs.includes(r.id) ? '#E5734F' : '#FFFBEE';
-  const prov = r.addedBy ? t('By')+' '+r.addedBy : t('Family recipe');
   return `
   <div id="recipecol">
     <div style="position:relative;flex:none">
-      <div${phMark(r.img)} style="width:100%;height:14.5em;background-color:#F0E6CF;${bgStyle(r.img)};background-size:cover;background-position:center"></div>
-      <div style="position:absolute;top:0;left:0;right:0;height:4.7em;background:linear-gradient(rgba(0,0,0,.4),transparent);pointer-events:none"></div>
-      <div style="position:absolute;top:.85em;right:1em;display:flex;gap:.5em">
-        <span data-act="toggleFav" style="height:2.4em;padding:0 .95em;border-radius:1.2em;background:rgba(20,16,12,.72);border:1px solid rgba(255,255,255,.35);color:${favC};display:flex;align-items:center;font-size:.95em;cursor:pointer">♥</span>
-        ${!mayEdit(r)?'':`<span data-act="editThis" class="ins" style="height:2.4em;padding:0 1.1em;border-radius:1.2em;background:rgba(20,16,12,.72);border:1px solid rgba(255,255,255,.35);color:#FFFBEE;display:flex;align-items:center;font-size:.85em;font-weight:600;cursor:pointer">Edit</span>`}
+      ${ph(r.img,'width:100%;height:14.5em;border-radius:0')}
+      <div style="position:absolute;top:.9em;right:1em;display:flex;gap:.5em">
+        <button type="button" data-act="toggleFav" class="icb" aria-pressed="${S.favs.includes(r.id)}" aria-label="${t('Favourite')}">${heart(S.favs.includes(r.id))}</button>
+        ${mayEdit(r)?icb('editThis','pen',t('Edit')):''}
       </div>
     </div>
     <div class="pane" style="flex:1;overflow-y:auto;padding:1.35em 1.85em 2em">
-      <div style="display:flex;align-items:flex-start;gap:1.5em">
-        <div style="flex:1;min-width:0">
-          <div style="font-size:1.9em;line-height:1.14;letter-spacing:-.025em">${esc(say(r.en))}</div>${enUnder(r.en)}
-          ${S.showCn?`<div class="tc" style="font-size:1.2em;color:#7A6A52;margin-top:.2em">${esc(r.cn)}</div>`:''}
-          ${tipText(r.tip)?`<div style="font-size:.95em;font-style:italic;color:#6E6357;margin-top:.75em;border-left:2px solid #8A5A33;padding-left:.75em;line-height:1.5">${esc(tipText(r.tip))}</div>`:''}
-        </div>
-        <div class="ins" style="flex:none;display:flex;gap:.55em;padding-top:.25em">
-          <div data-act="startCook" class="ybtn" style="padding:0 1.35em;height:2.9em;border-radius:.85em;display:flex;align-items:center;font-size:.95em;font-weight:700">${t('Start cooking')}</div>
-          ${r.ytid?`<a href="https://www.youtube.com/watch?v=${esc(r.ytid)}" target="_blank" rel="noopener" style="flex:none;padding:0 1em;height:2.9em;background:#FFFBEE;border:1.5px solid #EADFC2;border-radius:.85em;display:flex;align-items:center;font-size:.8em;font-weight:700;color:#6E6357">▶ Video</a>`:''}
-        </div>
+      <div style="display:flex;align-items:flex-start;gap:1.5em;flex-wrap:wrap">
+        <div style="flex:1 1 16em;min-width:0"><h1 class="tt">${esc(say(r.en))}</h1>${enUnder(r.en,'font-size:1.15em')}${cnLine(r,'1.2em')}${factsHtml(r)}</div>
+        ${btn('startCook', t('Start cooking'))}
       </div>
-      <div style="display:flex;gap:.45em;margin-top:1em;flex-wrap:wrap">
-        <span class="chip">${esc(r.time||'—')}</span>
-        <span class="chip">${t('Serves')} ${esc(r.serves||'—')}</span>
-        <span class="chip">${esc(prov)}</span>
-        ${r.lastCooked?`<span class="chip">${t('Cooked on')} ${esc(r.lastCooked)}${r.cookedBy?' · '+esc(r.cookedBy):''}</span>`:''}
-      </div>
-      <div style="display:flex;gap:.45em;margin-top:.6em;flex-wrap:wrap">${kindRowHtml(r)}</div>
+      <div style="display:flex;gap:.45em;margin-top:.8em;flex-wrap:wrap">${kindRowHtml(r)}</div>
       ${bylineFor(r)}
+      <div style="max-width:26em">${dishActs(r)}</div>
       ${isHelper()?'':planRowHtml(r)}
-
+      ${tipHtml(r)}
       <div id="recipecols">
-        <div>
-          <div class="rule" style="margin:0 0 .7em"><span class="eyebrow">${t('Ingredients')}</span><span class="line"></span><span data-act="addAll" style="font-size:.75em;font-weight:700;color:#6B7A45;cursor:pointer">${t('+ Add all')}</span></div>
-          <div style="display:flex;flex-direction:column;gap:.5em">${ingRows(r)}</div>
-        </div>
-        <div>
-          <div class="rule" style="margin:0 0 .7em"><span class="eyebrow">${t('Method')}</span><span class="line"></span></div>
-          <div style="display:flex;flex-direction:column">${stepRows(r)}</div>
-        </div>
+        <div>${ingHead()}${ingRows(r)}</div>
+        <div><h2 class="th" style="margin:.45em 0 .6em">${t('Method')}${zh(' 做法')}</h2>${stepRows(r)}</div>
       </div>
     </div>
   </div>`;
@@ -3157,13 +3020,13 @@ function cookWideHtml(r){
   return `
   <div id="cookwide">
     <div style="display:flex;align-items:center;gap:1.1em;flex:none">
-      <span data-act="endCook" class="ins" style="font-size:.8em;font-weight:700;color:#A9A69B;cursor:pointer">✕ ${t('Exit')}</span>
+      <span data-act="endCook" class="ins" style="font-size:1em;padding:.6em 0;font-weight:700;color:#CFCBBD;cursor:pointer">✕ ${t('Exit')}</span>
       <div style="flex:1;display:flex;gap:6px">${bars}</div>
       <span class="ins" style="font-size:.9em;font-weight:700">${idx+1} / ${steps.length}</span>
     </div>
     <div id="cookcols">
       <div style="display:flex;flex-direction:column;min-width:0">
-        <div class="eyebrow" style="color:#F7C948;font-size:.72em">${esc(say(r.en))}${S.showCn&&r.cn?' · '+esc(r.cn):''}</div>
+        <div class="eyebrow" style="color:#F7C948;font-size:1em">${esc(say(r.en))}${S.showCn&&r.cn?' · '+esc(r.cn):''}</div>
         <div style="color:#FFFBEE;font-size:2.6em;line-height:1.28;margin-top:.5em;text-wrap:pretty">${esc(say(s[0]))}</div>${enUnder(s[0],'font-size:1.2em;color:#C9C6BB;margin-top:.6em')}
         ${S.showCn&&s[1]?`<div class="tc" style="color:#C9C6BB;font-size:1.65em;line-height:1.55;margin-top:.5em">${esc(s[1])}</div>`:''}
         ${s[2]?imgTag(s[2],'cookimg','',`onerror="this.style.display='none'"`):''}
@@ -3173,10 +3036,10 @@ function cookWideHtml(r){
         </div>
       </div>
       <div style="border-left:1px solid #5C5C55;padding-left:1.9em;min-width:0;overflow-y:auto">
-        <div class="eyebrow" style="color:#A9A69B;font-size:.66em">${t('Ingredients for reference')}</div>
+        <div class="eyebrow" style="color:#A9A69B;font-size:.9em">${t('Ingredients for reference')}</div>
         <div style="display:flex;flex-direction:column;gap:.65em;margin-top:1em">${ing}</div>
         ${next?`<div style="margin-top:1.5em;padding-top:1em;border-top:1px solid #5C5C55">
-          <div class="eyebrow" style="color:#A9A69B;font-size:.66em">${t('Next up')}</div>
+          <div class="eyebrow" style="color:#A9A69B;font-size:.9em">${t('Next up')}</div>
           <div style="color:#C9C6BB;font-size:1em;line-height:1.45;margin-top:.5em">${String(idx+2).padStart(2,'0')} · ${esc(say(next[0]))}</div>
         </div>`:''}
       </div>
@@ -3188,6 +3051,8 @@ function cookWideHtml(r){
 function viewHtml(){
   const r = cur();
   if(S.view==='today') return todayHtml();
+  if(S.view==='week') return weekHtml();
+  if(S.view==='invite' && houseOn() && !isHelper()) return inviteHtml();
   if(S.view==='sort') return sortHtml();
   if(S.view==='home') return homeHtml();
   if((S.view==='recipe'||S.view==='cook') && r) return recipeHtml(r);
@@ -3233,8 +3098,11 @@ function restorePanes(at){
 }
 
 function render(){
+  /* The code just made belongs to the invite screen; it does not follow you out of it. */
+  if(S.view==='invite') S.inviting=true; else if(S.inviting){ S.inviting=false; S.showCode=''; }
   const app=document.getElementById('app');
-  const at=panePlaces();
+  const at=panePlaces(), hs={};
+  document.querySelectorAll('#app [data-hs]').forEach(el=>{ if(el.scrollLeft) hs[el.dataset.hs]=el.scrollLeft; });
   const size=SIZES.find(z=>z.key===S.size)||SIZES[1];
   app.style.fontSize=size.base+'px';
   const r=cur();
@@ -3247,33 +3115,33 @@ function render(){
   if(wide){
     shell = railHtml() + (browsing
       ? browseHtml() + (r ? recipePaneHtml(r) : emptyPaneHtml())
-      : `<div id="mainpane">${viewHtml()}</div>`);
+      : `<div id="mainpane"${S.view==='today'?' class="full"':''}>${viewHtml()}</div>`);
   } else {
-    const showTabs=(isHelper()?['today','home','list','settings','board']:['home','list','settings']).includes(S.view);
+    const showTabs=['today','home','week','list'].includes(S.view);
     shell = `<div id="mainpane"${S.view==='home'?' class="roomy"':''}>${viewHtml()}</div>`
           + (showTabs?tabsHtml():'');
   }
   app.innerHTML = shell
-    + (S.sheet && !wide ? sheetHtml():'')
     + (S.view==='cook'&&r ? (wide?cookWideHtml(r):cookHtml(r)) :'')
     + (S.market?marketHtml():'')
     + (S.favPick?favPickHtml():'')
     + (S.zoom?zoomHtml():'')
-    + (houseOn()&&S.member?memberPopHtml():'') + (houseOn()&&S.showCode?codePopHtml():'')
+    + (houseOn()&&S.member?memberPopHtml():'') + (houseOn()&&S.showCode&&S.view!=='invite'?codePopHtml():'')
     + (S.askWho?whoHtml():'')
     + (S.newCourse?courseModalHtml():'')
     + `<div id="ptrbox"></div>`
     + `<div id="toastbox"></div>`;
   markPanes();
   restorePanes(at);
+  document.querySelectorAll('#app [data-hs]').forEach(el=>{ if(hs[el.dataset.hs]) el.scrollLeft=hs[el.dataset.hs]; });
   renderToast();
   paintPhotos();
   watchPhotos();
 }
 
 /* Dragging a window across the 1024px line rebuilds the page in the other shape. */
-if(WIDE_Q.addEventListener) WIDE_Q.addEventListener('change', ()=>{ S.sheet=false; render(); });
-else if(WIDE_Q.addListener) WIDE_Q.addListener(()=>{ S.sheet=false; render(); });
+if(WIDE_Q.addEventListener) WIDE_Q.addEventListener('change', ()=>{ render(); });
+else if(WIDE_Q.addListener) WIDE_Q.addListener(()=>{ render(); });
 
 /* At a desk the arrow keys step through a recipe, so nobody has to reach for
    the trackpad with wet hands. Escape leaves cook mode. */
@@ -3294,11 +3162,11 @@ function courseModalHtml(){
     <div class="whocard">
       <div class="eyebrow">New course</div>
       <div style="font-size:1.3em;line-height:1.2;margin-top:.5em">Add a course</div>
-      <div style="font-size:.88em;color:#87806F;margin-top:.6em;line-height:1.45">Like Noodles, Steamed, or Party. Everyone in the family gets it.${zh(' 全家共用。')}</div>
+      <div style="font-size:.88em;color:#6A6152;margin-top:.6em;line-height:1.45">Like Noodles, Steamed, or Party. Everyone in the family gets it.${zh(' 全家共用。')}</div>
       <input id="courseEn" value="${esc(c.en)}" placeholder="Name in English${zh('（留空會由中文翻譯）')}" class="finput" style="margin-top:1em;text-align:center">
-      <input id="courseCn" value="${esc(c.cn)}" placeholder="${zh('中文（留空會自動翻譯）') || 'Name in Chinese (leave blank to translate)'}" class="finput tc" style="margin-top:.5em;text-align:center;color:#7A6A52;font-family:'Noto Serif TC',serif">
+      <input id="courseCn" value="${esc(c.cn)}" placeholder="${zh('中文（留空會自動翻譯）') || 'Name in Chinese (leave blank to translate)'}" class="finput tc" style="margin-top:.5em;text-align:center;color:#6A6152;font-family:'Noto Serif TC',serif">
       <div data-act="saveCourse" class="ybtn ins" style="margin-top:.8em;border-radius:.85em;padding:.85em;text-align:center;font-weight:700">${S.saving?'Saving…':'Add course' + zh(' 加入')}</div>
-      <div data-act="closeCourse" class="ins" style="margin-top:.5em;font-size:.88em;color:#A0947E;cursor:pointer;padding:.5em">Cancel</div>
+      <div data-act="closeCourse" class="ins" style="margin-top:.5em;font-size:.88em;color:#6A6152;cursor:pointer;padding:.5em">Cancel</div>
     </div>
   </div>`;
 }
@@ -3311,7 +3179,7 @@ function bylineFor(r){
 }
 function renderToast(){
   const box=document.getElementById('toastbox'); if(!box) return;
-  box.innerHTML=S.toast?`<div class="ins" style="position:absolute;left:50%;bottom:6.5em;transform:translateX(-50%);background:#4A4A46;color:#FAF2DD;padding:.7em 1.2em;border-radius:1.5em;font-size:.88em;z-index:40;white-space:nowrap;animation:fade .15s ease-out">${esc(S.toast)}</div>`:'';
+  box.innerHTML=S.toast?`<div class="ins" style="position:absolute;left:50%;bottom:6.5em;transform:translateX(-50%);background:#3F3F3A;color:#FAF2DD;padding:.7em 1.2em;border-radius:1.5em;font-size:.88em;z-index:40;white-space:nowrap;animation:fade .15s ease-out">${esc(S.toast)}</div>`:'';
 }
 function renderGridOnly(){
   const z=document.getElementById('gridzone');
@@ -3340,14 +3208,15 @@ function saveCourse(){
 
 /* ============ draft & save ============ */
 function openAdd(){
-  S.view='edit'; S.editingId=null;
+  S.addFrom=['today','week','list','home'].includes(S.view)?S.view:'home';
+  S.view='edit'; S.editingId=null; S.addStart=isHelper()?'':'first';
   S.draft=blankDraft();
   S.draft.book=S.book;
   if(!COURSES.some(c=>c.key===S.draft.cat)) S.draft.cat=(COURSES[0]||{key:'main'}).key;
   S.importNote=''; S.importErr=false; S.importing=false; render();
 }
 function openEdit(r){
-  S.view='edit'; S.editingId=r.id; S.importNote=''; S.importErr=false; S.importing=false;
+  S.view='edit'; S.editingId=r.id; S.addStart=''; S.importNote=''; S.importErr=false; S.importing=false;
   S.draft={
     source: r.ytid?'https://www.youtube.com/watch?v='+r.ytid:'',
     en:r.en||'', cn:r.cn||'', cat:r.cat||'main', book:r.book||DEFAULT_BOOK, time:r.time||'', serves:r.serves||'',
@@ -3487,20 +3356,21 @@ function setImportNote(msg, err){
 function runImport(){
   const d=S.draft; if(!d) return;
   const url=(d.source||'').trim();
-  if(!url){ setImportNote('Paste a link first.', true); return; }
+  if(!url){ setImportNote(t('Paste a link first.'), true); return; }
   if(S.importing) return;
-  S.importing=true; S.importErr=false; S.importNote='Reading the page… this takes a few seconds.'; render();
+  S.importing=true; S.importErr=false; S.importNote=t('Reading the page… this takes a few seconds.'); render();
   if(!SHARED){
     S.importing=false;
     setImportNote('Automatic filling works in the family app — open the shared link to use it.' + zh(' 自動填寫請用家庭版連結。'), true);
     return;
   }
   api('extract', url).then(out=>applyImport(out,url))
-    .catch(()=>{ S.importing=false; setImportNote("That didn't work. Try again, or fill it in by hand below." + zh(" 請再試或自行輸入。") + "", true); });
+    .catch(()=>{ S.importing=false; setImportNote(t("That didn't work. Try again, or fill it in by hand below.") + zh(" 請再試或自行輸入。") + "", true); });
 }
 function applyImport(out, url){
   S.importing=false;
   const d=S.draft; if(!d) return;
+  if(out && (!out.error || out.img)) S.addStart='';      /* there is something to look at: show the form */
   const vid=ytId(url);
   if(!out || out.error){
     if(out && out.img && !d.img) d.img=out.img;
@@ -3508,8 +3378,8 @@ function applyImport(out, url){
       'not-configured':"Automatic filling isn't available here. Type the recipe in below.",
       'unreadable': out&&out.img ? "Got the photo, but couldn't read the recipe — some sites block it. Type it in below." : "Couldn't open that link — some sites block it. Try another, or type it in below." + zh(" 打唔開個連結。") + "",
       'no-recipe':"That page doesn't publish a recipe we can read. Try the recipe's own page (not a listing or a video), or type it in below." + zh(" 該頁沒有可讀取的食譜資料。") + "",
-      'api':'Something went wrong reading that page. Try again in a minute.',
-      'parse':"That didn't work. Try again, or fill it in by hand below.",
+      'api':t('Something went wrong reading that page. Try again in a minute.'),
+      'parse':t("That didn't work. Try again, or fill it in by hand below."),
     };
     setImportNote(map[(out&&out.error)||'parse']||map.parse, true);
     return;
@@ -3695,10 +3565,19 @@ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==
 const ACT={
   noop:(a,b,e)=>{ e.stopPropagation(); },
   goToday:()=>{ landing(); render(); },
+  goWeek:()=>{ S.backTo=''; S.view='week'; render(); },
+  fromWeek:id=>{ ACT.open(id); S.backTo='week'; },
+  menuBack:()=>{ S.view=S.menuFrom||'week'; render(); },
+  togglePlan:()=>{ S.planOpen = S.planOpen===S.recipeId ? '' : S.recipeId; render(); },
+  toggleCookIng:()=>{ S.cookIng=!S.cookIng; render(); },
+  goInvite:()=>{ S.showCode=''; S.member=null; S.view='invite'; render(); },
+  leaveInvite:()=>{ S.showCode=''; S.view='settings'; render(); },
+  startWrite:()=>{ S.addStart=''; S.importNote=''; render(); },
+  startLink:()=>{ S.addStart='link'; S.importNote=''; render(); },
   goBook:()=>{ S.backTo=''; S.view='home'; S.cat='all'; render(); },
   fromToday:id=>{ S.backTo='today'; S.view='recipe'; S.recipeId=id; S.step=0; render(); },
   todayToList:()=>{ S.menuBook=S.book; ACT.menuToList(dayKey(0)); },
-  pickKind:k=>{ S.kind=k; render(); },
+  pickKind:k=>{ S.kind=k; if(S.cat==='fav') S.cat='all'; render(); },
   goSort:()=>{ S.view='sort'; render(); },
   setKind:(id,k)=>{ if(isHelper()) return; setKind(id,k); render(); },
   restToTry:()=>{
@@ -3787,7 +3666,7 @@ const ACT={
   pinNote:id=>{
     const n=S.notes.find(x=>x.id===id); if(!n) return;
     pushNote({id:n.id, text:n.text, by:whoAmI(), pinned:!n.pinned, img:n.img||'', book:noteBook(n)},
-             n.pinned?'Taken off the Cook page':'Now on the Cook page');
+             n.pinned?'Taken off Today':'Now on Today');
   },
   delNote:id=>{
     const n=S.notes.find(x=>x.id===id); if(!n) return;
@@ -3799,29 +3678,28 @@ const ACT={
     else flash(t('Removed'));
   },
   goAdd:()=>{ if(mayAdd()) openAdd(); },
-  openSheet:()=>{ S.sheet=true; render(); },
-  closeSheet:(a,b,e)=>{ e.stopPropagation(); S.sheet=false; render(); },
-  pickCat:(k,b,e)=>{ e.stopPropagation(); S.cat=k; S.sheet=false; render(); },
+  pickCat:(k,b,e)=>{ e.stopPropagation(); S.cat=k; render(); },
   open:id=>{ S.backTo=''; S.view='recipe'; S.recipeId=id; S.step=0; render(); },
   /* Opening a dish from the planner is a look, not a departure: Back returns
      to the day being planned, with the rest of the menu still on screen. */
   preview:id=>{ S.backTo='menu'; S.view='recipe'; S.recipeId=id; S.step=0; render(); },
   recipeBack:()=>{
     if(S.backTo==='today'){ ACT.goToday(); return; }
+    if(S.backTo==='week'){ ACT.goWeek(); return; }
     if(S.backTo==='menu'){ S.backTo=''; S.view='menu'; render(); return; }
     ACT.goHome();
   },
   fav:(id,b,e)=>{ e.stopPropagation(); S.favs=S.favs.includes(id)?S.favs.filter(x=>x!==id):S.favs.concat([id]); persist(); S.view==='home'?renderGridOnly():render(); },
   toggleFav:()=>{ const r=cur(); if(!r) return; ACT.fav(r.id,null,{stopPropagation:()=>{}}); render(); },
   editThis:()=>{ const r=cur(); if(r && mayEdit(r)) openEdit(r); },
-  startCook:()=>{ S.view='cook'; S.step=0; render(); acquireWake(); },
+  startCook:()=>{ S.cookIng=false; S.view='cook'; S.step=0; render(); acquireWake(); },
   endCook:()=>{ S.view='recipe'; render(); releaseWake(); },
   prevStep:()=>{ S.step=Math.max(0,S.step-1); render(); },
   nextStep:()=>{
     const r=cur(); if(!r) return;
     const n=(r.steps||[]).length;
     if(S.step>=n-1){ stampCooked(r); S.view='recipe'; render(); releaseWake(); flash(t('Marked as cooked today')); }
-    else { S.step++; render(); }
+    else { S.cookIng=false; S.step++; render(); }
   },
   addAll:()=>{
     const r=cur(); if(!r) return;
@@ -3849,8 +3727,8 @@ const ACT={
   },
   closeMarket:()=>{ S.market=null; render(); },
   pickDraftCat:k=>{ if(S.draft){ S.draft.cat=k; render(); } },
-  goMenu:()=>{ S.view='menu'; S.menuBook=S.book; S.menuDate=S.menuDate||dayKey(0); S.menuPick=''; S.pickCat=''; S.pickKind=''; render(); },
-  goMenuOn:k=>{ S.view='menu'; S.menuBook=S.book; S.menuDate=k; S.menuPick=''; S.pickCat=''; S.pickKind=''; render(); },
+  goMenu:()=>{ S.menuFrom=S.view==='today'?'today':'week'; S.view='menu'; S.menuBook=S.book; S.menuDate=S.menuDate||dayKey(0); S.menuPick=''; S.pickCat=''; S.pickKind=''; render(); },
+  goMenuOn:k=>{ S.menuFrom=S.view==='today'?'today':'week'; S.view='menu'; S.menuBook=S.book; S.menuDate=k; S.menuPick=''; S.pickCat=''; S.pickKind=''; render(); },
   pickMenuDay:k=>{ S.menuDate=k; S.menuPick=''; render(); },
   pickPoolCat:k=>{ S.pickCat=k||''; render(); },
   clearPoolFilters:()=>{ S.pickCat=''; S.pickKind=''; render(); },
@@ -3910,7 +3788,7 @@ const ACT={
   changeWho:()=>{ S.member=null; openWho(false); render(); },
   toggleCn:()=>{ S.showCn=!S.showCn; persist(); render(); },
   toggleWake:()=>{ S.wake=!S.wake; persist(); render(); },
-  cancelEdit:()=>{ S.view=S.editingId?'recipe':'home'; S.draft=null; S.editingId=null; render(); },
+  cancelEdit:()=>{ S.view=S.editingId?'recipe':(S.addFrom||'home'); S.addStart=''; S.draft=null; S.editingId=null; render(); },
   saveDraft:()=>saveDraft(),
   deleteDish:()=>deleteDish(),
   runImport:()=>runImport(),
@@ -3970,6 +3848,8 @@ app.addEventListener('wheel', e=>{
 
 app.addEventListener('click',e=>{
   syncSoon();
+  /* The date box is invisible under its label; a mouse has to be told to open it. */
+  if(e.target.dataset && e.target.dataset.in==='weekdate' && e.target.showPicker){ try{ e.target.showPicker(); }catch(x){} return; }
   const el=e.target.closest('[data-act]'); if(!el) return;
   const parts=el.dataset.act.split(':');
   const fn=ACT[parts[0]];
@@ -4011,6 +3891,7 @@ app.addEventListener('change',e=>{
   const k=e.target.dataset.in||'';
   if(k==='photo'){ pickPhoto(e); return; }
   if(k==='notephoto'){ pickNotePhoto(e); return; }
+  if(k==='weekdate'){ const v=e.target.value; if(v && v>=dayKey(0)) ACT.goMenuOn(v); return; }
   if(k==='menudate'){ const v=e.target.value; if(v){ S.menuDate=v; S.menuPick=''; render(); } return; }
   if(k==='menunote'){ const b=S.menuBook||S.book, key=S.menuDate||dayKey(0); setMenu(b, key, menuIds(b,key), {note:e.target.value}); return; }
   if(k==='menuoccasion'){ const b=S.menuBook||S.book, key=S.menuDate||dayKey(0); setMenu(b, key, menuIds(b,key), {occasion:e.target.value}); return; }
@@ -4037,7 +3918,6 @@ if(invited){
      tapped again, which is how many people open the app, just opens the app. */
   else if(S.codes.indexOf(code)<0){ S.codes=S.codes.concat([code]).slice(-20); persist(); openWho(true); S.who.join=true; S.who.code=code; S.who.linked=true; }
 }
-if(isHelper()) S.view='today';
 IDB.get('kv', FIL_KEY).then(c=>{ if(c){ FILC = Object.assign({}, c, FILC); if(S.lang==='fil' && safeToRedraw()) render(); } });
 render();
 loadCache().then(had=>{
